@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gia Phả Họ Ngô Đình</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Firebase SDK (Compat v10) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap');
+    body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #f7f1e3; }
+    .font-serif-vn { font-family: 'Noto Serif', serif; }
+
+    /* Ảnh nền Rồng bay Phượng múa trên nền giấy dó cổ truyền Việt Nam */
+    .traditional-bg {
+      background-color: #f7f1e3;
+      background-image:
+        linear-gradient(rgba(247, 241, 227, 0.22), rgba(247, 241, 227, 0.28)),
+        url("./bg-rong-phuong.png");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+
+    /* Sơ đồ cây phả hệ */
+    .tree ul {
+      padding-top: 24px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    .tree li {
+      text-align: center;
+      list-style-type: none;
+      position: relative;
+      padding: 24px 10px 0 10px;
+      transition: all 0.3s;
+    }
+    .tree li::before, .tree li::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 50%;
+      border-top: 2px solid #92400e;
+      width: 50%;
+      height: 24px;
+    }
+    .tree li::after {
+      right: auto;
+      left: 50%;
+      border-left: 2px solid #92400e;
+    }
+    .tree li:only-child::after, .tree li:only-child::before {
+      display: none;
+    }
+    .tree li:only-child {
+      padding-top: 0;
+    }
+    .tree li:first-child::before, .tree li:last-child::after {
+      border: 0 none;
+    }
+    .tree li:last-child::before {
+      border-right: 2px solid #92400e;
+      border-radius: 0 6px 0 0;
+    }
+    .tree li:first-child::after {
+      border-radius: 6px 0 0 0;
+    }
+    .tree ul ul::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      border-left: 2px solid #92400e;
+      width: 0;
+      height: 24px;
+    }
+    .node-card {
+      display: inline-block;
+      min-width: 158px;
+      max-width: 198px;
+      background: rgba(255, 253, 248, 0.95);
+      backdrop-filter: blur(2px);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .node-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Chế độ In / Xuất PDF */
+    @media print {
+      @page { size: A4 landscape; margin: 8mm; }
+      body { background: #fdfaf2 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .no-print { display: none !important; }
+      #canvas-wrapper {
+        overflow: visible !important;
+        height: auto !important;
+      }
+      #tree-container {
+        transform: scale(0.85) !important;
+        transform-origin: top center !important;
+        padding: 0 !important;
+      }
+      .print-header { display: block !important; }
+    }
+  </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden text-stone-800 traditional-bg">
+
+  <!-- Tiêu đề chỉ hiện khi xuất PDF / In -->
+  <div class="print-header hidden text-center py-3 border-b-2 border-amber-800 mb-2 relative z-10">
+    <div class="text-xs tracking-[0.25em] text-amber-800 font-semibold uppercase mb-0.5">❀ Uống Nước Nhớ Nguồn ❀</div>
+    <h1 id="print-title" class="text-2xl font-bold font-serif-vn text-red-900 uppercase">Gia Phả Họ Ngô Đình</h1>
+    <p class="text-xs text-stone-700">Phả hệ truyền đời — Lưu giữ muôn sau</p>
+  </div>
+
+  <!-- Thanh công cụ trên cùng -->
+  <header class="no-print bg-gradient-to-r from-red-950 via-amber-950 to-red-950 border-b-2 border-amber-600/60 text-amber-50 px-4 py-2.5 shadow-lg flex flex-wrap items-center justify-between gap-2 z-20">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 border border-amber-300 flex items-center justify-center font-serif-vn font-bold text-lg text-red-950 shadow-inner">
+        Ngô
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 id="family-title" class="font-serif-vn font-bold text-base sm:text-lg tracking-wide text-amber-200 drop-shadow">Gia Phả Họ Ngô Đình</h1>
+          <button id="btn-edit-title" onclick="editFamilyTitle()" class="hidden text-xs text-amber-300 hover:text-white underline" title="Đổi tên gia phả">Sửa tên</button>
+        </div>
+        <div class="flex items-center gap-2 text-[11px]">
+          <span id="db-status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/30 border border-amber-700/50 text-amber-200">
+            <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span> Đang kết nối Firebase...
+          </span>
+          <span id="role-badge" class="px-2 py-0.5 rounded-full bg-black/30 text-stone-200">Chế độ: Khách (Chỉ xem)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tìm kiếm & Chức năng -->
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="relative">
+        <input id="search-input" type="text" oninput="searchMember(this.value)" placeholder="Tìm tên, SĐT, nghề..."
+          class="bg-black/30 border border-amber-600/60 text-amber-50 placeholder-amber-200/70 text-xs rounded-lg px-3 py-1.5 w-40 sm:w-52 focus:outline-none focus:border-amber-400" />
+        <div id="search-results" class="hidden absolute left-0 mt-1 w-64 bg-white text-stone-800 rounded-lg shadow-xl border border-stone-200 max-h-60 overflow-y-auto z-50"></div>
+      </div>
+
+      <button id="btn-add-root" onclick="openMemberModal()" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium px-3 py-1.5 rounded-lg shadow transition">
+        + Thêm thành viên
+      </button>
+
+      <button onclick="window.print()" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-medium px-3 py-1.5 rounded-lg shadow transition">
+        Xuất PDF / In
+      </button>
+
+      <!-- Nút dành riêng cho Admin -->
+      <div id="admin-tools" class="hidden flex items-center gap-1.5">
+        <button onclick="openAccountsModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium px-2.5 py-1.5 rounded-lg shadow transition">
+          5 Tài khoản
+        </button>
+        <button onclick="exportJSON()" class="bg-stone-700 hover:bg-stone-600 text-white text-xs px-2.5 py-1.5 rounded-lg" title="Tải file sao lưu JSON">
+          Sao lưu
+        </button>
+        <label class="bg-stone-700 hover:bg-stone-600 text-white text-xs px-2.5 py-1.5 rounded-lg cursor-pointer" title="Khôi phục từ file JSON">
+          Khôi phục
+          <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+        </label>
+      </div>
+
+      <button id="btn-auth" onclick="openLoginModal()" class="bg-amber-400 hover:bg-amber-300 text-red-950 font-bold text-xs px-3 py-1.5 rounded-lg shadow transition">
+        Đăng nhập
+      </button>
+      <button id="btn-logout" onclick="logout()" class="hidden bg-rose-700 hover:bg-rose-600 text-white text-xs font-medium px-2.5 py-1.5 rounded-lg transition">
+        Thoát
+      </button>
+    </div>
+  </header>
+
+  <!-- Khu vực chính: Sơ đồ cây + Bảng chi tiết -->
+  <div class="flex-1 flex overflow-hidden relative z-10">
+    <!-- Vùng vẽ cây phả hệ -->
+    <div id="canvas-wrapper" class="flex-1 overflow-auto relative cursor-grab active:cursor-grabbing">
+      <div id="tree-container" class="tree min-w-max p-10 flex justify-center transition-transform duration-150 origin-top">
+        <!-- Cây phả hệ render tại đây -->
+      </div>
+
+      <!-- Bộ điều khiển Zoom -->
+      <div class="no-print fixed bottom-4 left-4 bg-[#fffdf8]/95 backdrop-blur border border-amber-800/30 rounded-xl shadow-lg flex items-center gap-1 p-1 z-10">
+        <button onclick="changeZoom(-0.1)" class="w-8 h-8 rounded-lg hover:bg-amber-100 font-bold text-amber-950" title="Thu nhỏ">−</button>
+        <span id="zoom-level" class="text-xs font-semibold px-2 text-amber-950">100%</span>
+        <button onclick="changeZoom(0.1)" class="w-8 h-8 rounded-lg hover:bg-amber-100 font-bold text-amber-950" title="Phóng to">+</button>
+        <button onclick="resetZoom()" class="text-xs px-2.5 py-1.5 rounded-lg hover:bg-amber-100 text-red-900 font-medium border-l border-amber-200">Mặc định</button>
+      </div>
+    </div>
+
+    <!-- Bảng thông tin chi tiết thành viên (Bên phải) -->
+    <aside id="detail-panel" class="no-print w-full sm:w-96 bg-[#fffdf9]/95 backdrop-blur border-l-2 border-amber-800/30 shadow-2xl flex flex-col z-20 transition-all duration-200 translate-x-full sm:translate-x-0 fixed sm:static inset-y-0 right-0">
+      <div class="p-4 bg-gradient-to-r from-amber-100 to-amber-50 border-b border-amber-300 flex items-center justify-between">
+        <h2 class="font-serif-vn font-bold text-red-950 text-base">Thông Tin Thành Viên</h2>
+        <button onclick="closeDetailPanel()" class="sm:hidden text-stone-600 hover:text-stone-900 text-lg font-bold px-2">✕</button>
+      </div>
+
+      <div id="detail-content" class="flex-1 overflow-y-auto p-5">
+        <div class="text-center text-stone-500 mt-16">
+          <p class="text-sm">Chọn một người trên sơ đồ cây để xem thông tin chi tiết.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal Đăng nhập -->
+  <div id="login-modal" class="no-print hidden fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+    <div class="bg-[#fffdf9] rounded-2xl shadow-2xl max-w-sm w-full p-6 border-2 border-amber-700/40">
+      <h3 class="font-serif-vn font-bold text-lg text-red-950 mb-1">Đăng Nhập Hệ Thống</h3>
+      <p class="text-xs text-stone-500 mb-4">Dành cho Quản trị viên hoặc 5 tài khoản nhập liệu được cấp quyền.</p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Tên đăng nhập</label>
+          <input id="login-user" type="text" placeholder="Ví dụ: admin hoặc congtac1" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Mật khẩu</label>
+          <input id="login-pass" type="password" placeholder="Nhập mật khẩu" onkeydown="if(event.key==='Enter') submitLogin()" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-600" />
+        </div>
+        <p id="login-error" class="hidden text-xs text-rose-600 font-medium"></p>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeLoginModal()" class="px-4 py-2 text-xs font-medium text-stone-600 hover:bg-stone-100 rounded-lg">Hủy</button>
+        <button onclick="submitLogin()" class="px-4 py-2 text-xs font-semibold bg-red-900 hover:bg-red-800 text-amber-50 rounded-lg shadow">Đăng nhập</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Thêm / Sửa Thành Viên -->
+  <div id="member-modal" class="no-print hidden fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+    <div class="bg-[#fffdf9] rounded-2xl shadow-2xl max-w-md w-full p-6 border-2 border-amber-700/40 max-h-[90vh] overflow-y-auto">
+      <h3 id="member-modal-title" class="font-serif-vn font-bold text-lg text-red-950 mb-4">Thêm Thành Viên</h3>
+      <input type="hidden" id="edit-id" />
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Họ và tên *</label>
+          <input id="m-name" type="text" placeholder="Ví dụ: Ngô Đình A" class="w-full border border-stone-300 rounded-lg px-3 py-2 focus:outline-none focus:border-amber-600" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Giới tính</label>
+            <select id="m-gender" class="w-full border border-stone-300 rounded-lg px-3 py-2 bg-white">
+              <option value="Nam">Nam</option>
+              <option value="Nữ">Nữ</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Đời thứ mấy</label>
+            <input id="m-gen" type="number" min="1" value="1" class="w-full border border-stone-300 rounded-lg px-3 py-2" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Cha là ai</label>
+          <select id="m-parent" onchange="autoCalcGen()" class="w-full border border-stone-300 rounded-lg px-3 py-2 bg-white">
+            <option value="">-- Thủy tổ / Đời gốc --</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Vợ / Chồng</label>
+          <input id="m-spouse" type="text" placeholder="Họ tên vợ hoặc chồng" class="w-full border border-stone-300 rounded-lg px-3 py-2" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Số điện thoại</label>
+            <input id="m-phone" type="text" placeholder="09xx..." class="w-full border border-stone-300 rounded-lg px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Năm sinh / Mất</label>
+            <input id="m-birth" type="text" placeholder="Ví dụ: 1985" class="w-full border border-stone-300 rounded-lg px-3 py-2" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Công việc / Nghề nghiệp</label>
+          <input id="m-job" type="text" placeholder="Ví dụ: Giáo viên, Kỹ sư..." class="w-full border border-stone-300 rounded-lg px-3 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Ghi chú / Địa chỉ</label>
+          <textarea id="m-note" rows="2" placeholder="Thông tin thêm..." class="w-full border border-stone-300 rounded-lg px-3 py-2"></textarea>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeMemberModal()" class="px-4 py-2 text-xs font-medium text-stone-600 hover:bg-stone-100 rounded-lg">Hủy</button>
+        <button onclick="saveMember()" class="px-4 py-2 text-xs font-semibold bg-emerald-700 hover:bg-emerald-600 text-white rounded-lg shadow">Lưu thông tin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Quản lý 5 Tài khoản (Chỉ Admin) -->
+  <div id="accounts-modal" class="no-print hidden fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+    <div class="bg-[#fffdf9] rounded-2xl shadow-2xl max-w-lg w-full p-6 border-2 border-amber-700/40 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-serif-vn font-bold text-lg text-red-950">Quản Lý Tài Khoản & Phân Quyền</h3>
+        <button onclick="closeAccountsModal()" class="text-stone-500 hover:text-stone-800 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-stone-500 mb-4">Admin có toàn quyền. 5 tài khoản cộng tác viên được phép <b>Thêm</b> và <b>Sửa</b>, không được xóa hay khôi phục dữ liệu.</p>
+      <div id="accounts-list" class="space-y-2.5"></div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeAccountsModal()" class="px-4 py-2 text-xs font-medium text-stone-600 hover:bg-stone-100 rounded-lg">Đóng</button>
+        <button onclick="saveAccounts()" class="px-4 py-2 text-xs font-semibold bg-indigo-700 hover:bg-indigo-600 text-white rounded-lg shadow">Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH FIREBASE DỰ ÁN CỦA BẠN (ngodinhgiatoc)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyDTavlRKJori_dBDaR0dwQqLSr6R9pa_nU",
+      authDomain: "ngodinhgiatoc.firebaseapp.com",
+      databaseURL: "https://ngodinhgiatoc-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "ngodinhgiatoc",
+      storageBucket: "ngodinhgiatoc.firebasestorage.app",
+      messagingSenderId: "1021567475178",
+      appId: "1:1021567475178:web:542d04767b4013d13da693",
+      measurementId: "G-KBTMVZFFVT"
+    };
+
+    const DEFAULT_MEMBERS = [
+      { id: "m1", name: "Ngô Đình Tổ", gender: "Nam", gen: 1, parentId: "", spouse: "Nguyễn Thị Cụ", phone: "", birth: "1920", job: "Thủy tổ dòng họ", note: "Khởi lập chi họ Ngô Đình", updatedBy: "admin" },
+      { id: "m2", name: "Ngô Đình Trưởng", gender: "Nam", gen: 2, parentId: "m1", spouse: "Trần Thị Lan", phone: "0912345678", birth: "1950", job: "Cán bộ hưu trí", note: "Con trai trưởng", updatedBy: "admin" },
+      { id: "m3", name: "Ngô Đình Thứ", gender: "Nam", gen: 2, parentId: "m1", spouse: "Lê Thị Mai", phone: "0987654321", birth: "1955", job: "Kinh doanh", note: "Con trai thứ", updatedBy: "admin" },
+      { id: "m4", name: "Ngô Đình Minh", gender: "Nam", gen: 3, parentId: "m2", spouse: "Phạm Thị Hoa", phone: "0901112223", birth: "1980", job: "Giáo viên", note: "", updatedBy: "admin" },
+      { id: "m5", name: "Ngô Đình An", gender: "Nam", gen: 4, parentId: "m4", spouse: "", phone: "0909998887", birth: "2008", job: "Học sinh", note: "", updatedBy: "admin" }
+    ];
+
+    const DEFAULT_ACCOUNTS = {
+      admin: { username: "admin", password: "123456", label: "Quản trị viên (Admin)", role: "admin", active: true },
+      congtac1: { username: "congtac1", password: "111111", label: "Cộng tác viên 1", role: "editor", active: true },
+      congtac2: { username: "congtac2", password: "222222", label: "Cộng tác viên 2", role: "editor", active: true },
+      congtac3: { username: "congtac3", password: "333333", label: "Cộng tác viên 3", role: "editor", active: true },
+      congtac4: { username: "congtac4", password: "444444", label: "Cộng tác viên 4", role: "editor", active: true },
+      congtac5: { username: "congtac5", password: "555555", label: "Cộng tác viên 5", role: "editor", active: true }
+    };
+
+    let db = null;
+    let members = [];
+    let accounts = JSON.parse(JSON.stringify(DEFAULT_ACCOUNTS));
+    let familyTitle = "Gia Phả Họ Ngô Đình";
+    let currentUser = null;
+    let selectedMemberId = null;
+    let zoomScale = 1;
+
+    function initApp() {
+      try {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.database();
+
+        const rootRef = db.ref("giapha_v1");
+        rootRef.on("value", (snapshot) => {
+          const val = snapshot.val();
+          updateDbStatus(true);
+          if (!val) {
+            rootRef.set({
+              title: familyTitle,
+              members: DEFAULT_MEMBERS,
+              accounts: DEFAULT_ACCOUNTS
+            });
+          } else {
+            familyTitle = val.title || "Gia Phả Họ Ngô Đình";
+            members = val.members ? (Array.isArray(val.members) ? val.members.filter(Boolean) : Object.values(val.members)) : [];
+            accounts = val.accounts || JSON.parse(JSON.stringify(DEFAULT_ACCOUNTS));
+            localStorage.setItem("giapha_cache", JSON.stringify({ title: familyTitle, members, accounts }));
+            applyTitle();
+            renderTree();
+            if (selectedMemberId) showDetail(selectedMemberId);
+          }
+        }, (err) => {
+          console.error(err);
+          updateDbStatus(false, "Lỗi quyền Firebase (Kiểm tra Rules)");
+          loadLocalFallback();
+        });
+      } catch (e) {
+        console.error(e);
+        updateDbStatus(false, "Lưu cục bộ (Offline)");
+        loadLocalFallback();
+      }
+    }
+
+    function loadLocalFallback() {
+      const cache = JSON.parse(localStorage.getItem("giapha_cache") || "null");
+      if (cache) {
+        familyTitle = cache.title || familyTitle;
+        members = cache.members || DEFAULT_MEMBERS;
+        accounts = cache.accounts || DEFAULT_ACCOUNTS;
+      } else {
+        members = [...DEFAULT_MEMBERS];
+      }
+      applyTitle();
+      renderTree();
+    }
+
+    function updateDbStatus(connected, text) {
+      const el = document.getElementById("db-status");
+      if (connected) {
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Đã nối Firebase (Đám mây)`;
+      } else {
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span> ${text || "Mất kết nối"}`;
+      }
+    }
+
+    function applyTitle() {
+      document.getElementById("family-title").textContent = familyTitle;
+      document.getElementById("print-title").textContent = familyTitle;
+      document.title = familyTitle;
+    }
+
+    function syncToCloud() {
+      localStorage.setItem("giapha_cache", JSON.stringify({ title: familyTitle, members, accounts }));
+      if (db) {
+        db.ref("giapha_v1").set({
+          title: familyTitle,
+          members: members,
+          accounts: accounts
+        });
+      } else {
+        renderTree();
+        if (selectedMemberId) showDetail(selectedMemberId);
+      }
+    }
+
+    function renderTree() {
+      const container = document.getElementById("tree-container");
+      if (!members.length) {
+        container.innerHTML = `<div class="text-center text-stone-500 mt-10">Chưa có dữ liệu thành viên.</div>`;
+        return;
+      }
+      const memberIds = new Set(members.map(m => m.id));
+      const roots = members.filter(m => !m.parentId || !memberIds.has(m.parentId));
+      container.innerHTML = `<ul>${roots.map(r => buildNodeHTML(r)).join("")}</ul>`;
+    }
+
+    function buildNodeHTML(person) {
+      const children = members.filter(m => m.parentId === person.id);
+      const isSelected = person.id === selectedMemberId;
+      const borderClass = isSelected
+        ? "border-2 border-red-700 ring-4 ring-amber-400/70 bg-amber-50/95"
+        : (person.gender === "Nữ" ? "border border-rose-400/80" : "border-2 border-amber-700/60");
+
+      let html = `<li>
+        <div onclick="showDetail('${person.id}')" class="node-card cursor-pointer rounded-xl p-2.5 shadow-md hover:shadow-lg ${borderClass}">
+          <div class="flex items-center justify-between text-[10px] font-semibold mb-1 border-b border-amber-200/70 pb-1">
+            <span class="px-1.5 py-0.5 rounded bg-amber-100 text-red-900">Đời ${person.gen}</span>
+            <span class="${person.gender === 'Nữ' ? 'text-rose-700' : 'text-amber-900'}">${person.gender}</span>
+          </div>
+          <div class="font-serif-vn font-bold text-sm text-stone-900 leading-snug">${person.name}</div>
+          ${person.job ? `<div class="text-[11px] text-stone-600 truncate mt-0.5">${person.job}</div>` : ""}
+          ${person.phone ? `<div class="text-[11px] text-emerald-800 font-medium mt-0.5">📞 ${person.phone}</div>` : ""}
+        </div>`;
+
+      if (children.length > 0) {
+        html += `<ul>${children.map(c => buildNodeHTML(c)).join("")}</ul>`;
+      }
+      html += `</li>`;
+      return html;
+    }
+
+    function showDetail(id) {
+      selectedMemberId = id;
+      renderTree();
+      const person = members.find(m => m.id === id);
+      if (!person) return;
+
+      const panel = document.getElementById("detail-panel");
+      panel.classList.remove("translate-x-full");
+
+      const father = members.find(m => m.id === person.parentId);
+      const children = members.filter(m => m.parentId === person.id);
+      const canEdit = currentUser !== null;
+      const canDelete = currentUser && currentUser.role === "admin";
+
+      const content = document.getElementById("detail-content");
+      content.innerHTML = `
+        <div class="bg-gradient-to-br from-red-950 to-amber-900 text-amber-50 rounded-xl p-4 mb-4 shadow border border-amber-500/40">
+          <div class="flex items-center justify-between text-xs text-amber-300 mb-1">
+            <span>Đời thứ ${person.gen} • ${person.gender}</span>
+            ${person.birth ? `<span>Sinh: ${person.birth}</span>` : ""}
+          </div>
+          <h3 class="font-serif-vn font-bold text-xl text-amber-100">${person.name}</h3>
+          ${person.spouse ? `<p class="text-xs text-amber-200 mt-1">Vợ/Chồng: <b>${person.spouse}</b></p>` : ""}
+        </div>
+
+        <div class="space-y-3 text-sm">
+          <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200">
+            <div class="text-xs text-stone-500">Số điện thoại</div>
+            ${person.phone
+              ? `<div class="flex items-center justify-between mt-0.5">
+                   <a href="tel:${person.phone}" class="font-semibold text-emerald-700 hover:underline">${person.phone}</a>
+                   <button onclick="navigator.clipboard.writeText('${person.phone}'); alert('Đã sao chép SĐT!')" class="text-xs bg-white border border-stone-300 px-2 py-0.5 rounded hover:bg-stone-100">Copy</button>
+                 </div>`
+              : `<div class="text-stone-400 italic text-xs mt-0.5">Chưa cập nhật</div>`}
+          </div>
+
+          <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200">
+            <div class="text-xs text-stone-500">Công việc / Nghề nghiệp</div>
+            <div class="font-medium text-stone-800 mt-0.5">${person.job || "Chưa cập nhật"}</div>
+          </div>
+
+          <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200">
+            <div class="text-xs text-stone-500">Cha là ai</div>
+            ${father
+              ? `<button onclick="showDetail('${father.id}')" class="mt-1 text-red-900 font-semibold hover:underline text-left">↳ ${father.name} (Đời ${father.gen})</button>`
+              : `<div class="text-stone-500 text-xs mt-0.5">Thủy tổ / Đời gốc</div>`}
+          </div>
+
+          <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs text-stone-500">Con cái (${children.length})</span>
+              ${canEdit ? `<button onclick="openMemberModal(null, '${person.id}')" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white px-2 py-0.5 rounded font-medium">+ Thêm con</button>` : ""}
+            </div>
+            ${children.length
+              ? `<ul class="space-y-1 mt-1">${children.map(c => `<li><button onclick="showDetail('${c.id}')" class="text-red-900 hover:underline font-medium text-left">• ${c.name} (Đời ${c.gen})</button></li>`).join("")}</ul>`
+              : `<div class="text-stone-400 italic text-xs">Chưa có thông tin con cái</div>`}
+          </div>
+
+          ${person.note ? `
+          <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200">
+            <div class="text-xs text-stone-500">Ghi chú</div>
+            <div class="text-stone-700 text-xs mt-0.5 whitespace-pre-line">${person.note}</div>
+          </div>` : ""}
+
+          ${person.updatedBy ? `<div class="text-[11px] text-stone-400 text-right">Cập nhật bởi: <b>${person.updatedBy}</b></div>` : ""}
+        </div>
+
+        ${canEdit ? `
+        <div class="mt-5 pt-4 border-t border-amber-200 flex gap-2">
+          <button onclick="openMemberModal('${person.id}')" class="flex-1 bg-amber-700 hover:bg-amber-600 text-white text-xs font-semibold py-2 rounded-lg shadow">Sửa thông tin</button>
+          ${canDelete ? `<button onclick="deleteMember('${person.id}')" class="bg-rose-700 hover:bg-rose-600 text-white text-xs font-semibold px-3 py-2 rounded-lg shadow">Xóa</button>` : ""}
+        </div>` : ""}
+      `;
+    }
+
+    function closeDetailPanel() {
+      document.getElementById("detail-panel").classList.add("translate-x-full");
+    }
+
+    function searchMember(keyword) {
+      const box = document.getElementById("search-results");
+      const q = keyword.trim().toLowerCase();
+      if (!q) {
+        box.classList.add("hidden");
+        return;
+      }
+      const matches = members.filter(m =>
+        m.name.toLowerCase().includes(q) ||
+        (m.phone && m.phone.includes(q)) ||
+        (m.job && m.job.toLowerCase().includes(q))
+      );
+      if (!matches.length) {
+        box.innerHTML = `<div class="p-3 text-xs text-stone-400">Không tìm thấy kết quả</div>`;
+      } else {
+        box.innerHTML = matches.map(m => `
+          <div onclick="showDetail('${m.id}'); document.getElementById('search-results').classList.add('hidden')" class="p-2.5 hover:bg-amber-50 cursor-pointer border-b border-stone-100 last:border-0">
+            <div class="font-semibold text-xs text-stone-800">${m.name} <span class="text-red-800">(Đời ${m.gen})</span></div>
+            <div class="text-[11px] text-stone-500">${m.job || ""} ${m.phone ? "• " + m.phone : ""}</div>
+          </div>
+        `).join("");
+      }
+      box.classList.remove("hidden");
+    }
+
+    function openLoginModal() {
+      document.getElementById("login-error").classList.add("hidden");
+      document.getElementById("login-modal").classList.remove("hidden");
+    }
+    function closeLoginModal() {
+      document.getElementById("login-modal").classList.add("hidden");
+    }
+    function submitLogin() {
+      const u = document.getElementById("login-user").value.trim().toLowerCase();
+      const p = document.getElementById("login-pass").value.trim();
+      const errEl = document.getElementById("login-error");
+
+      const acc = accounts[u];
+      if (!acc || acc.password !== p) {
+        errEl.textContent = "Sai tên đăng nhập hoặc mật khẩu!";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (!acc.active) {
+        errEl.textContent = "Tài khoản này đang bị quản trị viên khóa!";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      currentUser = acc;
+      closeLoginModal();
+      updateAuthUI();
+    }
+
+    function logout() {
+      currentUser = null;
+      updateAuthUI();
+    }
+
+    function updateAuthUI() {
+      const isLoggedIn = currentUser !== null;
+      const isAdmin = isLoggedIn && currentUser.role === "admin";
+
+      document.getElementById("btn-auth").classList.toggle("hidden", isLoggedIn);
+      document.getElementById("btn-logout").classList.toggle("hidden", !isLoggedIn);
+      document.getElementById("btn-add-root").classList.toggle("hidden", !isLoggedIn);
+      document.getElementById("admin-tools").classList.toggle("hidden", !isAdmin);
+      document.getElementById("btn-edit-title").classList.toggle("hidden", !isAdmin);
+
+      const badge = document.getElementById("role-badge");
+      if (!isLoggedIn) {
+        badge.textContent = "Chế độ: Khách (Chỉ xem)";
+        badge.className = "px-2 py-0.5 rounded-full bg-black/30 text-stone-200";
+      } else if (isAdmin) {
+        badge.textContent = `Quản trị: ${currentUser.username}`;
+        badge.className = "px-2 py-0.5 rounded-full bg-emerald-800 text-emerald-100 font-semibold";
+      } else {
+        badge.textContent = `Nhập liệu: ${currentUser.username}`;
+        badge.className = "px-2 py-0.5 rounded-full bg-sky-800 text-sky-100 font-semibold";
+      }
+      if (selectedMemberId) showDetail(selectedMemberId);
+    }
+
+    function openMemberModal(editId = null, defaultParentId = "") {
+      if (!currentUser) return;
+      document.getElementById("member-modal").classList.remove("hidden");
+      const parentSelect = document.getElementById("m-parent");
+      parentSelect.innerHTML = `<option value="">-- Thủy tổ / Đời gốc --</option>` +
+        members.filter(m => m.id !== editId).map(m => `<option value="${m.id}">${m.name} (Đời ${m.gen})</option>`).join("");
+
+      if (editId) {
+        const m = members.find(x => x.id === editId);
+        document.getElementById("member-modal-title").textContent = "Sửa Thông Tin Thành Viên";
+        document.getElementById("edit-id").value = m.id;
+        document.getElementById("m-name").value = m.name;
+        document.getElementById("m-gender").value = m.gender;
+        document.getElementById("m-gen").value = m.gen;
+        document.getElementById("m-parent").value = m.parentId || "";
+        document.getElementById("m-spouse").value = m.spouse || "";
+        document.getElementById("m-phone").value = m.phone || "";
+        document.getElementById("m-birth").value = m.birth || "";
+        document.getElementById("m-job").value = m.job || "";
+        document.getElementById("m-note").value = m.note || "";
+      } else {
+        document.getElementById("member-modal-title").textContent = "Thêm Thành Viên Mới";
+        document.getElementById("edit-id").value = "";
+        document.getElementById("m-name").value = "";
+        document.getElementById("m-gender").value = "Nam";
+        document.getElementById("m-parent").value = defaultParentId;
+        document.getElementById("m-spouse").value = "";
+        document.getElementById("m-phone").value = "";
+        document.getElementById("m-birth").value = "";
+        document.getElementById("m-job").value = "";
+        document.getElementById("m-note").value = "";
+        autoCalcGen();
+      }
+    }
+
+    function autoCalcGen() {
+      const pid = document.getElementById("m-parent").value;
+      if (!pid) {
+        document.getElementById("m-gen").value = 1;
+      } else {
+        const parent = members.find(m => m.id === pid);
+        if (parent) document.getElementById("m-gen").value = Number(parent.gen) + 1;
+      }
+    }
+
+    function closeMemberModal() {
+      document.getElementById("member-modal").classList.add("hidden");
+    }
+
+    function saveMember() {
+      const name = document.getElementById("m-name").value.trim();
+      if (!name) return alert("Vui lòng nhập họ và tên!");
+
+      const editId = document.getElementById("edit-id").value;
+      const data = {
+        id: editId || "m_" + Date.now(),
+        name,
+        gender: document.getElementById("m-gender").value,
+        gen: Number(document.getElementById("m-gen").value) || 1,
+        parentId: document.getElementById("m-parent").value,
+        spouse: document.getElementById("m-spouse").value.trim(),
+        phone: document.getElementById("m-phone").value.trim(),
+        birth: document.getElementById("m-birth").value.trim(),
+        job: document.getElementById("m-job").value.trim(),
+        note: document.getElementById("m-note").value.trim(),
+        updatedBy: currentUser.username
+      };
+
+      if (editId) {
+        const idx = members.findIndex(m => m.id === editId);
+        if (idx > -1) members[idx] = data;
+      } else {
+        members.push(data);
+      }
+
+      selectedMemberId = data.id;
+      closeMemberModal();
+      syncToCloud();
+    }
+
+    function deleteMember(id) {
+      if (!currentUser || currentUser.role !== "admin") return;
+      const hasChild = members.some(m => m.parentId === id);
+      if (hasChild) {
+        return alert("Người này đang có nhánh con bên dưới. Vui lòng xóa hoặc chuyển nhánh con trước!");
+      }
+      if (confirm("Bạn chắc chắn muốn xóa thành viên này?")) {
+        members = members.filter(m => m.id !== id);
+        selectedMemberId = null;
+        document.getElementById("detail-content").innerHTML = `<div class="text-center text-stone-500 mt-16"><p class="text-sm">Đã xóa thành viên.</p></div>`;
+        syncToCloud();
+      }
+    }
+
+    function editFamilyTitle() {
+      if (!currentUser || currentUser.role !== "admin") return;
+      const t = prompt("Nhập tên tiêu đề gia phả mới:", familyTitle);
+      if (t && t.trim()) {
+        familyTitle = t.trim();
+        applyTitle();
+        syncToCloud();
+      }
+    }
+
+    function openAccountsModal() {
+      if (!currentUser || currentUser.role !== "admin") return;
+      const list = document.getElementById("accounts-list");
+      list.innerHTML = Object.keys(accounts).map(key => {
+        const acc = accounts[key];
+        return `
+          <div class="p-3 rounded-xl border border-amber-200 bg-amber-50/60 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-xs text-stone-800">${acc.label} (<span class="text-red-900">${acc.username}</span>)</div>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="text-[11px] text-stone-500">Mật khẩu:</span>
+                <input id="pass_${key}" type="text" value="${acc.password}" class="border border-stone-300 rounded px-2 py-0.5 text-xs w-28 bg-white" />
+              </div>
+            </div>
+            ${key !== "admin" ? `
+              <label class="flex items-center gap-1.5 text-xs font-medium cursor-pointer">
+                <input id="active_${key}" type="checkbox" ${acc.active ? "checked" : ""} class="rounded text-amber-600" />
+                <span>Cho phép nhập</span>
+              </label>
+            ` : `<span class="text-[11px] font-semibold text-emerald-700">Toàn quyền</span>`}
+          </div>
+        `;
+      }).join("");
+      document.getElementById("accounts-modal").classList.remove("hidden");
+    }
+
+    function closeAccountsModal() {
+      document.getElementById("accounts-modal").classList.add("hidden");
+    }
+
+    function saveAccounts() {
+      Object.keys(accounts).forEach(key => {
+        const newPass = document.getElementById(`pass_${key}`).value.trim();
+        if (newPass) accounts[key].password = newPass;
+        if (key !== "admin") {
+          accounts[key].active = document.getElementById(`active_${key}`).checked;
+        }
+      });
+      closeAccountsModal();
+      syncToCloud();
+      alert("Đã lưu cấu hình tài khoản & mật khẩu!");
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify({ title: familyTitle, members }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `gia_pha_ngo_dinh_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function importJSON(e) {
+      if (!currentUser || currentUser.role !== "admin") return;
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data.members)) {
+            if (confirm("Khôi phục sẽ ghi đè toàn bộ danh sách thành viên hiện tại. Tiếp tục?")) {
+              if (data.title) familyTitle = data.title;
+              members = data.members;
+              applyTitle();
+              syncToCloud();
+              alert("Khôi phục dữ liệu thành công!");
+            }
+          } else {
+            alert("File JSON không đúng định dạng!");
+          }
+        } catch (err) {
+          alert("Lỗi đọc file JSON!");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function changeZoom(delta) {
+      zoomScale = Math.min(1.6, Math.max(0.4, +(zoomScale + delta).toFixed(1)));
+      document.getElementById("tree-container").style.transform = `scale(${zoomScale})`;
+      document.getElementById("zoom-level").textContent = Math.round(zoomScale * 100) + "%";
+    }
+    function resetZoom() {
+      zoomScale = 1;
+      document.getElementById("tree-container").style.transform = "scale(1)";
+      document.getElementById("zoom-level").textContent = "100%";
+    }
+
+    const wrapper = document.getElementById("canvas-wrapper");
+    let isDown = false, startX, startY, scrollLeft, scrollTop;
+    wrapper.addEventListener("mousedown", (e) => {
+      if (e.target.closest(".node-card")) return;
+      isDown = true;
+      startX = e.pageX - wrapper.offsetLeft;
+      startY = e.pageY - wrapper.offsetTop;
+      scrollLeft = wrapper.scrollLeft;
+      scrollTop = wrapper.scrollTop;
+    });
+    wrapper.addEventListener("mouseleave", () => isDown = false);
+    wrapper.addEventListener("mouseup", () => isDown = false);
+    wrapper.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - wrapper.offsetLeft;
+      const y = e.pageY - wrapper.offsetTop;
+      wrapper.scrollLeft = scrollLeft - (x - startX);
+      wrapper.scrollTop = scrollTop - (y - startY);
+    });
+
+    initApp();
+  </script>
+</body>
+</html>
