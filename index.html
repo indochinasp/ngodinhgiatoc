@@ -3067,6 +3067,24 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
   </style>
+
+  <style id="tagline-mobile-auto-fit">
+    /* Tự động co gọn & dồn chữ "Uống Nước Nhớ Nguồn • Gia Tộc Trường Tồn" vừa khít chiều ngang điện thoại */
+    header.royal-header-bg #headerTaglineText {
+      display: inline-block !important;
+      white-space: nowrap !important;
+      transform-origin: left center !important;
+      will-change: transform;
+    }
+    @media (max-width: 639px) {
+      header.royal-header-bg #headerTaglineText {
+        font-size: clamp(10.5px, 3.1vw, 13px) !important;
+        letter-spacing: -0.025em !important;
+        word-spacing: -0.08em !important;
+      }
+    }
+  </style>
+
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -3082,7 +3100,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         <div class="min-w-0 flex-1">
           <div id="headerTaglineText" class="text-[9px] sm:text-xs uppercase tracking-normal sm:tracking-wider text-amber-300 font-semibold leading-tight whitespace-nowrap">
-            Uống Nước Nhớ Nguồn-Gia Tộc Trường Tồn
+            Uống Nước Nhớ Nguồn • Gia Tộc Trường Tồn
           </div>
           <h1 class="font-serif-vn text-[15px] sm:text-2xl md:text-3xl font-extrabold red-gold-metallic-title tracking-normal sm:tracking-wide leading-tight break-words" data-text="NGÔ ĐÌNH GIA TỘC">
             DÒNG HỌ NGÔ ĐÌNH
@@ -17356,39 +17374,39 @@ document.addEventListener('DOMContentLoaded', function () {
   <!-- MODAL CHÀO MỪNG KHI NHẤN VÀO LOGO DÒNG HỌ -->
   <style id="logo-welcome-modal-style">
     #logoWelcomeModal {
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
     #logoWelcomeModal.flex {
-      animation: lwFadeIn 0.25s ease both;
+      animation: lwFadeIn 0.2s ease both;
     }
     #logoWelcomeModal.flex .lw-card {
-      animation: lwPopIn 0.35s cubic-bezier(0.2, 0.9, 0.25, 1.12) both;
+      animation: lwPopIn 0.28s cubic-bezier(0.2, 0.9, 0.25, 1.1) both;
     }
     @keyframes lwFadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
     }
     @keyframes lwPopIn {
-      from { opacity: 0; transform: translateY(20px) scale(0.94); }
+      from { opacity: 0; transform: translateY(12px) scale(0.95); }
       to { opacity: 1; transform: none; }
     }
     .lw-card {
       position: relative;
       width: 100%;
-      max-width: 28rem;
-      max-height: calc(100dvh - 2rem);
+      max-width: 21rem;
+      max-height: calc(100dvh - 1.5rem);
       overflow-y: auto;
-      border-radius: 1.5rem;
+      border-radius: 1.1rem;
       background: linear-gradient(180deg, #FFFDF9 0%, #FDF4DC 100%);
-      border: 2.5px solid #C59B27;
-      box-shadow: 0 28px 65px -12px rgba(45, 5, 5, 0.65), inset 0 0 0 5px rgba(255, 255, 255, 0.65);
+      border: 2px solid #C59B27;
+      box-shadow: 0 18px 42px -10px rgba(45, 5, 5, 0.6), inset 0 0 0 3px rgba(255, 255, 255, 0.65);
     }
     .lw-banner {
       position: relative;
-      height: 6.5rem;
+      height: 3.6rem;
       background: linear-gradient(135deg, #7A1616 0%, #9E2424 52%, #5C0E0E 100%);
-      border-bottom: 2px solid #C59B27;
+      border-bottom: 1.5px solid #C59B27;
       overflow: hidden;
     }
     .lw-banner::before {
@@ -17396,41 +17414,41 @@ document.addEventListener('DOMContentLoaded', function () {
       position: absolute;
       inset: 0;
       opacity: 0.14;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 3l5 10-5 10-5-10zM3 24l10-5 10 5-10 5zM45 24l-10 5-10-5 10-5zM24 45l-5-10 5-10 5 10z' fill='none' stroke='%23FDE68A' stroke-width='1.1'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 48 48'%3E%3Cpath d='M24 3l5 10-5 10-5-10zM3 24l10-5 10 5-10 5zM45 24l-10 5-10-5 10-5zM24 45l-5-10 5-10 5 10z' fill='none' stroke='%23FDE68A' stroke-width='1.1'/%3E%3C/svg%3E");
     }
     .lw-close {
       position: absolute;
-      top: 0.75rem;
-      right: 0.75rem;
+      top: 0.45rem;
+      right: 0.45rem;
       z-index: 5;
-      width: 2.15rem;
-      height: 2.15rem;
-      min-height: 2.15rem;
+      width: 1.65rem;
+      height: 1.65rem;
+      min-height: 1.65rem;
       border-radius: 9999px;
       border: 1px solid rgba(253, 230, 138, 0.45);
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.28);
       color: #FEF3C7;
-      font-size: 0.95rem;
+      font-size: 0.78rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
+      transition: background 0.15s;
     }
     .lw-close:hover {
-      background: rgba(0, 0, 0, 0.48);
+      background: rgba(0, 0, 0, 0.5);
     }
     .lw-logo-ring {
       position: relative;
       z-index: 2;
-      width: 7.5rem;
-      height: 7.5rem;
-      margin: -3.75rem auto 0;
+      width: 4.5rem;
+      height: 4.5rem;
+      margin: -2.25rem auto 0;
       border-radius: 9999px;
-      padding: 0.28rem;
+      padding: 0.18rem;
       background: linear-gradient(145deg, #FDE68A, #C59B27 55%, #8B1E1E);
-      box-shadow: 0 10px 26px rgba(92, 14, 14, 0.45), 0 0 0 4px #FFFDF9;
+      box-shadow: 0 6px 16px rgba(92, 14, 14, 0.4), 0 0 0 3px #FFFDF9;
     }
     .lw-logo-inner {
       width: 100%;
@@ -17452,49 +17470,61 @@ document.addEventListener('DOMContentLoaded', function () {
     .lw-couplet-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.65rem;
+      gap: 0.4rem;
     }
     .lw-couplet-scroll {
       position: relative;
-      padding: 0.85rem 0.65rem;
-      border-radius: 0.9rem;
+      padding: 0.45rem 0.35rem;
+      border-radius: 0.65rem;
       background: linear-gradient(180deg, #8B1E1E 0%, #681212 100%);
-      border: 1.5px solid #C59B27;
-      box-shadow: 0 6px 16px rgba(92, 14, 14, 0.28), inset 0 0 0 3px rgba(253, 230, 138, 0.16);
+      border: 1px solid #C59B27;
+      box-shadow: 0 3px 8px rgba(92, 14, 14, 0.25), inset 0 0 0 2px rgba(253, 230, 138, 0.15);
       text-align: center;
     }
     .lw-couplet-scroll::before,
     .lw-couplet-scroll::after {
       content: "❖";
       display: block;
-      font-size: 0.65rem;
+      font-size: 0.5rem;
       line-height: 1;
       color: #FDE68A;
       opacity: 0.85;
     }
     .lw-couplet-scroll::before {
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.18rem;
     }
     .lw-couplet-scroll::after {
-      margin-top: 0.3rem;
+      margin-top: 0.18rem;
     }
     .lw-couplet-text {
       font-family: 'Playfair Display', serif;
       font-weight: 800;
-      font-size: 0.98rem;
-      line-height: 1.35;
+      font-size: 0.76rem;
+      line-height: 1.25;
       color: #FDE68A;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       text-shadow: 0 1px 2px rgba(35, 4, 4, 0.65);
     }
-    @media (max-width: 400px) {
-      .lw-couplet-grid {
-        grid-template-columns: 1fr;
-      }
+    .lw-close-btn {
+      width: 100%;
+      padding: 0.45rem 0.9rem;
+      min-height: 2.1rem;
+      border-radius: 0.65rem;
+      background: linear-gradient(180deg, #9E2424 0%, #7A1616 100%);
+      color: #FEF3C7 !important;
+      font-weight: 700;
+      font-size: 0.8rem;
+      border: 1px solid #C59B27;
+      box-shadow: 0 3px 8px rgba(92, 14, 14, 0.28);
+      cursor: pointer;
+      transition: filter 0.15s;
+    }
+    .lw-close-btn:hover {
+      filter: brightness(1.08);
     }
   </style>
 
-  <div id="logoWelcomeModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center p-4 z-50" role="dialog" aria-modal="true" aria-labelledby="lwWelcomeTitle" onclick="if(event.target===this) closeModal('logoWelcomeModal')">
+  <div id="logoWelcomeModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center p-3 z-50" role="dialog" aria-modal="true" aria-labelledby="lwWelcomeTitle" onclick="if(event.target===this) closeModal('logoWelcomeModal')">
     <div class="lw-card">
       <div class="lw-banner">
         <button type="button" onclick="closeModal('logoWelcomeModal')" aria-label="Đóng hộp thoại" class="lw-close">✕</button>
@@ -17506,12 +17536,12 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
       </div>
 
-      <div class="px-5 pt-4 pb-6 text-center space-y-4">
-        <div class="space-y-1.5">
-          <span class="inline-block px-3 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-[11px] font-bold uppercase tracking-widest text-[#8B1E1E]">
+      <div class="px-3.5 pt-2.5 pb-3.5 text-center space-y-2.5">
+        <div class="space-y-1">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-[9.5px] font-bold uppercase tracking-wider text-[#8B1E1E]">
             Ngô Đình Gia Tộc • Phúc Hoà
           </span>
-          <h3 id="lwWelcomeTitle" class="font-serif-vn text-xl sm:text-2xl font-extrabold text-[#8B1E1E] leading-snug">
+          <h3 id="lwWelcomeTitle" class="font-serif-vn text-base sm:text-lg font-extrabold text-[#8B1E1E] leading-snug">
             Chào mừng bạn đến với họ Ngô Đình
           </h3>
         </div>
@@ -17526,12 +17556,12 @@ document.addEventListener('DOMContentLoaded', function () {
           </div>
         </div>
 
-        <p class="text-xs text-stone-600 leading-relaxed">
+        <p class="text-[11px] text-stone-600 leading-snug">
           Làng Phúc Hoà, TDP. Thống Nhất, phường Hiệp Hoà, TP. Bắc Ninh
         </p>
 
-        <div class="pt-1">
-          <button type="button" onclick="closeModal('logoWelcomeModal')" class="w-full py-2.5 px-5 rounded-xl bg-gradient-to-b from-[#9E2424] to-[#7A1616] hover:from-[#8B1E1E] hover:to-[#5C0E0E] text-amber-100 font-bold text-sm border border-[#C59B27] shadow-md transition cursor-pointer">
+        <div class="pt-0.5">
+          <button type="button" onclick="closeModal('logoWelcomeModal')" class="lw-close-btn">
             Đóng
           </button>
         </div>
@@ -17617,6 +17647,59 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       });
     </script>
+
+
+  <script>
+    (function () {
+      function fitHeaderTagline() {
+        var el = document.getElementById('headerTaglineText');
+        var headerRow = document.getElementById('headerMainRow');
+        if (!el || !headerRow) return;
+
+        el.style.transform = '';
+        el.style.letterSpacing = '';
+        el.style.wordSpacing = '';
+
+        var rectEl = el.getBoundingClientRect();
+        var rectRow = headerRow.getBoundingClientRect();
+        var rightPad = window.innerWidth <= 639 ? 8 : 12;
+        var availWidth = rectRow.right - rectEl.left - rightPad;
+
+        if (availWidth <= 40) return;
+
+        var naturalWidth = el.scrollWidth;
+        if (naturalWidth > availWidth) {
+          var ratio = availWidth / naturalWidth;
+          // Dồn nhẹ khoảng cách chữ trước để giữ chiều cao chữ rõ nét
+          if (ratio < 1 && ratio >= 0.86) {
+            el.style.letterSpacing = '-0.035em';
+            el.style.wordSpacing = '-0.12em';
+            naturalWidth = el.scrollWidth;
+            ratio = Math.min(1, availWidth / naturalWidth);
+          } else if (ratio < 0.86) {
+            el.style.letterSpacing = '-0.04em';
+            el.style.wordSpacing = '-0.14em';
+            naturalWidth = el.scrollWidth;
+            ratio = Math.min(1, availWidth / naturalWidth);
+          }
+          if (ratio < 0.995) {
+            el.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+          }
+        }
+      }
+
+      window.addEventListener('resize', fitHeaderTagline);
+      window.addEventListener('orientationchange', function () {
+        setTimeout(fitHeaderTagline, 120);
+      });
+      document.addEventListener('DOMContentLoaded', fitHeaderTagline);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitHeaderTagline);
+      }
+      setTimeout(fitHeaderTagline, 100);
+      setTimeout(fitHeaderTagline, 500);
+    })();
+  </script>
 
 </body>
 </html>
