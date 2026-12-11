@@ -934,19 +934,27 @@
     .ct-h{font-family:'Playfair Display',serif;font-weight:700;color:#8B1E1E;font-size:1.15rem}
     .ct-sub{font-size:.78rem;color:#78716c;margin-top:.15rem}
     .ct-gt{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#8B1E1E;border-bottom:1px solid #FDE68A;padding:.9rem 0 .35rem;margin-bottom:.55rem}
-    .ct-people{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
-    .ct-person{border:1px solid #FDE68A;border-radius:.75rem;background:#fff;padding:.7rem .8rem}
-    .ct-role{font-size:.68rem;font-weight:700;color:#8B1E1E;text-transform:uppercase;letter-spacing:.03em}
-    .ct-name{font-weight:700;color:#2C1E16;margin:.1rem 0 .35rem}
-    .ct-meta{font-size:.76rem;color:#57534e;line-height:1.4}
-    .ct-act{display:flex;gap:.4rem;margin-top:.5rem;flex-wrap:wrap}
-    .ct-a,.ct-btn{display:inline-flex;align-items:center;gap:.3rem;padding:.35rem .7rem;border-radius:.6rem;font-size:.75rem;font-weight:700;cursor:pointer;border:1px solid #C59B27;background:#FFF9EC;color:#8B1E1E;text-decoration:none}
+    .ct-people{display:grid;gap:.65rem;grid-template-columns:1fr}
+    @media(min-width:768px){.ct-people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .ct-person{border:1px solid #FDE68A;border-radius:.75rem;background:#fff;padding:.65rem .75rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;transition:border-color .15s,box-shadow .15s}
+    .ct-person:hover{border-color:#C59B27;box-shadow:0 3px 10px rgba(139,30,30,.08)}
+    .ct-role{font-size:.66rem;font-weight:700;color:#8B1E1E;text-transform:uppercase;letter-spacing:.03em}
+    .ct-name{font-weight:700;color:#2C1E16;margin:.08rem 0 .25rem;font-size:.9rem}
+    .ct-meta-list{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .55rem;font-size:.74rem;color:#57534e;line-height:1.4}
+    .ct-meta-item{display:inline-flex;align-items:center;gap:.2rem}
+    .ct-meta-item:not(:last-child)::after{content:"•";margin-left:.45rem;color:#D6D3D1;font-weight:700}
+    .ct-meta{font-size:.76rem;color:#57534e;line-height:1.4;word-break:break-word}
+    .ct-act{display:flex;flex-direction:column;gap:.32rem;flex-shrink:0;align-items:stretch}
+    .ct-a,.ct-btn{display:inline-flex;align-items:center;justify-content:center;gap:.25rem;padding:.3rem .6rem;border-radius:.55rem;font-size:.72rem;font-weight:700;cursor:pointer;border:1px solid #C59B27;background:#FFF9EC;color:#8B1E1E;text-decoration:none;white-space:nowrap}
     .ct-a:hover{background:#FDE68A}
-    .ct-top{display:flex;gap:.65rem;align-items:flex-start}
+    .ct-top{display:flex;gap:.6rem;align-items:center;min-width:0;flex:1}
     .ct-info{min-width:0;flex:1}
-    .ct-av{width:3rem;height:3rem;border-radius:9999px;object-fit:cover;border:2px solid #C59B27;flex-shrink:0;background:#FEF3C7}
+    .ct-av{width:2.9rem;height:2.9rem;border-radius:9999px;object-fit:cover;border:2px solid #C59B27;flex-shrink:0;background:#FEF3C7}
     .ct-av-i{display:flex;align-items:center;justify-content:center;font-weight:700;color:#8B1E1E;font-size:1.05rem}
-    .ct-meta{word-break:break-word}
+    @media(max-width:420px){
+      .ct-person{padding:.6rem}
+      .ct-a{padding:.26rem .48rem;font-size:.68rem}
+    }
     .ct-btn.pri{background:#8B1E1E;color:#FEF3C7}.ct-btn.pri:hover{background:#681212}
     .ct-btn.ok{background:#047857;color:#fff;border-color:#047857}.ct-btn.no{background:#fff;color:#B91C1C;border-color:#FCA5A5}
     .ct-btn:disabled{opacity:.5;cursor:not-allowed}
@@ -966,9 +974,18 @@
     .ct-rp dt{color:#78716c}.ct-rp dd{margin:0;font-weight:600;color:#2C1E16;word-break:break-word}
     .ct-badge{display:inline-block;padding:.1rem .5rem;border-radius:999px;font-size:.68rem;font-weight:700}
     .ct-badge.pending{background:#FEF3C7;color:#92400E}.ct-badge.approved{background:#D1FAE5;color:#065F46}.ct-badge.rejected{background:#FEE2E2;color:#991B1B}
-    .ct-filter{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem}
-    .ct-filter button{padding:.3rem .7rem;border-radius:999px;border:1px solid #FDE68A;background:#fff;font-size:.75rem;font-weight:700;cursor:pointer;color:#57534e}
-    .ct-filter button.on{background:#8B1E1E;color:#FEF3C7}
+    .ct-filter{display:flex;align-items:center;gap:.35rem;flex-wrap:nowrap;margin-top:.6rem;width:100%}
+    .ct-filter button{padding:.35rem .65rem;border-radius:999px;border:1px solid #FDE68A;background:#fff;font-size:.74rem;font-weight:700;cursor:pointer;color:#57534e;white-space:nowrap;flex-shrink:0;min-height:auto!important}
+    .ct-filter button.on{background:#8B1E1E;color:#FEF3C7;border-color:#C59B27}
+    .ct-filter button.ct-reload-btn{margin-left:auto}
+    @media(max-width:639px){
+      .ct-filter{gap:.22rem}
+      .ct-filter button{flex:1 1 0;min-width:0;padding:.34rem .2rem;font-size:10.5px;letter-spacing:-0.02em;text-align:center;justify-content:center}
+      .ct-filter button.ct-reload-btn{margin-left:0;flex:0.95 1 0}
+    }
+    @media(max-width:360px){
+      .ct-filter button{font-size:9.5px;padding:.32rem .12rem}
+    }
 
     /* ==== THÔNG BÁO TIN CẦN DUYỆT TRÊN AVATAR (Trưởng họ / Trưởng cành) ==== */
     .hb-avwrap{position:relative;flex-shrink:0;display:flex}
@@ -1026,7 +1043,7 @@
     .ct-cnt{display:inline-block;vertical-align:middle;margin-left:.35rem;padding:.08rem .55rem;border-radius:999px;font-family:'Be Vietnam Pro',sans-serif;font-size:.7rem;font-weight:700;background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
     .ct-cnt.has{background:#8B1E1E;color:#FEF3C7;border-color:#C59B27}
     .ct-people.ct-wide{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
-    .ct-rv{border-left-width:4px}
+    .ct-rv{border-left-width:4px;display:block}
     .ct-rv.birth{border-left-color:#16A34A}.ct-rv.wedding{border-left-color:#DC2626}.ct-rv.death{border-left-color:#111}
     .ct-rv .ct-av{font-size:1.35rem}
     .ct-rv.birth .ct-av{border-color:#16A34A;background:#F0FDF4}
@@ -2658,6 +2675,79 @@ document.addEventListener('DOMContentLoaded', function () {
       transition: box-shadow 0.25s ease, transform 0.2s ease;
     }
   </style>
+<style id="pc-layout-fix">
+  /* 1. Khắc phục chữ "Uống Nước Nhớ Nguồn • Gia Tộc Trường Tồn" bị chìm phía sau cụm Admin */
+  header.royal-header-bg #headerMainRow {
+    position: relative;
+    z-index: 20;
+    align-items: center !important;
+    gap: 1rem !important;
+  }
+  header.royal-header-bg #headerBrandWrap {
+    position: relative;
+    z-index: 30;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+  header.royal-header-bg #headerControlsWrap {
+    position: relative;
+    z-index: 25;
+    flex: 0 0 auto !important;
+  }
+  header.royal-header-bg #headerBrandWrap > div:last-child > div:first-child {
+    position: relative;
+    z-index: 35;
+    color: #FDE68A !important;
+    -webkit-text-fill-color: #FDE68A !important;
+    text-shadow: 0 1px 3px rgba(45, 5, 5, 0.92), 0 0 10px rgba(253, 230, 138, 0.35);
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    line-height: 1.35 !important;
+    margin-bottom: 2px;
+  }
+
+  /* 2. Tab Liên Lạc trên PC (>= 768px): Luôn hiển thị 2 người trên 1 dòng cân đối */
+  @media (min-width: 768px) {
+    #tab-contact .ct-grid {
+      grid-template-columns: 7.5fr 4.5fr !important;
+      align-items: start;
+    }
+    #tab-contact .ct-people {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 0.75rem !important;
+    }
+    #tab-contact .ct-person {
+      min-width: 0;
+      padding: 0.65rem 0.7rem !important;
+      gap: 0.45rem !important;
+    }
+    #tab-contact .ct-top {
+      min-width: 0;
+      flex: 1 1 auto;
+      gap: 0.5rem !important;
+    }
+    #tab-contact .ct-info {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    #tab-contact .ct-name {
+      font-size: 0.86rem !important;
+      line-height: 1.3;
+    }
+    #tab-contact .ct-meta-list {
+      font-size: 0.71rem !important;
+    }
+    #tab-contact .ct-act {
+      flex-shrink: 0;
+    }
+    #tab-contact .ct-a {
+      padding: 0.26rem 0.5rem !important;
+      font-size: 0.7rem !important;
+    }
+  }
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -3845,7 +3935,7 @@ document.addEventListener('DOMContentLoaded', function () {
               <div><label>Cha của cháu (gõ tên để tìm, bấm để chọn) *</label><div class="ct-cb"><input id="ctQ_birth" autocomplete="off" placeholder="Gõ tên cha hoặc bấm để chọn..." oninput="ctCbInput('birth')" onfocus="ctCbOpen('birth')" onclick="ctCbOpen('birth')" onkeydown="ctCbKey(event,'birth')"><input type="hidden" id="ctM_birth"><div class="ct-cb-list" id="ctL_birth" hidden></div></div></div>
               <div><label>Mẹ của cháu (chọn theo vợ của cha trong phả đồ) *</label><select id="ctB_mother" disabled><option value="">— Chọn cha trước —</option></select></div>
               <div class="ct-row"><div><label>Họ tên cháu *</label><input id="ctB_name"></div><div><label>Giới tính *</label><select id="ctB_gender"><option>Nam</option><option>Nữ</option></select></div></div>
-              <div><label id="ctAvLb_birth">Ảnh đại diện của cháu</label><div class="ct-avp"><div class="ct-avp-pv" id="ctAvP_birth">📷</div><div class="ct-avp-b"><div class="ct-act" style="margin:0"><label class="ct-btn" style="cursor:pointer">📷 Chọn ảnh<input type="file" accept="image/*" hidden onchange="ctPickAvatar(this,'birth')"></label><button type="button" class="ct-btn no" id="ctAvX_birth" onclick="ctClearAvatar('birth')" style="display:none">✕ Bỏ ảnh</button></div><div class="ct-hint">Không bắt buộc. Ảnh được tự thu nhỏ trước khi gửi.</div></div><input type="hidden" id="ctAv_birth"></div></div>
+              <div><label id="ctAvLb_birth">Ảnh đại diện của cháu</label><div class="ct-avp"><div class="ct-avp-pv" id="ctAvP_birth">📷</div><div class="ct-avp-b"><div class="ct-act" style="margin:0;flex-direction:row;flex-wrap:wrap"><label class="ct-btn pri" style="cursor:pointer" title="Mở camera điện thoại chụp ảnh trực tiếp">📸 Camera<input type="file" accept="image/*" capture="environment" hidden onchange="ctPickAvatar(this,'birth',100)"></label><label class="ct-btn" style="cursor:pointer" title="Chọn ảnh có sẵn trong máy">🖼️ Thư viện<input type="file" accept="image/*" hidden onchange="ctPickAvatar(this,'birth',100)"></label><button type="button" class="ct-btn no" id="ctAvX_birth" onclick="ctClearAvatar('birth')" style="display:none">✕ Bỏ ảnh</button></div><div class="ct-hint">Chụp trực tiếp bằng Camera hoặc chọn ảnh, tự động nén tối đa 100KB làm ảnh đại diện trong CSDL.</div></div><input type="hidden" id="ctAv_birth"></div></div>
               <div class="ct-row"><div><label>Ngày sinh (dương lịch) *</label><input id="ctB_date" type="date"></div><div><label>Là con thứ mấy (tự động)</label><input id="ctB_order" type="number" min="1" max="30"></div></div>
               <div class="ct-hint" id="ctB_hint"></div>
               <div><label>Nơi ở hiện tại</label><input id="ctB_addr" placeholder="Làng Phúc Hoà, Hiệp Hoà, Bắc Ninh"></div>
@@ -3883,7 +3973,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <button type="button" data-f="pending" class="on" onclick="ctSetFilter('pending')">Chờ duyệt</button>
           <button type="button" data-f="approved" onclick="ctSetFilter('approved')">Đã duyệt</button>
           <button type="button" data-f="rejected" onclick="ctSetFilter('rejected')">Từ chối</button>
-          <button type="button" onclick="ctLoadReports(true)" style="margin-left:auto">🔄 Tải lại</button>
+          <button type="button" class="ct-reload-btn" onclick="ctLoadReports(true)">🔄 Tải lại</button>
         </div>
         <div id="ctReports"></div>
       </div>
@@ -16248,15 +16338,18 @@ document.addEventListener('DOMContentLoaded', function () {
       const zaloHref = ctZaloHref(c.zalo, digits);
       const ini = (String(c.name || '').trim().split(/\s+/).filter(w => /^\p{L}/u.test(w)).pop() || '').charAt(0).toUpperCase() || '👤';
       const av = c.avatar ? `<img class="ct-av" src="${ctEsc(c.avatar)}" alt="">` : `<div class="ct-av ct-av-i">${ctEsc(ini)}</div>`;
+      const metaItems = [
+        c.job ? `<span class="ct-meta-item">💼 ${ctEsc(c.job)}</span>` : '',
+        c.phone ? `<span class="ct-meta-item">📞 ${ctEsc(c.phone)}</span>` : '',
+        c.addr ? `<span class="ct-meta-item">📍 ${ctEsc(c.addr)}</span>` : '',
+        c.email ? `<span class="ct-meta-item">✉️ ${ctEsc(c.email)}</span>` : '',
+        c.note ? `<span class="ct-meta-item">📝 ${ctEsc(c.note)}</span>` : ''
+      ].filter(Boolean).join('');
       return `<div class="ct-person">
         <div class="ct-top">${av}<div class="ct-info">
           <div class="ct-role">${ctEsc(c.role)}</div>
           <div class="ct-name">${ctEsc(c.name || c.role)}</div>
-          ${c.job ? `<div class="ct-meta">💼 ${ctEsc(c.job)}</div>` : ''}
-          ${c.phone ? `<div class="ct-meta">📞 ${ctEsc(c.phone)}</div>` : ''}
-          ${c.addr ? `<div class="ct-meta">📍 ${ctEsc(c.addr)}</div>` : ''}
-          ${c.email ? `<div class="ct-meta">✉️ ${ctEsc(c.email)}</div>` : ''}
-          ${c.note ? `<div class="ct-meta">📝 ${ctEsc(c.note)}</div>` : ''}
+          ${metaItems ? `<div class="ct-meta-list">${metaItems}</div>` : ''}
         </div></div>
         ${(digits || zaloHref) ? `<div class="ct-act">
           ${digits ? `<a class="ct-a" href="tel:${ctEsc(digits)}">📞 Gọi</a>` : ''}
@@ -16411,14 +16504,22 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     /* ---------- Ảnh đại diện (cháu / vợ / chàng rể) ---------- */
-    async function ctPickAvatar(inp, key) {
+    async function ctPickAvatar(inp, key, maxKB = 100) {
       const f = inp.files && inp.files[0]; if (!f) return;
-      if (!/^image\//.test(f.type)) { inp.value = ''; return alert('Vui lòng chọn file ảnh!'); }
+      if (!/^image\//.test(f.type)) { inp.value = ''; return alert('Vui lòng chọn file ảnh hoặc chụp ảnh từ Camera!'); }
       try {
-        const url = await compressImageToTargetKB(f, { minKB: 25, maxKB: 55, squareSize: 360 });
+        const limitKB = Number(maxKB) || 100;
+        const url = await compressImageToTargetKB(f, {
+          minKB: Math.min(45, Math.round(limitKB * 0.5)),
+          maxKB: limitKB,
+          squareSize: limitKB >= 90 ? 480 : 360
+        });
         document.getElementById('ctAv_' + key).value = url;
         document.getElementById('ctAvP_' + key).innerHTML = `<img alt="" src="${url}">`;
         document.getElementById('ctAvX_' + key).style.display = '';
+        const kb = Math.max(1, Math.round(estimateDataUrlBytes(url) / 1024));
+        const hintEl = document.getElementById('ctAvP_' + key)?.parentElement?.querySelector('.ct-hint');
+        if (hintEl) hintEl.textContent = `✅ Đã nén ảnh đại diện còn ${kb}KB (≤ ${limitKB}KB) — sẵn sàng lưu vào CSDL.`;
       } catch (e) { alert('Không xử lý được ảnh: ' + (e.message || e)); }
       inp.value = '';
     }
