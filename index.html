@@ -2469,6 +2469,168 @@ document.addEventListener('DOMContentLoaded', function () {
       #familyTreeContainer .member-node-card { box-shadow: none !important; transform: none !important; }
     }
   </style>
+  <style id="red-gold-and-mobile-legend-v5">
+    /* =====================================================================
+       1) HIỆU ỨNG VÀNG ĐỎ ÁNH KIM CHO TIÊU ĐỀ "NGÔ ĐÌNH GIA TỘC"
+       ===================================================================== */
+    @keyframes redGoldMetallicFlow {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    header h1.red-gold-metallic-title {
+      position: relative;
+      display: inline-block;
+      background-image: linear-gradient(
+        112deg,
+        #FFDF73 0%,
+        #F59E0B 16%,
+        #DC2626 32%,
+        #FFF8DC 47%,
+        #FBBF24 58%,
+        #B91C1C 74%,
+        #FDE68A 88%,
+        #FFDF73 100%
+      ) !important;
+      background-size: 260% 260% !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      color: transparent !important;
+      animation: redGoldMetallicFlow 4.8s ease-in-out infinite !important;
+      filter: drop-shadow(0 1px 0 rgba(255, 244, 194, 0.42))
+              drop-shadow(0 2px 5px rgba(55, 4, 4, 0.85))
+              drop-shadow(0 0 12px rgba(245, 158, 11, 0.32));
+      text-shadow: none !important;
+    }
+
+    /* =====================================================================
+       2) THANH CHÚ GIẢI PHẢ ĐỒ:
+          - PC (> 767px): Giữ nguyên 1 hàng ngang như cũ (nhờ display: contents)
+          - Điện thoại (<= 767px): Chia 3 dòng tự co giãn đều khoảng cách
+            Dòng 1: Trưởng họ | Trưởng cành
+            Dòng 2: Nam C1 | Nam C2 | Nam C3 | Nam C4
+            Dòng 3: Nữ C1  | Nữ C2  | Nữ C3  | Nữ C4
+       ===================================================================== */
+    .tree-legend .tl-row {
+      display: contents;
+    }
+    .tree-legend .tl-chip,
+    .tree-legend .tl-branch-head-wrap > button.tl-chip {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 0.22em;
+      padding: 4px 2px !important;
+      border-radius: 10px !important;
+      border-width: 2px !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: clip;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-size: clamp(8.5px, 1.12cqw, 12px);
+      cursor: pointer;
+      user-select: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 3px 8px -3px var(--chip-sh, rgba(0,0,0,.28)),
+                  inset 0 1px 0 rgba(255,255,255,.55);
+    }
+    .tree-legend .tl-chip.tl-lead { flex-grow: 1.32; }
+    .tree-legend .tl-chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 2px 4px rgba(0,0,0,.14), 0 8px 16px -4px var(--chip-sh, rgba(0,0,0,.35)), inset 0 1px 0 rgba(255,255,255,.6);
+    }
+    .tree-legend .tl-chip:active { transform: scale(0.97); }
+    .tree-legend .tl-chip.tl-active,
+    .tree-legend .tl-branch-head-wrap.tl-active > button {
+      outline: 2.5px solid #DC2626;
+      outline-offset: 1px;
+    }
+
+    /* Màu nền & đổ bóng theo class từng nút (không phụ thuộc nth-child) */
+    .tree-legend .tl-c-clan   { --chip-sh: rgba(202,138,4,.55); background: linear-gradient(150deg,#FFFDEB,#FFE680 50%,#F2B705) !important; border-color:#C98A00 !important; }
+    .tree-legend .tl-c-bhead  { --chip-sh: rgba(41,37,36,.45); }
+    .tree-legend .tl-c-m1     { --chip-sh: rgba(180,83,9,.50);  background: linear-gradient(150deg,#FFF3C4,#F5CF55 52%,#D99A12) !important; border-color:#A8700F !important; }
+    .tree-legend .tl-c-m2     { --chip-sh: rgba(194,65,12,.55); background: linear-gradient(150deg,#F59A72,#E0583A 52%,#AE2F1B) !important; border-color:#8E2614 !important; }
+    .tree-legend .tl-c-m3     { --chip-sh: rgba(21,128,61,.55); background: linear-gradient(150deg,#6FCB8B,#2F9E5A 52%,#14693A) !important; border-color:#0F5430 !important; }
+    .tree-legend .tl-c-m4     { --chip-sh: rgba(29,78,216,.55); background: linear-gradient(150deg,#7DB1F7,#3B7BE0 52%,#1B4AAE) !important; border-color:#173C8C !important; }
+    .tree-legend .tl-c-f1     { --chip-sh: rgba(217,119,6,.40); background: linear-gradient(150deg,#FFFEF5,#FDF0C2 52%,#F5D78A) !important; border-color:#E2B04A !important; }
+    .tree-legend .tl-c-f2     { --chip-sh: rgba(225,29,72,.40); background: linear-gradient(150deg,#FFF8F9,#FFDDE3 52%,#F8A9B9) !important; border-color:#EE8FA4 !important; }
+    .tree-legend .tl-c-f3     { --chip-sh: rgba(21,128,61,.40); background: linear-gradient(150deg,#F8FFF9,#D8F6E2 52%,#9BDDB2) !important; border-color:#63C08A !important; }
+    .tree-legend .tl-c-f4     { --chip-sh: rgba(109,40,217,.40);background: linear-gradient(150deg,#FBF9FF,#E8E1FD 52%,#BBABF0) !important; border-color:#9E88E3 !important; }
+
+    /* Giao diện Điện thoại & Máy tính bảng nhỏ (<= 767px): 3 dòng tự co giãn đều */
+    @media (max-width: 767px) {
+      .tree-legend {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 6px !important;
+        padding: 7px !important;
+        container-type: normal !important;
+      }
+      .tree-legend .tl-row {
+        display: grid !important;
+        gap: 6px !important;
+        width: 100% !important;
+        align-items: stretch !important;
+      }
+      /* Dòng 1: 2 cột bằng nhau (Trưởng họ | Trưởng cành) */
+      .tree-legend .tl-row-1 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      /* Dòng 2 & 3: 4 cột bằng nhau (Cành 1 | Cành 2 | Cành 3 | Cành 4) */
+      .tree-legend .tl-row-2,
+      .tree-legend .tl-row-3 {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      }
+      .tree-legend .tl-branch-head-wrap {
+        width: 100% !important;
+        flex: none !important;
+      }
+      .tree-legend .tl-chip,
+      .tree-legend .tl-branch-head-wrap > button.tl-chip {
+        width: 100% !important;
+        min-height: 33px !important;
+        padding: 5px 4px !important;
+        font-size: clamp(10.5px, 2.9vw, 12px) !important;
+        gap: 3px !important;
+        letter-spacing: -0.01em !important;
+        border-radius: 9px !important;
+      }
+      .tree-legend .tl-full-label {
+        display: inline !important;
+      }
+      .tree-legend .tl-short-label {
+        display: none !important;
+      }
+      /* Căn chỉnh dropdown Trưởng cành trên điện thoại không bị tràn lề phải */
+      .tree-legend .tl-branch-dropdown {
+        left: auto !important;
+        right: 0 !important;
+        transform: none !important;
+        min-width: 210px !important;
+      }
+    }
+    @media (max-width: 360px) {
+      .tree-legend {
+        gap: 5px !important;
+        padding: 6px !important;
+      }
+      .tree-legend .tl-row {
+        gap: 4px !important;
+      }
+      .tree-legend .tl-chip,
+      .tree-legend .tl-branch-head-wrap > button.tl-chip {
+        font-size: 10px !important;
+        padding: 4px 2px !important;
+        gap: 2px !important;
+      }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -2486,7 +2648,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <div class="text-[9px] sm:text-xs uppercase tracking-wide sm:tracking-widest text-amber-300 font-semibold leading-tight truncate">
             Uống Nước Nhớ Nguồn <span class="inline">• Gia Tộc Trường Tồn</span>
           </div>
-          <h1 class="font-serif-vn text-[14px] sm:text-2xl md:text-3xl font-extrabold gold-gradient-text tracking-normal sm:tracking-wide leading-tight break-words">
+          <h1 class="font-serif-vn text-[15px] sm:text-2xl md:text-3xl font-extrabold red-gold-metallic-title tracking-normal sm:tracking-wide leading-tight break-words" data-text="NGÔ ĐÌNH GIA TỘC">
             NGÔ ĐÌNH GIA TỘC
           </h1>
           <p class="text-[10px] sm:text-xs md:text-sm text-amber-100/90 mt-0.5 leading-snug line-clamp-2 sm:line-clamp-none">
@@ -2799,55 +2961,64 @@ document.addEventListener('DOMContentLoaded', function () {
             </div>
           </div>
           <div class="tree-legend mb-3 bg-stone-50/95 border border-amber-200/90 rounded-xl no-print" role="list" aria-label="Chú giải màu phả đồ">
-            <button type="button" role="listitem" data-legend-key="clan-head" onclick="handleLegendChipClick('clan-head', this)" title="Nhấn để định vị Trưởng họ trên sơ đồ và xem thông tin chi tiết" class="tl-chip tl-lead inline-flex items-center justify-center font-extrabold text-amber-950 border-2 border-red-600" style="background: linear-gradient(135deg, #FEF9C3, #FDE047); box-shadow: 0 0 8px rgba(220,38,38,0.45);">
-              <span>👑</span><span class="tl-full-label">Trưởng họ</span><span class="tl-short-label">Tr.Họ</span>
-            </button>
-            <div class="tl-branch-head-wrap" id="legendBranchHeadWrap" role="listitem">
-              <button type="button" id="btnLegendBranchHead" data-legend-key="branch-head" onclick="toggleBranchHeadDropdown(event)" title="Nhấn để chọn Trưởng cành 2, Cành 3 hoặc Cành 4" aria-haspopup="true" aria-expanded="false" class="tl-chip tl-lead inline-flex items-center justify-center font-bold text-stone-800 bg-white border-2 border-red-600">
-                <span>🔷</span><span class="tl-full-label">Trưởng cành ▾</span><span class="tl-short-label">Tr.Cành▾</span>
+            <!-- Dòng 1 trên Mobile: Trưởng họ và Trưởng cành -->
+            <div class="tl-row tl-row-1">
+              <button type="button" role="listitem" data-legend-key="clan-head" onclick="handleLegendChipClick('clan-head', this)" title="Nhấn để định vị Trưởng họ trên sơ đồ và xem thông tin chi tiết" class="tl-chip tl-lead tl-c-clan inline-flex items-center justify-center font-extrabold text-amber-950 border-2 border-red-600">
+                <span>👑</span><span class="tl-full-label">Trưởng họ</span><span class="tl-short-label">Trưởng họ</span>
               </button>
-              <div id="legendBranchHeadMenu" class="tl-branch-dropdown hidden" role="menu" aria-label="Chọn Trưởng cành">
-                <div class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#8B1E1E] border-b border-amber-200 mb-1">
-                  Chọn Trưởng cành định vị:
+              <div class="tl-branch-head-wrap" id="legendBranchHeadWrap" role="listitem">
+                <button type="button" id="btnLegendBranchHead" data-legend-key="branch-head" onclick="toggleBranchHeadDropdown(event)" title="Nhấn để chọn Trưởng cành 2, Cành 3 hoặc Cành 4" aria-haspopup="true" aria-expanded="false" class="tl-chip tl-lead tl-c-bhead inline-flex items-center justify-center font-bold text-stone-800 bg-white border-2 border-red-600">
+                  <span>🔷</span><span class="tl-full-label">Trưởng cành ▾</span><span class="tl-short-label">Trưởng cành ▾</span>
+                </button>
+                <div id="legendBranchHeadMenu" class="tl-branch-dropdown hidden" role="menu" aria-label="Chọn Trưởng cành">
+                  <div class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#8B1E1E] border-b border-amber-200 mb-1">
+                    Chọn Trưởng cành định vị:
+                  </div>
+                  <button type="button" role="menuitem" onclick="selectBranchHeadFromLegend(2)">
+                    <span class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full bg-orange-600 border border-orange-900"></span> Trưởng Cành 2</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-orange-100 text-orange-900 font-bold">Cành 2</span>
+                  </button>
+                  <button type="button" role="menuitem" onclick="selectBranchHeadFromLegend(3)">
+                    <span class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-600 border border-emerald-950"></span> Trưởng Cành 3</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold">Cành 3</span>
+                  </button>
+                  <button type="button" role="menuitem" onclick="selectBranchHeadFromLegend(4)">
+                    <span class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-600 border border-blue-950"></span> Trưởng Cành 4</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-100 text-blue-900 font-bold">Cành 4</span>
+                  </button>
                 </div>
-                <button type="button" role="menuitem" onclick="selectBranchHeadFromLegend(2)">
-                  <span class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full bg-orange-600 border border-orange-900"></span> Trưởng Cành 2</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-orange-100 text-orange-900 font-bold">Cành 2</span>
-                </button>
-                <button type="button" role="menuitem" onclick="selectBranchHeadFromLegend(3)">
-                  <span class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-600 border border-emerald-950"></span> Trưởng Cành 3</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold">Cành 3</span>
-                </button>
-                <button type="button" role="menuitem" onclick="selectBranchHeadFromLegend(4)">
-                  <span class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-600 border border-blue-950"></span> Trưởng Cành 4</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-100 text-blue-900 font-bold">Cành 4</span>
-                </button>
               </div>
             </div>
-            <button type="button" role="listitem" data-legend-key="b1-male" onclick="handleLegendChipClick('b1-male', this)" title="Nhấn để xem Cành 1 (Nam) trên sơ đồ và thông tin chi tiết" class="tl-chip inline-flex items-center justify-center font-bold text-stone-900 border border-amber-700 shadow-2xs" style="background: linear-gradient(135deg, #FEF9C3, #FACC15);">
-              <span>🟡</span><span class="tl-full-label">Nam C1</span><span class="tl-short-label">♂C1</span>
-            </button>
-            <button type="button" role="listitem" data-legend-key="b2-male" onclick="handleLegendChipClick('b2-male', this)" title="Nhấn để xem Cành 2 (Nam) trên sơ đồ và thông tin chi tiết" class="tl-chip inline-flex items-center justify-center font-bold text-white border border-orange-900 shadow-2xs" style="background: linear-gradient(135deg, #F2622E, #DC2626);">
-              <span>🟠</span><span class="tl-full-label">Nam C2</span><span class="tl-short-label">♂C2</span>
-            </button>
-            <button type="button" role="listitem" data-legend-key="b3-male" onclick="handleLegendChipClick('b3-male', this)" title="Nhấn để xem Cành 3 (Nam) trên sơ đồ và thông tin chi tiết" class="tl-chip inline-flex items-center justify-center font-bold text-white border border-emerald-950 shadow-2xs" style="background: linear-gradient(135deg, #3FA34D, #15803D);">
-              <span>🟢</span><span class="tl-full-label">Nam C3</span><span class="tl-short-label">♂C3</span>
-            </button>
-            <button type="button" role="listitem" data-legend-key="b4-male" onclick="handleLegendChipClick('b4-male', this)" title="Nhấn để xem Cành 4 (Nam) trên sơ đồ và thông tin chi tiết" class="tl-chip inline-flex items-center justify-center font-bold text-white border border-blue-950 shadow-2xs" style="background: linear-gradient(135deg, #2F80ED, #1D4ED8);">
-              <span>🔵</span><span class="tl-full-label">Nam C4</span><span class="tl-short-label">♂C4</span>
-            </button>
-            <button type="button" role="listitem" data-legend-key="b1-female" onclick="handleLegendChipClick('b1-female', this)" title="Nhấn để xem Nữ Cành 1 trên sơ đồ và thông tin chi tiết" class="tl-chip inline-flex items-center justify-center font-bold border border-amber-600 shadow-2xs" style="background: linear-gradient(135deg, #FFFBEB, #FDE68A); color: #78350F;">
-              <span>🌸</span><span class="tl-full-label">Nữ C1</span><span class="tl-short-label">♀C1</span>
-            </button>
-            <button type="button" role="listitem" data-legend-key="b2-female" onclick="handleLegendChipClick('b2-female', this)" title="Nhấn để xem Nữ Cành 2 trên sơ đồ và thông tin chi tiết" class="tl-chip inline-flex items-center justify-center font-bold border border-rose-600 shadow-2xs" style="background: linear-gradient(135deg, #FFE4E6, #FDA4AF); color: #881337;">
-              <span>🌺</span><span class="tl-full-label">Nữ C2</span><span class="tl-short-label">♀C2</span>
-            </button>
-            <button type="button" role="listitem" data-legend-key="b3-female" onclick="handleLegendChipClick('b3-female', this)" title="Nhấn để xem Nữ Cành 3 trên sơ đồ và thông tin chi tiết" class="tl-chip inline-flex items-center justify-center font-bold border border-emerald-700 shadow-2xs" style="background: linear-gradient(135deg, #F0FDF4, #86EFAC); color: #14532D;">
-              <span>🌿</span><span class="tl-full-label">Nữ C3</span><span class="tl-short-label">♀C3</span>
-            </button>
-            <button type="button" role="listitem" data-legend-key="b4-female" onclick="handleLegendChipClick('b4-female', this)" title="Nhấn để xem Nữ Cành 4 trên sơ đồ và thông tin chi tiết" class="tl-chip inline-flex items-center justify-center font-bold border border-violet-700 shadow-2xs" style="background: linear-gradient(135deg, #F5F3FF, #C4B5FD); color: #2E1065;">
-              <span>💜</span><span class="tl-full-label">Nữ C4</span><span class="tl-short-label">♀C4</span>
-            </button>
+            <!-- Dòng 2 trên Mobile: Nam Cành 1 | 2 | 3 | 4 -->
+            <div class="tl-row tl-row-2">
+              <button type="button" role="listitem" data-legend-key="b1-male" onclick="handleLegendChipClick('b1-male', this)" title="Nhấn để xem Cành 1 (Nam) trên sơ đồ và thông tin chi tiết" class="tl-chip tl-c-m1 inline-flex items-center justify-center font-bold text-stone-900 border border-amber-700 shadow-2xs">
+                <span>🟡</span><span class="tl-full-label">Nam C1</span><span class="tl-short-label">Nam C1</span>
+              </button>
+              <button type="button" role="listitem" data-legend-key="b2-male" onclick="handleLegendChipClick('b2-male', this)" title="Nhấn để xem Cành 2 (Nam) trên sơ đồ và thông tin chi tiết" class="tl-chip tl-c-m2 inline-flex items-center justify-center font-bold text-white border border-orange-900 shadow-2xs">
+                <span>🟠</span><span class="tl-full-label">Nam C2</span><span class="tl-short-label">Nam C2</span>
+              </button>
+              <button type="button" role="listitem" data-legend-key="b3-male" onclick="handleLegendChipClick('b3-male', this)" title="Nhấn để xem Cành 3 (Nam) trên sơ đồ và thông tin chi tiết" class="tl-chip tl-c-m3 inline-flex items-center justify-center font-bold text-white border border-emerald-950 shadow-2xs">
+                <span>🟢</span><span class="tl-full-label">Nam C3</span><span class="tl-short-label">Nam C3</span>
+              </button>
+              <button type="button" role="listitem" data-legend-key="b4-male" onclick="handleLegendChipClick('b4-male', this)" title="Nhấn để xem Cành 4 (Nam) trên sơ đồ và thông tin chi tiết" class="tl-chip tl-c-m4 inline-flex items-center justify-center font-bold text-white border border-blue-950 shadow-2xs">
+                <span>🔵</span><span class="tl-full-label">Nam C4</span><span class="tl-short-label">Nam C4</span>
+              </button>
+            </div>
+            <!-- Dòng 3 trên Mobile: Nữ Cành 1 | 2 | 3 | 4 -->
+            <div class="tl-row tl-row-3">
+              <button type="button" role="listitem" data-legend-key="b1-female" onclick="handleLegendChipClick('b1-female', this)" title="Nhấn để xem Nữ Cành 1 trên sơ đồ và thông tin chi tiết" class="tl-chip tl-c-f1 inline-flex items-center justify-center font-bold border border-amber-600 shadow-2xs" style="color: #78350F;">
+                <span>🌸</span><span class="tl-full-label">Nữ C1</span><span class="tl-short-label">Nữ C1</span>
+              </button>
+              <button type="button" role="listitem" data-legend-key="b2-female" onclick="handleLegendChipClick('b2-female', this)" title="Nhấn để xem Nữ Cành 2 trên sơ đồ và thông tin chi tiết" class="tl-chip tl-c-f2 inline-flex items-center justify-center font-bold border border-rose-600 shadow-2xs" style="color: #881337;">
+                <span>🌺</span><span class="tl-full-label">Nữ C2</span><span class="tl-short-label">Nữ C2</span>
+              </button>
+              <button type="button" role="listitem" data-legend-key="b3-female" onclick="handleLegendChipClick('b3-female', this)" title="Nhấn để xem Nữ Cành 3 trên sơ đồ và thông tin chi tiết" class="tl-chip tl-c-f3 inline-flex items-center justify-center font-bold border border-emerald-700 shadow-2xs" style="color: #14532D;">
+                <span>🌿</span><span class="tl-full-label">Nữ C3</span><span class="tl-short-label">Nữ C3</span>
+              </button>
+              <button type="button" role="listitem" data-legend-key="b4-female" onclick="handleLegendChipClick('b4-female', this)" title="Nhấn để xem Nữ Cành 4 trên sơ đồ và thông tin chi tiết" class="tl-chip tl-c-f4 inline-flex items-center justify-center font-bold border border-violet-700 shadow-2xs" style="color: #2E1065;">
+                <span>💜</span><span class="tl-full-label">Nữ C4</span><span class="tl-short-label">Nữ C4</span>
+              </button>
+            </div>
           </div>
           <div id="treeViewport" onwheel="handleTreeWheel(event)" class="tree-viewport">
             <div id="treeZoomSizer" class="tree-zoom-sizer">
@@ -8477,7 +8648,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function selectBranchHeadFromLegend(branchNum) {
       closeBranchHeadDropdown();
-      document.querySelectorAll('.tree-legend > .tl-chip, .tl-branch-head-wrap').forEach(el => el.classList.remove('tl-active'));
+      document.querySelectorAll('.tree-legend .tl-chip, .tl-branch-head-wrap').forEach(el => el.classList.remove('tl-active'));
       const wrap = document.getElementById('legendBranchHeadWrap');
       if (wrap) wrap.classList.add('tl-active');
 
@@ -8519,7 +8690,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     function handleLegendChipClick(key, chipEl) {
-      document.querySelectorAll('.tree-legend > .tl-chip, .tl-branch-head-wrap').forEach(el => el.classList.remove('tl-active'));
+      document.querySelectorAll('.tree-legend .tl-chip, .tl-branch-head-wrap').forEach(el => el.classList.remove('tl-active'));
       if (chipEl) chipEl.classList.add('tl-active');
 
       const metaMap = buildGenealogyMetaMap();
