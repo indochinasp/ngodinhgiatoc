@@ -1392,6 +1392,7 @@ document.addEventListener('DOMContentLoaded', function () {
       background: rgba(0, 0, 0, 0.25);
       border: 1px solid rgba(253, 230, 138, 0.32);
       box-shadow: 0 4px 14px rgba(35, 4, 4, 0.28);
+      box-sizing: border-box;
     }
     .hb-row {
       display: flex;
@@ -1399,7 +1400,7 @@ document.addEventListener('DOMContentLoaded', function () {
       justify-content: flex-end;
       gap: 0.35rem;
     }
-    /* Khi chưa đăng nhập, gom gọn thành 1 hàng ngang duy nhất */
+    /* Khi chưa đăng nhập, gom gọn thành 1 hàng ngang duy nhất trên màn hình lớn */
     #authActionBar:not(.is-logged) {
       flex-direction: row;
       align-items: center;
@@ -1507,42 +1508,67 @@ document.addEventListener('DOMContentLoaded', function () {
       border-color: #FCA5A5 !important;
     }
 
-    /* Tối ưu cho màn hình điện thoại (< 640px): 2 nút Đã kết nối (trên) & Đăng nhập (dưới) xếp dọc nhỏ gọn, bằng nhau để không che Title */
+    /* Tối ưu cho màn hình điện thoại (< 640px):
+       - Chữ Title & địa chỉ nổi đè lên trên cụm 2 nút ở góc dưới bên phải
+       - Cụm 2 nút "Đã kết nối" & "Đăng nhập" đẩy sát mép dưới cùng dòng địa chỉ, khung viền ôm vừa khít 2 nút */
     @media (max-width: 639px) {
       #headerMainRow {
-        padding-left: 0.45rem !important;
-        padding-right: 0.45rem !important;
-        gap: 0.35rem !important;
+        position: relative;
+        display: block !important;
+        padding: 0.45rem 0.5rem 0.45rem 0.5rem !important;
       }
       #headerBrandWrap {
-        gap: 0.38rem !important;
+        position: relative;
+        z-index: 20;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem !important;
+        pointer-events: none;
+      }
+      #headerBrandWrap > button {
+        pointer-events: auto;
       }
       #headerBrandWrap h1 {
-        font-size: 14px !important;
+        font-size: 16.5px !important;
         line-height: 1.2 !important;
-        letter-spacing: 0 !important;
+        letter-spacing: 0.01em !important;
+        text-shadow: 0 1px 4px rgba(35, 4, 4, 0.9);
       }
       #headerBrandWrap p {
-        font-size: 9.5px !important;
-        line-height: 1.25 !important;
+        font-size: 10px !important;
+        line-height: 1.3 !important;
+        padding-right: 5.75rem;
+        text-shadow: 0 1px 3px rgba(35, 4, 4, 0.95);
       }
       #headerControlsWrap {
-        max-width: 44%;
+        position: absolute;
+        right: 0.5rem;
+        bottom: 0.35rem;
+        z-index: 10;
+        max-width: none !important;
+        width: auto !important;
       }
       #authActionBar {
-        gap: 0.2rem !important;
-        padding: 0.2rem 0.22rem !important;
+        width: max-content !important;
+        max-width: 100% !important;
+        gap: 0.18rem !important;
+        padding: 0.18rem !important;
         border-radius: 0.65rem !important;
+        box-sizing: border-box !important;
       }
-      /* Khi chưa đăng nhập trên mobile: xếp dọc 2 tầng (trên: Đã kết nối, dưới: Đăng nhập), chiều rộng bằng nhau */
+      /* Khi chưa đăng nhập trên mobile: 2 nút xếp dọc gọn gàng, khung viền bao vừa khít cả 2 nút */
       #authActionBar:not(.is-logged) {
+        display: inline-flex !important;
         flex-direction: column !important;
         align-items: stretch !important;
+        width: max-content !important;
         border-radius: 0.65rem !important;
-        padding: 0.2rem !important;
+        padding: 0.18rem !important;
         gap: 0.18rem !important;
       }
       #authActionBar:not(.is-logged) .hb-row-top {
+        display: flex !important;
         flex-direction: column !important;
         align-items: stretch !important;
         gap: 0.18rem !important;
@@ -1551,110 +1577,111 @@ document.addEventListener('DOMContentLoaded', function () {
       #authActionBar:not(.is-logged) #firebaseStatusBar,
       #authActionBar:not(.is-logged) #btnOpenLogin {
         width: 100% !important;
-        min-width: 5.15rem !important;
-        height: 1.42rem !important;
-        min-height: 1.42rem !important;
-        padding: 0 0.42rem !important;
+        min-width: 4.9rem !important;
+        height: 1.32rem !important;
+        min-height: 1.32rem !important;
+        padding: 0 0.45rem !important;
         border-radius: 9999px !important;
         justify-content: center !important;
-        font-size: 9.5px !important;
+        font-size: 9px !important;
         line-height: 1 !important;
-        gap: 0.22rem !important;
+        gap: 0.2rem !important;
         box-sizing: border-box !important;
       }
       .hb-row {
-        gap: 0.2rem !important;
+        gap: 0.18rem !important;
       }
       #authActionBar #firebaseStatusBar {
         width: auto !important;
-        height: 1.45rem !important;
-        min-height: 1.45rem !important;
+        height: 1.35rem !important;
+        min-height: 1.35rem !important;
         padding: 0 0.4rem !important;
         gap: 0.2rem !important;
-        font-size: 9.5px !important;
+        font-size: 9px !important;
       }
       #authActionBar #firebaseStatusBar > span:first-child,
       #authActionBar #firebaseStatusDot,
       #authActionBar #firebaseStatusPing {
-        width: 0.36rem !important;
-        height: 0.36rem !important;
+        width: 0.34rem !important;
+        height: 0.34rem !important;
       }
       #authActionBar #firebaseStatusText {
         display: inline !important;
-        font-size: 9.5px !important;
+        font-size: 9px !important;
       }
       #authActionBar #btnOpenLogin {
-        height: 1.45rem !important;
-        min-height: 1.45rem !important;
+        height: 1.35rem !important;
+        min-height: 1.35rem !important;
         padding: 0 0.42rem !important;
-        font-size: 9.5px !important;
+        font-size: 9px !important;
         gap: 0.2rem !important;
       }
       #authActionBar #btnOpenLogin svg {
-        width: 0.65rem !important;
-        height: 0.65rem !important;
+        width: 0.62rem !important;
+        height: 0.62rem !important;
       }
       #authActionBar .hb-chip {
-        height: 1.65rem !important;
-        min-height: 1.65rem !important;
-        max-width: 6.8rem !important;
-        padding: 0 0.4rem 0 0.12rem !important;
-        gap: 0.24rem !important;
-      }
-      #authActionBar .hb-av {
-        width: 1.35rem !important;
-        height: 1.35rem !important;
-        font-size: 0.68rem !important;
-      }
-      #authActionBar .hb-name {
-        font-size: 9.5px !important;
-      }
-      #authActionBar .hb-role {
-        font-size: 8px !important;
-      }
-      .hb-row-bottom {
-        gap: 0.2rem !important;
-      }
-      #authActionBar .hb-tool-btn {
         height: 1.55rem !important;
         min-height: 1.55rem !important;
-        padding: 0 0.22rem !important;
-        border-radius: 0.45rem !important;
+        max-width: 6.6rem !important;
+        padding: 0 0.38rem 0 0.12rem !important;
+        gap: 0.22rem !important;
+      }
+      #authActionBar .hb-av {
+        width: 1.25rem !important;
+        height: 1.25rem !important;
+        font-size: 0.65rem !important;
+      }
+      #authActionBar .hb-name {
+        font-size: 9px !important;
+      }
+      #authActionBar .hb-role {
+        font-size: 7.5px !important;
+      }
+      .hb-row-bottom {
+        gap: 0.18rem !important;
+      }
+      #authActionBar .hb-tool-btn {
+        height: 1.45rem !important;
+        min-height: 1.45rem !important;
+        padding: 0 0.2rem !important;
+        border-radius: 0.42rem !important;
       }
       #authActionBar .hb-tool-btn span {
         display: none !important;
       }
       #authActionBar .hb-tool-btn svg {
-        width: 0.78rem !important;
-        height: 0.78rem !important;
+        width: 0.74rem !important;
+        height: 0.74rem !important;
       }
     }
 
     /* Màn hình siêu nhỏ (<= 380px) */
     @media (max-width: 380px) {
       #headerBrandWrap h1 {
-        font-size: 13px !important;
+        font-size: 15px !important;
       }
-      #headerControlsWrap {
-        max-width: 46%;
+      #headerBrandWrap p {
+        font-size: 9.5px !important;
+        padding-right: 5.35rem;
       }
       #authActionBar:not(.is-logged) #firebaseStatusBar,
       #authActionBar:not(.is-logged) #btnOpenLogin {
-        min-width: 4.85rem !important;
-        height: 1.35rem !important;
-        min-height: 1.35rem !important;
-        padding: 0 0.35rem !important;
-        font-size: 9px !important;
+        min-width: 4.55rem !important;
+        height: 1.26rem !important;
+        min-height: 1.26rem !important;
+        padding: 0 0.36rem !important;
+        font-size: 8.5px !important;
       }
       #authActionBar #firebaseStatusBar {
-        padding: 0 0.35rem !important;
-        font-size: 9px !important;
+        padding: 0 0.34rem !important;
+        font-size: 8.5px !important;
       }
       #authActionBar #firebaseStatusText {
-        font-size: 9px !important;
+        font-size: 8.5px !important;
       }
       #authActionBar .hb-chip {
-        max-width: 6rem !important;
+        max-width: 5.8rem !important;
       }
     }
 
