@@ -35,7 +35,7 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Charm:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --red-primary: #8B1E1E;
@@ -2748,6 +2748,150 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 </style>
+<style id="ui-polish-v6">
+  /* 1. Thẻ Sổ theo dõi thu chi: 3 nút nằm trên 1 hàng, icon ở trên - chữ ở dưới */
+  #fundLedgerActionsRow {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    gap: 0.45rem !important;
+  }
+  #fundLedgerActionsRow .fund-icon-top-btn:not(.hidden) {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.2rem !important;
+    text-align: center !important;
+    line-height: 1.2 !important;
+    padding: 0.45rem 0.6rem !important;
+    min-width: 0 !important;
+  }
+  #fundLedgerActionsRow .fund-icon-top-btn .fl-ic {
+    font-size: 1.05rem !important;
+    line-height: 1 !important;
+    display: block !important;
+  }
+  #fundLedgerActionsRow .fund-icon-top-btn .fl-lb {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    display: block !important;
+  }
+  @media (max-width: 639px) {
+    #fundLedgerActionsRow {
+      width: 100% !important;
+      gap: 0.35rem !important;
+    }
+    #fundLedgerActionsRow .fund-icon-top-btn:not(.hidden) {
+      flex: 1 1 0 !important;
+      padding: 0.42rem 0.25rem !important;
+      min-height: 46px !important;
+    }
+    #fundLedgerActionsRow .fund-icon-top-btn .fl-ic {
+      font-size: 1rem !important;
+    }
+    #fundLedgerActionsRow .fund-icon-top-btn .fl-lb {
+      font-size: 10px !important;
+      letter-spacing: -0.02em !important;
+    }
+  }
+  @media (max-width: 375px) {
+    #fundLedgerActionsRow .fund-icon-top-btn .fl-lb {
+      font-size: 9.2px !important;
+    }
+  }
+
+  /* 2. Dòng chữ "Uống Nước Nhớ Nguồn • Gia Tộc Trường Tồn" thẳng 1 hàng và không bị chìm dưới Icon User */
+  header.royal-header-bg #headerMainRow {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.5rem !important;
+  }
+  header.royal-header-bg #headerBrandWrap {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    position: relative !important;
+    z-index: 20 !important;
+  }
+  header.royal-header-bg #headerBrandWrap > div:last-child {
+    min-width: 0 !important;
+    flex: 1 1 0% !important;
+    overflow: hidden !important;
+  }
+  header.royal-header-bg #headerTaglineText {
+    display: block !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.02em !important;
+    color: #FDE68A !important;
+    -webkit-text-fill-color: #FDE68A !important;
+    text-shadow: 0 1px 3px rgba(45, 5, 5, 0.9);
+  }
+  @media (min-width: 640px) {
+    header.royal-header-bg #headerTaglineText {
+      letter-spacing: 0.06em !important;
+      font-size: 0.76rem !important;
+    }
+  }
+  @media (max-width: 639px) {
+    header.royal-header-bg #headerTaglineText {
+      font-size: clamp(7.5px, 2.35vw, 9.5px) !important;
+      letter-spacing: -0.01em !important;
+      text-overflow: clip !important;
+    }
+  }
+  header.royal-header-bg #headerControlsWrap {
+    flex: 0 0 auto !important;
+    position: relative !important;
+    z-index: 30 !important;
+    margin-left: 0.25rem !important;
+  }
+
+  /* 3. Dòng chữ khẩu hiệu: font thư pháp cổ kính, dễ đọc (Charm - hỗ trợ tiếng Việt) */
+  header.royal-header-bg #headerTaglineText {
+    font-family: 'Charm', 'Playwrite VN', 'Dancing Script', 'Playfair Display', Georgia, serif !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.25 !important;
+    font-size: clamp(11px, 3.3vw, 14px) !important;
+    text-shadow: 0 1px 2px rgba(45, 5, 5, 0.9), 0 0 8px rgba(253, 230, 138, 0.25) !important;
+  }
+  @media (min-width: 640px) {
+    header.royal-header-bg #headerTaglineText {
+      font-size: 1.2rem !important;
+      letter-spacing: 0.04em !important;
+    }
+  }
+
+  /* 4. Nút Đăng nhập: vàng đồng - đồng nhất với tông đỏ/vàng của trang */
+  #btnOpenLogin {
+    background: linear-gradient(180deg, #F3D27A 0%, #E8C766 48%, #C59B27 100%) !important;
+    color: #5C0E0E !important;
+    border: 1px solid #FDE68A !important;
+    box-shadow: 0 2px 6px rgba(45, 5, 5, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+    font-weight: 700 !important;
+  }
+  #btnOpenLogin svg {
+    color: #7A1616 !important;
+  }
+  #btnOpenLogin:hover {
+    background: linear-gradient(180deg, #FFF1B8 0%, #F3D27A 50%, #D9AE3A 100%) !important;
+    border-color: #FFFFFF !important;
+  }
+  #btnOpenLogin.fb-glow-connected {
+    box-shadow: 0 0 0 1.5px rgba(52, 211, 153, 0.75), 0 0 10px rgba(16, 185, 129, 0.45) !important;
+  }
+  #btnOpenLogin.fb-glow-error {
+    box-shadow: 0 0 0 1.5px rgba(248, 113, 113, 0.8), 0 0 10px rgba(239, 68, 68, 0.45) !important;
+  }
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -2762,11 +2906,11 @@ document.addEventListener('DOMContentLoaded', function () {
         </button>
 
         <div class="min-w-0 flex-1">
-          <div class="text-[9px] sm:text-xs uppercase tracking-wide sm:tracking-widest text-amber-300 font-semibold leading-tight truncate">
-            Uống Nước Nhớ Nguồn <span class="inline">• Gia Tộc Trường Tồn</span>
+          <div id="headerTaglineText" class="text-[9px] sm:text-xs uppercase tracking-normal sm:tracking-wider text-amber-300 font-semibold leading-tight whitespace-nowrap">
+            Uống Nước Nhớ Nguồn • Gia Tộc Trường Tồn
           </div>
           <h1 class="font-serif-vn text-[15px] sm:text-2xl md:text-3xl font-extrabold red-gold-metallic-title tracking-normal sm:tracking-wide leading-tight break-words" data-text="NGÔ ĐÌNH GIA TỘC">
-            NGÔ ĐÌNH GIA TỘC
+            DÒNG HỌ NGÔ ĐÌNH
           </h1>
           <p class="text-[10px] sm:text-xs md:text-sm text-amber-100/90 mt-0.5 leading-snug line-clamp-2 sm:line-clamp-none">
             Làng Phúc Hoà, TDP. Thống Nhất, P. Hiệp Hoà, TP. Bắc Ninh
@@ -2780,7 +2924,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <!-- TÀI KHOẢN / ĐĂNG NHẬP -->
           <div class="hb-row hb-row-center">
             <!-- Nút Đăng nhập (khi chưa đăng nhập) -->
-            <button id="btnOpenLogin" type="button" onclick="openLoginModal()" class="flex group text-xs bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 hover:from-amber-200 hover:to-amber-400 active:scale-95 text-[#4A0B0B] px-3.5 py-1.5 rounded-full font-bold shadow-md border border-amber-100/80 transition-all items-center gap-1.5 whitespace-nowrap cursor-pointer">
+            <button id="btnOpenLogin" type="button" onclick="openLoginModal()" class="flex group text-xs active:scale-95 px-3.5 py-1.5 rounded-full font-semibold shadow-sm border transition-all items-center gap-1.5 whitespace-nowrap cursor-pointer">
               <svg class="w-3.5 h-3.5 shrink-0 stroke-[2.2] transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
               <span>Đăng nhập</span>
             </button>
@@ -3776,15 +3920,18 @@ document.addEventListener('DOMContentLoaded', function () {
             <h3 class="font-serif-vn text-xl font-bold text-[#8B1E1E]">📒 Sổ Theo Dõi Thu Công Đức &amp; Chi Các Quỹ</h3>
             <p class="text-xs text-stone-500 mt-0.5">Công khai minh bạch toàn bộ các khoản thu chi của 6 nguồn quỹ dòng họ</p>
           </div>
-          <div class="act-row flex flex-wrap items-center gap-2">
-            <button id="btnExportFundExcel" type="button" onclick="exportFundExcel()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow transition cursor-pointer">
-              📊 Xuất Excel Sổ Quỹ
+          <div id="fundLedgerActionsRow" class="fund-ledger-actions flex flex-nowrap items-stretch gap-1.5 sm:gap-2 w-full lg:w-auto">
+            <button id="btnExportFundExcel" type="button" onclick="exportFundExcel()" class="fund-icon-top-btn flex-1 lg:flex-initial bg-emerald-700 hover:bg-emerald-800 text-white px-2 sm:px-3.5 py-2 rounded-xl text-[10.5px] sm:text-xs font-semibold shadow transition cursor-pointer">
+              <span class="fl-ic" aria-hidden="true">📊</span>
+              <span class="fl-lb">Xuất Excel Sổ Quỹ</span>
             </button>
-            <button id="btnCreateCollectionCampaign" type="button" onclick="openCreateCampaignModal()" class="hidden bg-blue-700 hover:bg-blue-800 text-white px-3 py-2 rounded-xl text-xs font-bold border border-amber-300/60 shadow transition cursor-pointer">
-              📲 Tạo / QL đợt thu
+            <button id="btnCreateCollectionCampaign" type="button" onclick="openCreateCampaignModal()" class="hidden fund-icon-top-btn flex-1 lg:flex-initial bg-blue-700 hover:bg-blue-800 text-white px-2 sm:px-3 py-2 rounded-xl text-[10.5px] sm:text-xs font-bold border border-amber-300/60 shadow transition cursor-pointer">
+              <span class="fl-ic" aria-hidden="true">📲</span>
+              <span class="fl-lb">Tạo / QL đợt thu</span>
             </button>
-            <button id="btnAddFund" type="button" onclick="openFundModal()" class="hidden bg-[#8B1E1E] hover:bg-[#681212] text-amber-100 px-4 py-2 rounded-xl text-xs font-semibold border border-[#C59B27] shadow transition cursor-pointer">
-              + Ghi phiếu Thu / Chi
+            <button id="btnAddFund" type="button" onclick="openFundModal()" class="hidden fund-icon-top-btn flex-1 lg:flex-initial bg-[#8B1E1E] hover:bg-[#681212] text-amber-100 px-2 sm:px-3.5 py-2 rounded-xl text-[10.5px] sm:text-xs font-semibold border border-[#C59B27] shadow transition cursor-pointer">
+              <span class="fl-ic" aria-hidden="true">➕</span>
+              <span class="fl-lb">Ghi phiếu Thu / Chi</span>
             </button>
           </div>
         </div>
