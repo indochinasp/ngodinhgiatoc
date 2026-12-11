@@ -32,7 +32,7 @@
   <link rel="shortcut icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
@@ -541,61 +541,135 @@
       display: none;
     }
 
-    /* Hiệu ứng nổi bật Con trưởng / Anh cả (không tính con nuôi) */
-    @keyframes eldestGoldGlow {
+    /* === BẢNG MÀU 4 CÀNH PHẢ ĐỒ (NAM ĐẬM - NỮ PHA HỒNG) === */
+    @keyframes headOfClanPlatinum {
       0%, 100% {
-        box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.55), 0 6px 18px rgba(217, 119, 6, 0.35);
+        box-shadow: 0 0 0 2.5px #E5E7EB, 0 0 14px rgba(248, 250, 252, 0.95), 0 8px 22px rgba(180, 83, 9, 0.45);
       }
       50% {
-        box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.85), 0 8px 24px rgba(180, 83, 9, 0.50);
+        box-shadow: 0 0 0 4px #FFFFFF, 0 0 22px rgba(226, 232, 240, 1), 0 10px 26px rgba(146, 64, 14, 0.65);
       }
-    }
-    @keyframes eldestBlueGlow {
-      0%, 100% {
-        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.50), 0 6px 18px rgba(37, 99, 235, 0.30);
-      }
-      50% {
-        box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.85), 0 8px 24px rgba(29, 78, 216, 0.45);
-      }
-    }
-    .eldest-gold-card {
-      background: linear-gradient(145deg, #FFFDF0 0%, #FEF08A 52%, #FDE047 100%) !important;
-      border-color: #D97706 !important;
-      border-width: 2.5px !important;
-      animation: eldestGoldGlow 2.8s infinite ease-in-out;
-      position: relative;
-    }
-    .eldest-gold-card:hover {
-      background: linear-gradient(145deg, #FEF9C3 0%, #FDE047 100%) !important;
-    }
-    .eldest-blue-card {
-      background: linear-gradient(145deg, #F0F9FF 0%, #DBEAFE 52%, #BFDBFE 100%) !important;
-      border-color: #2563EB !important;
-      border-width: 2.5px !important;
-      animation: eldestBlueGlow 2.8s infinite ease-in-out;
-      position: relative;
-    }
-    .eldest-blue-card:hover {
-      background: linear-gradient(145deg, #E0F2FE 0%, #BFDBFE 100%) !important;
     }
 
-    /* Thẻ thành viên Nữ nổi bật màu hồng */
-    @keyframes femalePinkGlow {
-      0%, 100% {
-        box-shadow: 0 0 0 1.5px rgba(236, 72, 153, 0.45), 0 4px 12px rgba(219, 39, 119, 0.20);
-      }
-      50% {
-        box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.75), 0 6px 16px rgba(190, 24, 93, 0.32);
-      }
+    /* Hiệu ứng ánh kim lướt nhẹ cho tất cả thẻ thành viên */
+    @keyframes memberMetallicSheen {
+      0% { transform: translateX(-150%) skewX(-24deg); }
+      45%, 100% { transform: translateX(280%) skewX(-24deg); }
     }
-    .female-member-card {
-      background: linear-gradient(145deg, #FFF1F2 0%, #FCE7F3 55%, #FBCFE8 100%) !important;
-      border-color: #DB2777 !important;
-      border-width: 2px !important;
-      animation: femalePinkGlow 3s infinite ease-in-out;
+    .tree-layout .member-node-card {
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), inset 0 -1.5px 0 rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.14);
     }
-    .female-member-card:hover {
-      background: linear-gradient(145deg, #FFE4E6 0%, #FBCFE8 100%) !important;
+    .tree-layout .member-node-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 44%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), rgba(254, 243, 199, 0.72), transparent);
+      pointer-events: none;
+      animation: memberMetallicSheen 4.6s ease-in-out infinite;
+    }
+
+    /* Cành 1 (Phúc Thuần & Dòng chung): Vàng ánh kim / Vàng kem ánh kim */
+    .branch-1-male {
+      background: linear-gradient(145deg, #FEF9C3 0%, #FDE047 50%, #FACC15 100%) !important;
+      border-color: #B45309 !important;
+      color: #1C1917 !important;
+    }
+    .branch-1-male:hover {
+      background: linear-gradient(145deg, #FEF08A 0%, #EAB308 100%) !important;
+    }
+    .branch-1-female {
+      background: linear-gradient(145deg, #FFFBEB 0%, #FEF3C7 55%, #FDE68A 100%) !important;
+      border-color: #D97706 !important;
+      border-radius: 16px !important;
+      color: #78350F !important;
+    }
+    .branch-1-female:hover {
+      background: linear-gradient(145deg, #FEF3C7 0%, #FCD34D 100%) !important;
+    }
+    .branch-1-head {
+      box-shadow: 0 0 0 2.5px #92400E, 0 6px 16px rgba(146, 64, 14, 0.42) !important;
+    }
+
+    /* Cành 2 (Phúc Thực): Đỏ cam ánh kim / Hồng đào ánh kim (tách biệt hẳn Cành 1) */
+    .branch-2-male {
+      background: linear-gradient(145deg, #FB923C 0%, #F2622E 52%, #DC2626 100%) !important;
+      border-color: #7C2D12 !important;
+      color: #FFFFFF !important;
+    }
+    .branch-2-male:hover {
+      background: linear-gradient(145deg, #F97316 0%, #B91C1C 100%) !important;
+    }
+    .branch-2-female {
+      background: linear-gradient(145deg, #FFF1F2 0%, #FFE4E6 52%, #FDA4AF 100%) !important;
+      border-color: #E11D48 !important;
+      border-radius: 16px !important;
+      color: #881337 !important;
+    }
+    .branch-2-female:hover {
+      background: linear-gradient(145deg, #FFE4E6 0%, #FB7185 100%) !important;
+    }
+    .branch-2-head {
+      box-shadow: 0 0 0 3px #7C2D12, 0 7px 18px rgba(154, 52, 18, 0.55);
+    }
+
+    /* Cành 3 (Phúc Công): Lục / Lục hồng */
+    .branch-3-male {
+      background: linear-gradient(145deg, #4ADE80 0%, #3FA34D 58%, #15803D 100%) !important;
+      border-color: #14532D !important;
+      color: #FFFFFF !important;
+    }
+    .branch-3-male:hover {
+      background: linear-gradient(145deg, #22C55E 0%, #166534 100%) !important;
+    }
+    .branch-3-female {
+      background: linear-gradient(145deg, #F7FEE7 0%, #DCFCE7 55%, #B9DDB0 100%) !important;
+      border-color: #15803D !important;
+      border-radius: 16px !important;
+      color: #14532D !important;
+    }
+    .branch-3-female:hover {
+      background: linear-gradient(145deg, #DCFCE7 0%, #86EFAC 100%) !important;
+    }
+    .branch-3-head {
+      box-shadow: 0 0 0 3px #14532D, 0 7px 18px rgba(20, 83, 45, 0.55);
+    }
+
+    /* Cành 4 (Húy Đạo): Xanh lam / Lam hồng */
+    .branch-4-male {
+      background: linear-gradient(145deg, #60A5FA 0%, #2F80ED 58%, #1D4ED8 100%) !important;
+      border-color: #1E3A8A !important;
+      color: #FFFFFF !important;
+    }
+    .branch-4-male:hover {
+      background: linear-gradient(145deg, #3B82F6 0%, #1E40AF 100%) !important;
+    }
+    .branch-4-female {
+      background: linear-gradient(145deg, #F5F3FF 0%, #EDE9FE 55%, #B5A8E8 100%) !important;
+      border-color: #6D28D9 !important;
+      border-radius: 16px !important;
+      color: #2E1065 !important;
+    }
+    .branch-4-female:hover {
+      background: linear-gradient(145deg, #EDE9FE 0%, #C4B5FD 100%) !important;
+    }
+    .branch-4-head {
+      box-shadow: 0 0 0 3px #1E3A8A, 0 7px 18px rgba(30, 58, 138, 0.55);
+    }
+
+    /* Trưởng dòng họ: Bóng bạch kim nổi bật */
+    .clan-head-platinum {
+      animation: headOfClanPlatinum 2.6s infinite ease-in-out !important;
+      border-width: 3px !important;
+    }
+
+    /* Cành tổ (4 cụ đời 5 khai cành): Viền đậm dày */
+    .branch-founder-card {
+      border-width: 3.5px !important;
     }
 
 
@@ -1358,13 +1432,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   </style>
 
-  <style id="mobile-fixes-3">
-    @media (max-width: 639px) {
-      .tree-legend { flex-wrap: nowrap !important; justify-content: center; gap: 5px !important; padding: 5px 6px !important; margin-bottom: 8px !important; border-radius: .7rem !important; overflow-x: auto; }
-      .tree-legend > span { flex: 0 0 auto; white-space: nowrap; gap: 3px !important; padding: 2px 8px !important; font-size: 10.5px !important; line-height: 1.5; }
-    }
-  </style>
-
   <style id="header-right-compact-fix">
     /* Bố cục Header cân đối 2 tầng bên phải: Hàng trên (Trạng thái + Thẻ cá nhân), Hàng dưới (Các nút chức năng) */
     #headerMainRow {
@@ -1910,6 +1977,341 @@ document.addEventListener('DOMContentLoaded', function () {
       .gal-ab { flex: 1 1 0; justify-content: center; padding: 9px 6px; }
     }
   </style>
+
+  <style id="tree-toolbar-responsive-fix">
+    /* Thanh công cụ Gia phả: 1 hàng duy nhất trên màn rộng, tự co và xuống hàng 2 khi thu nhỏ / điện thoại */
+    .tree-toolbar {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 0.5rem !important;
+      position: relative;
+      z-index: 50;
+      overflow: visible !important;
+    }
+    .tree-toolbar .tree-search-wrap {
+      flex: 1 1 190px;
+      min-width: 150px;
+      max-width: 100%;
+    }
+    .tree-toolbar .tree-tb-select {
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .tree-toolbar .tree-tb-actions {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 0.5rem !important;
+      flex: 0 0 auto;
+      margin-left: auto;
+    }
+    .tree-toolbar #btnAddMember,
+    .tree-toolbar #printTreeDropdownWrap > button {
+      white-space: nowrap !important;
+      flex-shrink: 0;
+    }
+
+    /* Khi màn hình thu nhỏ (máy tính bảng hẹp & điện thoại <= 820px):
+       Tự động co kích thước và chia đều thành 2 hàng cân đối */
+    @media (max-width: 820px) {
+      .tree-toolbar {
+        padding: 10px !important;
+        gap: 7px !important;
+      }
+      /* Hàng 1: Ô tìm kiếm + 2 ô chọn Cành & Đời co giãn vừa hàng */
+      .tree-toolbar .tree-search-wrap {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+      .tree-toolbar .tree-tb-select {
+        flex: 1 1 calc(50% - 4px) !important;
+        width: calc(50% - 4px) !important;
+        min-width: 0 !important;
+        padding: 8px 8px !important;
+        font-size: 12.5px !important;
+      }
+      /* Hàng 2: Nút Thêm thành viên (nếu có) + Xuất PDF A0 nằm gọn ở hàng dưới */
+      .tree-toolbar .tree-tb-actions {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        gap: 7px !important;
+      }
+      .tree-toolbar .tree-tb-actions #btnAddMember {
+        flex: 1 1 0 !important;
+        width: auto !important;
+        justify-content: center !important;
+        padding: 9px 10px !important;
+        font-size: 12.5px !important;
+        border-radius: .8rem !important;
+      }
+      .tree-toolbar .tree-tb-actions #printTreeDropdownWrap {
+        flex: 1 1 0 !important;
+        width: auto !important;
+        min-width: 0 !important;
+      }
+      .tree-toolbar .tree-tb-actions #printTreeDropdownWrap > button {
+        width: 100% !important;
+        justify-content: center !important;
+        padding: 9px 10px !important;
+        font-size: 12.5px !important;
+        border-radius: .8rem !important;
+      }
+    }
+
+    /* Tối ưu riêng cho màn hình điện thoại nhỏ (<= 420px):
+       Cho phép cả 5 thành phần tự co gọn và rớt xuống hàng 2 mượt mà */
+    @media (max-width: 420px) {
+      .tree-toolbar .tree-tb-select {
+        font-size: 12px !important;
+        padding: 7px 6px !important;
+      }
+      .tree-toolbar .tree-tb-actions #btnAddMember,
+      .tree-toolbar .tree-tb-actions #printTreeDropdownWrap > button {
+        font-size: 12px !important;
+        padding: 8px 6px !important;
+      }
+    }
+  </style>
+
+  <style id="tree-legend-and-shadow-v4">
+    /* =====================================================================
+       1) CHÚ GIẢI MÀU: 1 hàng trên PC, tự co lại; điện thoại tự xuống hàng
+       ===================================================================== */
+    .tree-legend {
+      display: flex !important;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 5px;
+      padding: 8px 10px;
+      container-type: inline-size;
+      container-name: legend;
+      box-shadow: 0 2px 10px -4px rgba(120, 53, 15, .25), inset 0 1px 0 rgba(255,255,255,.9);
+    }
+    .tree-legend > .tl-chip {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: .3em;
+      padding: 5px 4px !important;
+      border-radius: 9999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+      font-size: clamp(8px, 1.1cqw, 12.5px);   /* chữ tự co theo bề ngang khung */
+      transition: transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 4px 10px -3px var(--chip-sh, rgba(0,0,0,.28)),
+                  inset 0 1px 0 rgba(255,255,255,.55);
+    }
+    .tree-legend > .tl-chip.tl-lead { flex-grow: 1.25; }
+    .tree-legend > .tl-chip:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(0,0,0,.14), 0 8px 16px -4px var(--chip-sh, rgba(0,0,0,.35)), inset 0 1px 0 rgba(255,255,255,.6); }
+    .tree-legend > .tl-chip:nth-child(1)  { --chip-sh: rgba(202,138,4,.55); }
+    .tree-legend > .tl-chip:nth-child(2)  { --chip-sh: rgba(41,37,36,.45); }
+    .tree-legend > .tl-chip:nth-child(3)  { --chip-sh: rgba(180,83,9,.50); }
+    .tree-legend > .tl-chip:nth-child(4)  { --chip-sh: rgba(194,65,12,.55); }
+    .tree-legend > .tl-chip:nth-child(5)  { --chip-sh: rgba(21,128,61,.55); }
+    .tree-legend > .tl-chip:nth-child(6)  { --chip-sh: rgba(29,78,216,.55); }
+    .tree-legend > .tl-chip:nth-child(7)  { --chip-sh: rgba(217,119,6,.40); }
+    .tree-legend > .tl-chip:nth-child(8)  { --chip-sh: rgba(225,29,72,.40); }
+    .tree-legend > .tl-chip:nth-child(9)  { --chip-sh: rgba(21,128,61,.40); }
+    .tree-legend > .tl-chip:nth-child(10) { --chip-sh: rgba(109,40,217,.40); }
+
+    /* Khung hẹp (điện thoại / màn nhỏ): xuống hàng — Trưởng họ + Trưởng cành | 4 Nam | 4 Nữ */
+    @container legend (max-width: 720px) {
+      .tree-legend > .tl-chip { flex: 1 1 calc(25% - 5px); font-size: clamp(8.5px, 2.6cqw, 12px); padding: 6px 3px !important; }
+      .tree-legend > .tl-chip.tl-lead { flex: 1 1 calc(50% - 5px); }
+    }
+    @container legend (max-width: 340px) {
+      .tree-legend > .tl-chip { gap: 2px; padding: 5px 2px !important; }
+    }
+    /* Trình duyệt cũ không có container query: quay về media query */
+    @supports not (container-type: inline-size) {
+      .tree-legend > .tl-chip { font-size: 11px; }
+      @media (max-width: 760px) {
+        .tree-legend > .tl-chip { flex: 1 1 calc(25% - 6px); font-size: 9.5px; }
+        .tree-legend > .tl-chip.tl-lead { flex: 1 1 calc(50% - 6px); }
+      }
+    }
+
+    /* =====================================================================
+       2) ĐỔ BÓNG THẺ THÀNH VIÊN TRONG PHẢ ĐỒ
+          - nhiều lớp bóng (sát → xa) màu theo từng Cành, tạo cảm giác nổi 3D
+          - viền sáng bên trong + bóng đáy bên trong cho cảm giác kim loại
+          - rê chuột: thẻ bay lên, bóng dài ra + vầng sáng vàng
+       ===================================================================== */
+    #familyTreeContainer .member-node-card {
+      --sh: 120, 53, 15;            /* màu bóng (R,G,B) */
+      --ring-c: transparent;        /* viền nhấn cho Trưởng họ / Trưởng cành / kết quả tìm kiếm */
+      --ring-w: 0px;
+      --glow: 232, 199, 102;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255,255,255,.80),
+        inset 0 -2px 0 rgba(0,0,0,.14),
+        0 0 0 var(--ring-w) var(--ring-c),
+        0 1px 2px rgba(var(--sh), .30),
+        0 4px 8px -1px rgba(var(--sh), .28),
+        0 12px 20px -6px rgba(var(--sh), .36),
+        0 22px 30px -14px rgba(var(--sh), .30);
+      transition: transform .22s cubic-bezier(.2,.8,.25,1.1), box-shadow .22s ease, background .2s ease;
+      will-change: transform;
+    }
+    #familyTreeContainer .member-node-card:hover {
+      transform: translateY(-6px) scale(1.045);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255,255,255,.9),
+        inset 0 -2px 0 rgba(0,0,0,.12),
+        0 0 0 var(--ring-w) var(--ring-c),
+        0 0 0 2px rgba(var(--glow), .95),
+        0 0 18px 2px rgba(var(--glow), .55),
+        0 8px 14px -2px rgba(var(--sh), .40),
+        0 20px 30px -8px rgba(var(--sh), .50),
+        0 34px 44px -18px rgba(var(--sh), .45);
+    }
+    #familyTreeContainer .member-node-card:active { transform: translateY(-2px) scale(1.01); }
+
+    /* Màu bóng theo Cành */
+    #familyTreeContainer .branch-1-male,  #familyTreeContainer .branch-1-female { --sh: 146, 64, 14; }
+    #familyTreeContainer .branch-2-male,  #familyTreeContainer .branch-2-female { --sh: 154, 52, 18; }
+    #familyTreeContainer .branch-3-male,  #familyTreeContainer .branch-3-female { --sh: 20, 83, 45; }
+    #familyTreeContainer .branch-4-male,  #familyTreeContainer .branch-4-female { --sh: 30, 58, 138; }
+    /* Nữ: bóng nhẹ, mềm hơn một chút */
+    #familyTreeContainer .branch-1-female, #familyTreeContainer .branch-2-female,
+    #familyTreeContainer .branch-3-female, #familyTreeContainer .branch-4-female {
+      box-shadow:
+        inset 0 1.5px 0 rgba(255,255,255,.95),
+        inset 0 -2px 0 rgba(0,0,0,.08),
+        0 0 0 var(--ring-w) var(--ring-c),
+        0 1px 2px rgba(var(--sh), .22),
+        0 4px 8px -1px rgba(var(--sh), .20),
+        0 12px 20px -6px rgba(var(--sh), .28),
+        0 22px 30px -14px rgba(var(--sh), .22);
+    }
+    #familyTreeContainer .branch-1-female:hover, #familyTreeContainer .branch-2-female:hover,
+    #familyTreeContainer .branch-3-female:hover, #familyTreeContainer .branch-4-female:hover {
+      box-shadow:
+        inset 0 1.5px 0 rgba(255,255,255,.95),
+        0 0 0 var(--ring-w) var(--ring-c),
+        0 0 0 2px rgba(var(--glow), .95),
+        0 0 18px 2px rgba(var(--glow), .55),
+        0 8px 14px -2px rgba(var(--sh), .32),
+        0 20px 30px -8px rgba(var(--sh), .40),
+        0 34px 44px -18px rgba(var(--sh), .34);
+    }
+    /* Trưởng cành: viền nhấn đậm theo màu Cành */
+    #familyTreeContainer .branch-1-head { --ring-c: #92400E; --ring-w: 3px; }
+    #familyTreeContainer .branch-2-head { --ring-c: #7C2D12; --ring-w: 3px; }
+    #familyTreeContainer .branch-3-head { --ring-c: #14532D; --ring-w: 3px; }
+    #familyTreeContainer .branch-4-head { --ring-c: #1E3A8A; --ring-w: 3px; }
+    /* Trưởng họ: vẫn giữ hiệu ứng bạch kim nhấp nháy, thêm viền bạc */
+    #familyTreeContainer .clan-head-platinum { --ring-c: #E5E7EB; --ring-w: 3px; --sh: 180, 83, 9; }
+    /* Người được tìm kiếm / lọc đời: viền đỏ nổi bật */
+    #familyTreeContainer .member-node-card.ring-red-600 { --ring-c: #DC2626; --ring-w: 4px; --glow: 220, 38, 38; }
+
+
+    /* =====================================================================
+       3) BO VIỀN THỐNG NHẤT CHO SƠ ĐỒ PHẢ HỆ
+          - mọi thẻ: viền 2px + bo góc 14px (Nam/Nữ/Trưởng họ/Trưởng cành như nhau)
+          - nhấn mạnh Cành tổ / Trưởng cành / Trưởng họ bằng vòng ngoài, không đổi độ dày viền
+       ===================================================================== */
+    #familyTreeContainer .member-node-card {
+      border-width: 2px !important;
+      border-style: solid !important;
+      border-radius: 14px !important;
+    }
+    #familyTreeContainer .member-node-card::after { border-radius: inherit; }
+    #familyTreeContainer .member-node-card .rounded,
+    #familyTreeContainer .member-node-card .rounded-md { border-radius: 6px !important; }
+    #familyTreeContainer .branch-founder-card { --ring-c: rgba(var(--sh), .55); --ring-w: 2px; }
+    #familyTreeContainer .clan-head-platinum { border-width: 2px !important; }
+    /* Chú giải dùng cùng ngôn ngữ bo viền với thẻ */
+    .tree-legend > .tl-chip { border-radius: 10px !important; border-width: 2px !important; }
+
+    .avatar-pair-balanced.avatar-pair-sm .avatar-slot { width: 24px; height: 24px; }
+    .avatar-pair-balanced.avatar-pair-sm .avatar-slot svg { width: 20px; height: 20px; }
+    .avatar-pair-balanced.avatar-pair-xs { gap: 3px; }
+    .avatar-pair-balanced.avatar-pair-xs .avatar-slot { width: 20px; height: 20px; }
+    .avatar-pair-balanced.avatar-pair-xs .avatar-slot svg { width: 16px; height: 16px; }
+
+
+    /* =====================================================================
+       5) NỀN THẺ CAO CẤP: màu dịu có chiều sâu, ánh kim, vân mảnh, viền sáng bên trong
+          Mỗi Cành có 3 tông (sáng – giữa – đậm); Nam đậm, Nữ dịu như ngọc trai
+       ===================================================================== */
+    #familyTreeContainer .member-node-card {
+      --c1: #FFF7D6; --c2: #F6D365; --c3: #E0A526; --bd: #B7791F;
+      background:
+        radial-gradient(130% 85% at 10% -5%, rgba(255,255,255,.60) 0%, rgba(255,255,255,0) 58%),
+        radial-gradient(90% 70% at 100% 110%, rgba(0,0,0,.14) 0%, rgba(0,0,0,0) 60%),
+        repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 2px, rgba(255,255,255,0) 2px 7px),
+        linear-gradient(150deg, var(--c1) 0%, var(--c2) 52%, var(--c3) 100%) !important;
+      border-color: var(--bd) !important;
+    }
+    /* viền sáng mảnh bên trong, tạo cảm giác thẻ khảm / tráng men */
+    #familyTreeContainer .member-node-card::before {
+      content: ""; position: absolute; inset: 2px; border-radius: 11px;
+      border: 1px solid rgba(255,255,255,.50);
+      box-shadow: inset 0 0 10px rgba(255,255,255,.25);
+      pointer-events: none;
+    }
+    /* Rê chuột: sáng và rực hơn, không đổi sang màu khác */
+    #familyTreeContainer .member-node-card:hover { filter: brightness(1.07) saturate(1.12); }
+
+    /* ---- Nam (tông đậm, ánh kim) ---- */
+    #familyTreeContainer .branch-1-male { --c1:#FFF3C4; --c2:#F5CF55; --c3:#D99A12; --bd:#A8700F; }
+    #familyTreeContainer .branch-2-male { --c1:#F59A72; --c2:#E0583A; --c3:#AE2F1B; --bd:#8E2614; }
+    #familyTreeContainer .branch-3-male { --c1:#6FCB8B; --c2:#2F9E5A; --c3:#14693A; --bd:#0F5430; }
+    #familyTreeContainer .branch-4-male { --c1:#7DB1F7; --c2:#3B7BE0; --c3:#1B4AAE; --bd:#173C8C; }
+    /* ---- Nữ (tông ngọc trai dịu) ---- */
+    #familyTreeContainer .branch-1-female { --c1:#FFFEF5; --c2:#FDF0C2; --c3:#F5D78A; --bd:#E2B04A; }
+    #familyTreeContainer .branch-2-female { --c1:#FFF8F9; --c2:#FFDDE3; --c3:#F8A9B9; --bd:#EE8FA4; }
+    #familyTreeContainer .branch-3-female { --c1:#F8FFF9; --c2:#D8F6E2; --c3:#9BDDB2; --bd:#63C08A; }
+    #familyTreeContainer .branch-4-female { --c1:#FBF9FF; --c2:#E8E1FD; --c3:#BBABF0; --bd:#9E88E3; }
+    /* chữ trắng trên nền đậm: thêm bóng nhẹ cho dễ đọc */
+    #familyTreeContainer .branch-2-male, #familyTreeContainer .branch-3-male, #familyTreeContainer .branch-4-male {
+      text-shadow: 0 1px 1.5px rgba(0,0,0,.30);
+    }
+    /* Trưởng họ: vàng bạch kim rực rỡ + lấp lánh */
+    #familyTreeContainer .clan-head-platinum {
+      --c1:#FFFDEB; --c2:#FFE680; --c3:#F2B705; --bd:#C98A00;
+      background:
+        radial-gradient(60% 45% at 20% 8%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 70%),
+        radial-gradient(40% 30% at 85% 90%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 70%),
+        repeating-linear-gradient(135deg, rgba(255,255,255,.12) 0 2px, rgba(255,255,255,0) 2px 7px),
+        linear-gradient(150deg, var(--c1) 0%, var(--c2) 50%, var(--c3) 100%) !important;
+    }
+
+    /* Ô chú giải đổi theo cùng bảng màu mới */
+    .tree-legend > .tl-chip:nth-child(1)  { background: linear-gradient(150deg,#FFFDEB,#FFE680 50%,#F2B705) !important; border-color:#C98A00 !important; }
+    .tree-legend > .tl-chip:nth-child(3)  { background: linear-gradient(150deg,#FFF3C4,#F5CF55 52%,#D99A12) !important; border-color:#A8700F !important; }
+    .tree-legend > .tl-chip:nth-child(4)  { background: linear-gradient(150deg,#F59A72,#E0583A 52%,#AE2F1B) !important; border-color:#8E2614 !important; }
+    .tree-legend > .tl-chip:nth-child(5)  { background: linear-gradient(150deg,#6FCB8B,#2F9E5A 52%,#14693A) !important; border-color:#0F5430 !important; }
+    .tree-legend > .tl-chip:nth-child(6)  { background: linear-gradient(150deg,#7DB1F7,#3B7BE0 52%,#1B4AAE) !important; border-color:#173C8C !important; }
+    .tree-legend > .tl-chip:nth-child(7)  { background: linear-gradient(150deg,#FFFEF5,#FDF0C2 52%,#F5D78A) !important; border-color:#E2B04A !important; }
+    .tree-legend > .tl-chip:nth-child(8)  { background: linear-gradient(150deg,#FFF8F9,#FFDDE3 52%,#F8A9B9) !important; border-color:#EE8FA4 !important; }
+    .tree-legend > .tl-chip:nth-child(9)  { background: linear-gradient(150deg,#F8FFF9,#D8F6E2 52%,#9BDDB2) !important; border-color:#63C08A !important; }
+    .tree-legend > .tl-chip:nth-child(10) { background: linear-gradient(150deg,#FBF9FF,#E8E1FD 52%,#BBABF0) !important; border-color:#9E88E3 !important; }
+    @media print {
+      #familyTreeContainer .member-node-card::before { display: none; }
+      #familyTreeContainer .member-node-card:hover { filter: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #familyTreeContainer .member-node-card, .tree-legend > .tl-chip { transition: none; }
+    }
+    /* In ấn: giữ phả đồ phẳng, gọn như cũ */
+    @media print {
+      #familyTreeContainer .member-node-card { box-shadow: none !important; transform: none !important; }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -2105,36 +2507,34 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <!-- 2. GIA PHẢ -->
     <section id="tab-tree" class="tab-section hidden space-y-5">
-      <div class="tree-toolbar royal-border bg-[#FFFDF9] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 no-print">
-        <div class="tree-tb-inner flex flex-wrap items-center gap-2">
-          <div class="tree-search-wrap">
-            <input type="text" id="treeSearch" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" oninput="renderTree(); showTreeSuggest()" onfocus="showTreeSuggest()" onkeydown="treeSearchKey(event)" placeholder="🔍 Gõ tên để tìm & chọn người..." class="w-full px-3 py-2 pr-8 text-sm border border-amber-300 rounded-xl bg-white focus:outline-none focus:border-[#8B1E1E]">
-            <button type="button" id="treeSearchClear" class="tree-search-clear" aria-label="Xóa" onclick="clearTreeSearch()">✕</button>
-            <div id="treeSuggest" class="tree-suggest" role="listbox"></div>
-          </div>
-          <select id="treeBranchFilter" onchange="renderTree()" class="px-3 py-2 text-sm border border-amber-300 rounded-xl bg-white font-medium">
-            <option value="all">Toàn họ (4 Cành)</option>
-            <option value="1">Cành 1 (Cành Trưởng)</option>
-            <option value="2">Cành 2</option>
-            <option value="3">Cành 3</option>
-            <option value="4">Cành 4</option>
-          </select>
-          <select id="genFilter" onchange="renderTree()" class="px-3 py-2 text-sm border border-amber-300 rounded-xl bg-white">
-            <option value="all">Tất cả 10 đời</option>
-            <option value="1">Đời thứ 1 (Thủy Tổ)</option>
-            <option value="2">Đời thứ 2 (4 Cành)</option>
-            <option value="3">Đời thứ 3</option>
-            <option value="4">Đời thứ 4</option>
-            <option value="5">Đời thứ 5</option>
-            <option value="6">Đời thứ 6</option>
-            <option value="7">Đời thứ 7</option>
-            <option value="8">Đời thứ 8</option>
-            <option value="9">Đời thứ 9 (Trưởng họ)</option>
-            <option value="10">Đời thứ 10</option>
-          </select>
+      <div class="tree-toolbar royal-border bg-[#FFFDF9] rounded-2xl p-3 sm:p-4 flex flex-wrap items-center gap-2 no-print">
+        <div class="tree-search-wrap">
+          <input type="text" id="treeSearch" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" oninput="renderTree(); showTreeSuggest()" onfocus="showTreeSuggest()" onkeydown="treeSearchKey(event)" placeholder="🔍 Tìm tên thành viên..." class="w-full px-3 py-2 pr-8 text-xs sm:text-sm border border-amber-300 rounded-xl bg-white focus:outline-none focus:border-[#8B1E1E]">
+          <button type="button" id="treeSearchClear" class="tree-search-clear" aria-label="Xóa" onclick="clearTreeSearch()">✕</button>
+          <div id="treeSuggest" class="tree-suggest" role="listbox"></div>
         </div>
-        <div class="tree-tb-actions flex flex-wrap items-center gap-2">
-          <button id="btnAddMember" type="button" onclick="openMemberModal()" class="hidden bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer">
+        <select id="treeBranchFilter" onchange="renderTree()" class="tree-tb-select px-2.5 sm:px-3 py-2 text-xs sm:text-sm border border-amber-300 rounded-xl bg-white font-medium">
+          <option value="all">Toàn họ (4 Cành)</option>
+          <option value="1">Cành 1 (Cành Trưởng)</option>
+          <option value="2">Cành 2</option>
+          <option value="3">Cành 3</option>
+          <option value="4">Cành 4</option>
+        </select>
+        <select id="genFilter" onchange="renderTree()" class="tree-tb-select px-2.5 sm:px-3 py-2 text-xs sm:text-sm border border-amber-300 rounded-xl bg-white">
+          <option value="all">Tất cả 10 đời</option>
+          <option value="1">Đời thứ 1 (Thủy Tổ)</option>
+          <option value="2">Đời thứ 2 (4 Cành)</option>
+          <option value="3">Đời thứ 3</option>
+          <option value="4">Đời thứ 4</option>
+          <option value="5">Đời thứ 5</option>
+          <option value="6">Đời thứ 6</option>
+          <option value="7">Đời thứ 7</option>
+          <option value="8">Đời thứ 8</option>
+          <option value="9">Đời thứ 9 (Trưởng họ)</option>
+          <option value="10">Đời thứ 10</option>
+        </select>
+        <div class="tree-tb-actions flex items-center gap-2 ml-auto">
+          <button id="btnAddMember" type="button" onclick="openMemberModal()" class="hidden bg-emerald-700 hover:bg-emerald-800 text-white px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer">
             <span class="plus-ic">+</span> Thêm thành viên
           </button>
           <div class="relative inline-block z-30" id="printTreeDropdownWrap">
@@ -2241,15 +2641,36 @@ document.addEventListener('DOMContentLoaded', function () {
               </button>
             </div>
           </div>
-          <div class="tree-legend flex flex-wrap items-center gap-2 mb-3 text-xs bg-stone-50/90 border border-amber-200/80 rounded-xl px-3 py-2 no-print">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-bold text-amber-950 border border-amber-500 shadow-2xs" style="background: linear-gradient(135deg, #FEF9C3, #FDE047);">
-              👑 Trưởng dòng họ
+          <div class="tree-legend mb-3 bg-stone-50/95 border border-amber-200/90 rounded-xl no-print" role="list" aria-label="Chú giải màu phả đồ">
+            <span role="listitem" class="tl-chip tl-lead inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-full font-extrabold text-amber-950 border-2 border-slate-300" style="background: linear-gradient(135deg, #FEF9C3, #FDE047); box-shadow: 0 0 8px rgba(226,232,240,0.95);">
+              👑 Trưởng họ
             </span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-bold text-blue-950 border border-blue-500 shadow-2xs" style="background: linear-gradient(135deg, #EFF6FF, #BFDBFE);">
+            <span role="listitem" class="tl-chip tl-lead inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-full font-bold text-stone-800 bg-white border-2 border-stone-700">
               🔷 Trưởng cành
             </span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-bold text-pink-950 border border-pink-500 shadow-2xs" style="background: linear-gradient(135deg, #FFF1F2, #FBCFE8);">
-              🌸 Nữ tử
+            <span role="listitem" class="tl-chip inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full font-bold text-stone-900 border border-amber-700 shadow-2xs" style="background: linear-gradient(135deg, #FEF9C3, #FACC15);">
+              🟡 Nam Cành 1
+            </span>
+            <span role="listitem" class="tl-chip inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full font-bold text-white border border-orange-900 shadow-2xs" style="background: linear-gradient(135deg, #F2622E, #DC2626);">
+              🟠 Nam Cành 2
+            </span>
+            <span role="listitem" class="tl-chip inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full font-bold text-white border border-emerald-950 shadow-2xs" style="background: linear-gradient(135deg, #3FA34D, #15803D);">
+              🟢 Nam Cành 3
+            </span>
+            <span role="listitem" class="tl-chip inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full font-bold text-white border border-blue-950 shadow-2xs" style="background: linear-gradient(135deg, #2F80ED, #1D4ED8);">
+              🔵 Nam Cành 4
+            </span>
+            <span role="listitem" class="tl-chip inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full font-bold border border-amber-600 shadow-2xs" style="background: linear-gradient(135deg, #FFFBEB, #FDE68A); color: #78350F;">
+              🌸 Nữ Cành 1
+            </span>
+            <span role="listitem" class="tl-chip inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full font-bold border border-rose-600 shadow-2xs" style="background: linear-gradient(135deg, #FFE4E6, #FDA4AF); color: #881337;">
+              🌺 Nữ Cành 2
+            </span>
+            <span role="listitem" class="tl-chip inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full font-bold border border-emerald-700 shadow-2xs" style="background: linear-gradient(135deg, #F0FDF4, #86EFAC); color: #14532D;">
+              🌿 Nữ Cành 3
+            </span>
+            <span role="listitem" class="tl-chip inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full font-bold border border-violet-700 shadow-2xs" style="background: linear-gradient(135deg, #F5F3FF, #C4B5FD); color: #2E1065;">
+              💜 Nữ Cành 4
             </span>
           </div>
           <div id="treeViewport" onwheel="handleTreeWheel(event)" class="tree-viewport">
@@ -2318,8 +2739,15 @@ document.addEventListener('DOMContentLoaded', function () {
               📊 <span class="hide-m">Xuất File Excel (.xlsx)</span><span class="show-m">Excel</span> ▾
             </button>
             <div id="excelExportMenu" class="float-menu hidden text-left">
-              <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-500 border-b border-amber-200">
-                Mỗi thống kê xuất ra 1 file Excel riêng:
+              <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#8B1E1E] border-b border-amber-200">
+                Báo cáo tổng hợp (Nhiều sheet • Tô màu chuẩn):
+              </div>
+              <button type="button" onclick="exportFullColoredStatsWorkbook()" class="w-full text-left px-3 py-2 rounded-xl bg-gradient-to-r from-[#8B1E1E] to-[#681212] hover:opacity-95 text-amber-100 text-xs md:text-sm font-bold flex items-center justify-between shadow-sm my-1 transition cursor-pointer">
+                <span>📑 Báo cáo Thống kê Toàn Diện (6 Sheet)</span>
+                <span class="text-[10px] bg-amber-300 text-[#4A0B0B] px-1.5 py-0.5 rounded font-extrabold">FULL .xlsx</span>
+              </button>
+              <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-500 border-b border-t border-amber-200">
+                Mỗi thống kê xuất ra 1 file Excel riêng (Có tô màu):
               </div>
               <button type="button" onclick="exportSpecificExcel('all')" class="w-full text-left px-3 py-1.5 rounded-xl hover:bg-amber-100/80 text-xs md:text-sm font-semibold text-stone-800 flex items-center justify-between transition cursor-pointer">
                 <span>1. Danh sách tất tần tật thành viên</span>
@@ -7102,20 +7530,24 @@ document.addEventListener('DOMContentLoaded', function () {
         return `<div class="avatar-pair-balanced">${maleSlot}</div>`;
       }
 
-      const wifeTitle = primaryWife
-        ? `${primaryWife.name}${primaryWife.origin ? ' (' + primaryWife.origin + ')' : ''}`
-        : (spouseNameFallback || m.sonInLaw || m.spouse);
-      const wifeAvatarSrc = primaryWife && primaryWife.avatar ? primaryWife.avatar : '';
-      const rightSlot = wifeAvatarSrc
-        ? `<div class="avatar-slot border-2 border-rose-400 bg-white" title="${escapeHtmlAttr(wifeTitle)}">
-             <img src="${escapeHtmlAttr(wifeAvatarSrc)}" alt="${escapeHtmlAttr(wifeTitle)}">
-           </div>`
-        : `<div class="avatar-slot border border-rose-300 bg-rose-50/90 text-rose-700 text-xs font-bold" title="${escapeHtmlAttr(wifeTitle)}">
-             ${hbIcon(isFemale ? 'male' : 'female', 24)}
-           </div>`;
-
-      const extraCount = wives.length > 1 ? `<span class="text-[9px] font-extrabold px-1 py-0.5 rounded bg-amber-200/90 text-[#8B1E1E] border border-amber-400 leading-none" title="Có ${wives.length} phu nhân / vợ lẽ">+${wives.length - 1}</span>` : '';
-      return `<div class="avatar-pair-balanced">${maleSlot}${rightSlot}${extraCount}</div>`;
+      const mkWifeSlot = (w, fallbackTitle) => {
+        const title = w ? `${w.name}${w.origin ? ' (' + w.origin + ')' : ''}` : fallbackTitle;
+        const src = w && w.avatar ? w.avatar : '';
+        return src
+          ? `<div class="avatar-slot border-2 border-rose-400 bg-white" title="${escapeHtmlAttr(title)}">
+               <img src="${escapeHtmlAttr(src)}" alt="${escapeHtmlAttr(title)}">
+             </div>`
+          : `<div class="avatar-slot border border-rose-300 bg-rose-50/90 text-rose-700 text-xs font-bold" title="${escapeHtmlAttr(title)}">
+               ${hbIcon(isFemale ? 'male' : 'female', 24)}
+             </div>`;
+      };
+      const wifeSlots = wives.length
+        ? wives.map(w => mkWifeSlot(w)).join('')
+        : mkWifeSlot(null, spouseNameFallback || m.sonInLaw || m.spouse);
+      // nhiều vợ: thu nhỏ icon để luôn vừa khít chiều rộng thẻ
+      const n = 1 + Math.max(1, wives.length);
+      const sizeCls = n >= 6 ? ' avatar-pair-xs' : (n >= 4 ? ' avatar-pair-sm' : '');
+      return `<div class="avatar-pair-balanced${sizeCls}">${maleSlot}${wifeSlots}</div>`;
     }
 
     function getMemberBirthOrder(m) {
@@ -7169,77 +7601,175 @@ document.addEventListener('DOMContentLoaded', function () {
       return /con\s*nuôi|dưỡng\s*tử|nhận\s*nuôi/i.test(role + ' ' + job) || /\(con\s*nuôi/i.test(bio);
     }
 
-    function getMemberTreeBranchNum(member, memberMap) {
-      if (!member) return 0;
-      let cur = member;
-      const visited = new Set();
-      let gen2Ancestor = null;
-      while (cur && !visited.has(cur.id)) {
-        visited.add(cur.id);
-        const text = `${cur.name || ''} ${cur.job || ''} ${cur.childRole || ''}`;
-        if (/phúc\s*thuần/i.test(cur.name || '') || Number(cur.id) === 5 || /cành\s*1|trưởng\s*chi/i.test(text)) return 1;
-        if (/phúc\s*thực/i.test(cur.name || '') || Number(cur.id) === 6 || /cành\s*2|chi\s*hai/i.test(text)) return 2;
-        if (/phúc\s*công/i.test(cur.name || '') || Number(cur.id) === 7 || /cành\s*3|chi\s*ba/i.test(text)) return 3;
-        if (/phúc\s*đạo|húy\s*đạo/i.test(cur.name || '') || Number(cur.id) === 8 || /cành\s*4|chi\s*bốn|chi\s*tư/i.test(text)) return 4;
-        if (Number(cur.gen) === 2) gen2Ancestor = cur;
-        if (cur.parentId === null || cur.parentId === undefined || cur.parentId === '') break;
-        cur = memberMap.get(String(cur.parentId));
-      }
-      if (gen2Ancestor) {
-        if (Number(gen2Ancestor.id) === 2) return 1;
-        if (Number(gen2Ancestor.id) === 3) return 2;
-        if (Number(gen2Ancestor.id) === 4) return 3;
-        if (Number(gen2Ancestor.id) === 5) return 4;
-        const siblings = getSortedChildren(gen2Ancestor.parentId);
-        const idx = siblings.findIndex(s => String(s.id) === String(gen2Ancestor.id));
-        if (idx >= 0 && idx < 4) return idx + 1;
-      }
+    const BRANCH_PALETTE = {
+      0: { maleBg: '#FEF9C3', maleBorder: '#8B1E1E', maleText: '#1C1917', femaleBg: '#FEF3C7', femaleBorder: '#8B1E1E', femaleText: '#78350F', headShadow: '#8B1E1E', lineColor: '#8B1E1E', name: 'Gốc' },
+      1: { maleBg: '#FACC15', maleBorder: '#B45309', maleText: '#1C1917', femaleBg: '#FDE68A', femaleBorder: '#D97706', femaleText: '#78350F', headShadow: '#92400E', lineColor: '#D97706', name: 'Cành 1' },
+      2: { maleBg: '#F2622E', maleBorder: '#7C2D12', maleText: '#FFFFFF', femaleBg: '#FDA4AF', femaleBorder: '#E11D48', femaleText: '#881337', headShadow: '#7C2D12', lineColor: '#DC2626', name: 'Cành 2' },
+      3: { maleBg: '#3FA34D', maleBorder: '#14532D', maleText: '#FFFFFF', femaleBg: '#86EFAC', femaleBorder: '#15803D', femaleText: '#14532D', headShadow: '#14532D', lineColor: '#15803D', name: 'Cành 3' },
+      4: { maleBg: '#2F80ED', maleBorder: '#1E3A8A', maleText: '#FFFFFF', femaleBg: '#C4B5FD', femaleBorder: '#6D28D9', femaleText: '#2E1065', headShadow: '#1E3A8A', lineColor: '#1D4ED8', name: 'Cành 4' }
+    };
+
+    function detectGen5FounderBranch(m) {
+      if (!m || Number(m.gen) !== 5) return 0;
+      const text = `${m.name || ''} ${m.job || ''} ${m.childRole || ''}`;
+      if (/phúc\s*thuần/i.test(m.name || '') || Number(m.id) === 5 || /cành\s*1|trưởng\s*chi/i.test(text)) return 1;
+      if (/phúc\s*thực/i.test(m.name || '') || Number(m.id) === 6 || /cành\s*2|chi\s*hai/i.test(text)) return 2;
+      if (/phúc\s*công/i.test(m.name || '') || Number(m.id) === 7 || /cành\s*3|chi\s*ba/i.test(text)) return 3;
+      if (/phúc\s*đạo|húy\s*đạo/i.test(m.name || '') || Number(m.id) === 8 || /cành\s*4|chi\s*bốn|chi\s*tư/i.test(text)) return 4;
       return 0;
     }
 
-    function computeEldestSonsSet() {
-      const memberMap = new Map(state.members.map(m => [String(m.id), m]));
-      const eldestInfoMap = new Map();
+    function buildGenealogyMetaMap() {
+      const members = state.members || [];
+      const metaMap = new Map();
+      const currentYear = new Date().getFullYear();
 
-      // Gom nhóm theo từng người cha/mẹ để tìm con trai trưởng ruột (không tính con nuôi)
-      const parentIds = new Set(state.members.map(m =>
-        (m.parentId === null || m.parentId === undefined || m.parentId === '') ? '__ROOT__' : String(m.parentId)
-      ));
+      const childrenMap = new Map();
+      members.forEach(m => {
+        const pKey = (m.parentId === null || m.parentId === undefined || m.parentId === '') ? '__ROOT__' : String(m.parentId);
+        if (!childrenMap.has(pKey)) childrenMap.set(pKey, []);
+        childrenMap.get(pKey).push(m);
+      });
+      childrenMap.forEach(list => list.sort(compareMembersByOrder));
 
-      parentIds.forEach(pKey => {
-        const siblings = getSortedChildren(pKey === '__ROOT__' ? null : pKey);
-        const biologicalSons = siblings.filter(s => s.gender === 'Nam' && !isMemberAdopted(s));
-        if (!biologicalSons.length) return;
+      function traverse(node, branchNum, pathParts) {
+        const pKey = (node.parentId === null || node.parentId === undefined || node.parentId === '') ? '__ROOT__' : String(node.parentId);
+        const sibCount = (childrenMap.get(pKey) || []).length;
+        const missingOrder = (node.birthOrder === null || node.birthOrder === undefined || String(node.birthOrder).trim() === '') && sibCount > 1;
+        const isFounder = Number(node.gen) === 5 && branchNum >= 1 && branchNum <= 4 && node.gender === 'Nam';
 
-        // Ưu tiên người được đánh dấu rõ "Con trưởng (Con ruột)" nếu có, nếu không lấy con trai ruột đầu tiên theo thứ tự sinh
-        const explicitEldest = biologicalSons.find(s => /con\s*trưởng/i.test(String(s.childRole || '')));
-        const eldestSon = explicitEldest || biologicalSons[0];
+        metaMap.set(String(node.id), {
+          branch: branchNum || 1,
+          isMainTrunk: branchNum === 0,
+          branchCode: pathParts.join('.'),
+          isFounder,
+          missingOrder,
+          isClanHead: false,
+          isBranchHead: false,
+          missingBirthYear: false
+        });
 
-        if (eldestSon) {
-          const branchNum = getMemberTreeBranchNum(eldestSon, memberMap);
-          // Chỉ làm nổi bật các con trưởng/anh cả thuộc các Cành (Cành 1 -> Vàng, Cành 2/3/4 -> Xanh lam)
-          // Đồng thời nếu người cha là trưởng trực hệ từ Thủy tổ xuống Cành 1 (Đời 1-4) cũng thuộc dòng trưởng Cành 1
-          const isMainTrunkBeforeSplit = (branchNum === 0 && Number(eldestSon.gen) <= 4);
-          if (branchNum === 1 || isMainTrunkBeforeSplit) {
-            eldestInfoMap.set(String(eldestSon.id), {
-              type: 'gold',
-              branch: 1,
-              title: Number(eldestSon.gen) === 5 ? '👑 Trưởng dòng họ' : '👑 Trưởng dòng họ'
-            });
-          } else if (branchNum === 2 || branchNum === 3 || branchNum === 4) {
-            eldestInfoMap.set(String(eldestSon.id), {
-              type: 'blue',
-              branch: branchNum,
-              title: `🔷 Trưởng cành ${branchNum}`
-            });
+        const kids = childrenMap.get(String(node.id)) || [];
+        let sonIndex = 0; // Chỉ đánh số liên tục giữa các con trai (tính cả con nuôi)
+
+        kids.forEach(child => {
+          if (child.gender === 'Nam') {
+            sonIndex += 1;
+            const explicitBranch = detectGen5FounderBranch(child);
+            if (Number(child.gen) === 5) {
+              const bNum = explicitBranch || sonIndex;
+              traverse(child, bNum, [String(bNum)]);
+            } else if (branchNum === 0) {
+              traverse(child, 0, []);
+            } else {
+              traverse(child, branchNum, [...pathParts, String(sonIndex)]);
+            }
+          } else {
+            // Con gái mang màu cành của cha, không đánh mã nhánh
+            traverse(child, branchNum, pathParts);
           }
+        });
+      }
+
+      const roots = childrenMap.get('__ROOT__') || [];
+      roots.forEach(r => traverse(r, 0, []));
+
+      function isDeceasedSafe(m) {
+        return Boolean((m.death && String(m.death).trim()) || (m.deathYear && String(m.deathYear).trim()));
+      }
+
+      // Dò người đứng đầu theo quy tắc <= 65 tuổi (con ruột, nam, đích tôn nối đích tôn)
+      function findActiveHead(startNode) {
+        let cur = startNode;
+        const visited = new Set();
+        while (cur && !visited.has(String(cur.id))) {
+          visited.add(String(cur.id));
+          const deceased = isDeceasedSafe(cur);
+          const bYear = parseYearNum(cur.birth);
+
+          if (!deceased && !bYear) {
+            const meta = metaMap.get(String(cur.id));
+            if (meta) meta.missingBirthYear = true;
+            return cur;
+          }
+
+          if (!deceased && bYear && (currentYear - bYear) <= 65) {
+            return cur;
+          }
+
+          const bioSons = (childrenMap.get(String(cur.id)) || []).filter(k => k.gender === 'Nam' && !isMemberAdopted(k));
+          if (bioSons.length) {
+            cur = bioSons[0];
+            continue;
+          }
+
+          const pKey = (cur.parentId === null || cur.parentId === undefined || cur.parentId === '') ? '__ROOT__' : String(cur.parentId);
+          const siblings = (childrenMap.get(pKey) || []).filter(k => k.gender === 'Nam' && !isMemberAdopted(k));
+          const myIdx = siblings.findIndex(s => String(s.id) === String(cur.id));
+          const nextBrother = myIdx >= 0 ? siblings[myIdx + 1] : null;
+          const anySiblingHasKids = siblings.some(s => (childrenMap.get(String(s.id)) || []).length > 0);
+          if (nextBrother && anySiblingHasKids) {
+            cur = nextBrother;
+            continue;
+          }
+          return cur;
+        }
+        return cur;
+      }
+
+      // 1. Trưởng dòng họ (tính từ Thủy tổ)
+      if (roots.length) {
+        const clanHead = findActiveHead(roots[0]);
+        if (clanHead && metaMap.has(String(clanHead.id))) {
+          metaMap.get(String(clanHead.id)).isClanHead = true;
+        }
+      }
+
+      // 2. Trưởng cành (từ Cành 2 trở đi; Cành 1 là Trưởng dòng họ)
+      members.filter(m => Number(m.gen) === 5 && m.gender === 'Nam').forEach(founder => {
+        const fMeta = metaMap.get(String(founder.id));
+        if (!fMeta || fMeta.branch < 2 || fMeta.branch > 4) return;
+        const bHead = findActiveHead(founder);
+        if (bHead && bHead.gender === 'Nam' && !isMemberAdopted(bHead) && metaMap.has(String(bHead.id))) {
+          metaMap.get(String(bHead.id)).isBranchHead = true;
         }
       });
 
-      return eldestInfoMap;
+      return metaMap;
     }
 
-    function renderMemberTreeCardContent(m, badgeLabel, eldestInfo = null) {
+    function getMemberTreeBranchNum(member) {
+      if (!member) return 0;
+      const meta = buildGenealogyMetaMap().get(String(member.id));
+      if (!meta) return 0;
+      return meta.isMainTrunk ? 0 : meta.branch;
+    }
+
+    function computeEldestSonsSet() {
+      const metaMap = buildGenealogyMetaMap();
+      const map = new Map();
+      metaMap.forEach((meta, id) => {
+        if (meta.isClanHead) {
+          map.set(id, { type: 'clan', branch: meta.branch, title: '👑 Trưởng dòng họ', meta });
+        } else if (meta.isBranchHead) {
+          map.set(id, { type: 'branch', branch: meta.branch, title: `🔷 Trưởng cành ${meta.branch}`, meta });
+        } else if (meta.isFounder) {
+          map.set(id, { type: 'founder', branch: meta.branch, title: `Cành ${meta.branch}`, meta });
+        }
+      });
+      return map;
+    }
+
+
+    function renderMemberTreeCardContent(m, badgeLabel, eldestInfo = null, meta = null) {
+      const bIdx = meta && meta.branch >= 1 && meta.branch <= 4 ? meta.branch : 1;
+      const isFemale = m.gender === 'Nữ';
+      const darkBgMale = !isFemale && (bIdx === 2 || bIdx === 3 || bIdx === 4);
+
+      const primaryTextCls = darkBgMale ? 'text-white' : (isFemale ? 'text-rose-950' : 'text-stone-950');
+      const subTextCls = darkBgMale ? 'text-white/90' : (isFemale ? 'text-rose-900' : 'text-stone-800');
+      const genTextColor = darkBgMale ? 'text-amber-100' : (isFemale ? 'text-rose-900' : 'text-[#8B1E1E]');
+
       const wives = getMemberWives(m);
       const wivesLines = wives.length
         ? (() => {
@@ -7247,37 +7777,40 @@ document.addEventListener('DOMContentLoaded', function () {
             const isConcubine = /lẽ|trắc|thứ|kế/i.test(w.role || '');
             const tag = isConcubine ? 'Vợ lẽ: ' : 'Phu nhân: ';
             const extraWives = wives.length > 1 ? ` (+${wives.length - 1})` : '';
-            return `<div class="node-sub-clamp text-[9.5px] ${isConcubine ? 'text-rose-800 font-semibold' : 'text-stone-700'} italic mt-0.5 leading-tight" title="${escapeXml(wives.map(x => x.name).join(' • '))}">${tag}${escapeXml(w.name)}${extraWives}</div>`;
+            return `<div class="node-sub-clamp text-[9.5px] ${subTextCls} italic mt-0.5 leading-tight" title="${escapeXml(wives.map(x => x.name).join(' • '))}">${tag}${escapeXml(w.name)}${extraWives}</div>`;
           })()
-        : (m.spouse ? `<div class="node-sub-clamp text-[9.5px] text-stone-600 italic mt-0.5 leading-tight" title="${escapeXml(m.spouse)}">+ ${escapeXml(m.spouse)}</div>` : '');
+        : (m.spouse ? `<div class="node-sub-clamp text-[9.5px] ${subTextCls} italic mt-0.5 leading-tight" title="${escapeXml(m.spouse)}">+ ${escapeXml(m.spouse)}</div>` : '');
 
       const motherLine = m.motherName
-        ? `<div class="node-sub-clamp text-[9px] text-emerald-800 font-semibold mt-0.5 leading-tight" title="Mẹ: ${escapeXml(m.motherName)}">Mẹ: ${escapeXml(m.motherName)}</div>`
+        ? `<div class="node-sub-clamp text-[9px] ${darkBgMale ? 'text-amber-100' : 'text-emerald-950'} font-semibold mt-0.5 leading-tight" title="Mẹ: ${escapeXml(m.motherName)}">Mẹ: ${escapeXml(m.motherName)}</div>`
         : '';
 
       const ordLabel = formatMemberOrderLabel(m);
+      const branchCodeLabel = meta && meta.branchCode ? `Nhánh ${meta.branchCode}` : '';
       const roleText = String(m.childRole || '').trim();
-      const isAdopted = isMemberAdopted(m);
-      const isBiologicalEldest = /con trưởng/i.test(roleText) || Boolean(eldestInfo);
-      const orderRoleBadge = (ordLabel || roleText)
+      const warnIcon = (meta && (meta.missingOrder || meta.missingBirthYear))
+        ? `<span class="text-[9px] px-1 rounded bg-amber-100 text-amber-900 border border-amber-400 font-bold" title="${meta.missingOrder ? 'Chưa rõ thứ tự sinh' : 'Chưa rõ năm sinh'}">⚠️</span>`
+        : '';
+
+      const orderRoleBadge = (branchCodeLabel || ordLabel || roleText || warnIcon)
         ? `<div class="mt-0.5 flex items-center justify-center gap-1 max-w-full overflow-hidden">
-             ${ordLabel ? `<span class="text-[8.5px] font-bold px-1.5 py-0.2 rounded bg-amber-100 text-[#8B1E1E] border border-amber-300 leading-tight shrink-0">${escapeXml(ordLabel)}</span>` : ''}
-             ${roleText ? `<span class="text-[8.5px] font-semibold px-1.5 py-0.2 rounded truncate ${isAdopted ? 'bg-stone-200 text-stone-700 border border-stone-400' : (isBiologicalEldest ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' : 'bg-stone-100 text-stone-700 border border-stone-300')} leading-tight">${escapeXml(roleText)}</span>` : ''}
+             ${branchCodeLabel ? `<span class="text-[8px] font-extrabold px-1 py-0.2 rounded bg-white/90 text-stone-900 border border-stone-400 leading-tight shrink-0">${escapeXml(branchCodeLabel)}</span>` : ''}
+             ${ordLabel ? `<span class="text-[8px] font-bold px-1 py-0.2 rounded bg-amber-100/95 text-[#8B1E1E] border border-amber-400 leading-tight shrink-0">${escapeXml(ordLabel)}</span>` : ''}
+             ${!branchCodeLabel && roleText ? `<span class="text-[8px] font-semibold px-1 py-0.2 rounded truncate bg-white/85 text-stone-800 border border-stone-300 leading-tight">${escapeXml(roleText)}</span>` : ''}
+             ${warnIcon}
            </div>`
         : '';
 
       const eldestBanner = eldestInfo
-        ? (eldestInfo.type === 'gold'
-            ? `<div class="mt-0.5 px-2 py-0.5 rounded-md bg-amber-500 text-white text-[8.5px] font-extrabold tracking-wide shadow-2xs truncate max-w-full">${eldestInfo.title}</div>`
-            : `<div class="mt-0.5 px-2 py-0.5 rounded-md bg-blue-600 text-white text-[8.5px] font-extrabold tracking-wide shadow-2xs truncate max-w-full">${eldestInfo.title}</div>`)
+        ? (eldestInfo.type === 'clan'
+            ? `<div class="mt-0.5 px-2 py-0.5 rounded-md bg-stone-900/90 text-amber-200 border border-slate-200 text-[8.5px] font-extrabold tracking-wide shadow-2xs truncate max-w-full">${eldestInfo.title}</div>`
+            : eldestInfo.type === 'branch'
+              ? `<div class="mt-0.5 px-2 py-0.5 rounded-md bg-white/95 text-stone-950 border border-stone-500 text-[8.5px] font-extrabold tracking-wide shadow-2xs truncate max-w-full">${eldestInfo.title}</div>`
+              : `<div class="mt-0.5 px-2 py-0.5 rounded-md bg-stone-900/80 text-white text-[8px] font-bold tracking-wide truncate max-w-full">${eldestInfo.title}</div>`)
         : '';
 
-      const isFemale = m.gender === 'Nữ';
-      const genTextColor = eldestInfo && eldestInfo.type === 'blue'
-        ? 'text-blue-900'
-        : (isFemale ? 'text-pink-800' : 'text-[#8B1E1E]');
       const femaleTag = isFemale
-        ? `<span class="inline-block ml-1 px-1 py-0 rounded bg-pink-600 text-white text-[8px] font-bold align-middle">Nữ</span>`
+        ? `<span class="inline-block ml-1 px-1 py-0 rounded bg-rose-700 text-white text-[8px] font-bold align-middle">Nữ</span>`
         : '';
 
       return `
@@ -7285,10 +7818,10 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="text-[9px] font-bold uppercase tracking-wider ${genTextColor} leading-tight shrink-0">${badgeLabel}${femaleTag}</div>
         ${eldestBanner}
         ${orderRoleBadge}
-        <div class="node-name-clamp font-bold text-[11px] ${isFemale ? 'text-pink-950' : 'text-stone-900'} mt-0.5 leading-snug" title="${escapeXml(m.name)}">${escapeXml(m.name)}</div>
+        <div class="node-name-clamp font-bold text-[11px] ${primaryTextCls} mt-0.5 leading-snug" title="${escapeXml(m.name)}">${escapeXml(m.name)}</div>
         ${wivesLines}
         ${motherLine}
-        <div class="node-sub-clamp text-[9px] text-stone-600 mt-auto pt-0.5 leading-tight">${escapeXml(m.birth || '')}${m.death ? ' • Giỗ ' + escapeXml(m.death) : ''}</div>
+        <div class="node-sub-clamp text-[9px] ${subTextCls} mt-auto pt-0.5 leading-tight">${escapeXml(m.birth || '')}${m.death ? ' • Giỗ ' + escapeXml(m.death) : ''}</div>
       `;
     }
 
@@ -7303,6 +7836,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Tính toán vị trí: mỗi đời một hàng; các thẻ cùng cha xếp liền nhau; thẻ cha KHÔNG bị đẩy giãn theo số con cháu.
     function computeTreeLayout(rootMembers, childrenOf, opts = {}) {
       const W = opts.W || TREE_CARD_W, H = opts.H || TREE_CARD_H;
+      const heightOf = typeof opts.heightOf === 'function' ? opts.heightOf : (() => H);
       const SIB = opts.sib != null ? opts.sib : TREE_SIB_GAP, GG = opts.group != null ? opts.group : TREE_GROUP_GAP;
       const PAD = opts.pad != null ? opts.pad : TREE_PAD;
       const visited = new Set(rootMembers.map(r => String(r.id)));
@@ -7350,11 +7884,21 @@ document.addEventListener('DOMContentLoaded', function () {
       const shift = PAD - minX;
       levels.forEach(lv => lv.forEach(g => { g.nodes.forEach(n => { n.cx += shift; }); g.first += shift; g.last += shift; }));
 
-      // Chiều cao từng hàng + đường nối (mỗi cha một "làn" ngang riêng để các đường không cắt nhau)
+      // Chiều cao từng hàng + đường nối phân màu theo từng Cành
+      const metaMapForPaths = buildGenealogyMetaMap();
+      const getBranchForLine = (memberObj) => {
+        if (!memberObj) return 0;
+        const mt = metaMapForPaths.get(String(memberObj.id));
+        if (!mt || mt.isMainTrunk) return 0;
+        return (mt.branch >= 1 && mt.branch <= 4) ? mt.branch : 0;
+      };
+      // Chiều cao mỗi hàng = thẻ cao nhất của hàng đó (mọi thẻ cùng hàng cao bằng nhau)
+      const rowH = levels.map(lv => Math.max(H, ...lv.flatMap(g => g.nodes.map(n => heightOf(n.m)))));
       const rowTop = [PAD];
       const paths = [];
+      const branchPaths = { 0: [], 1: [], 2: [], 3: [], 4: [] };
       const placed = [];
-      levels[0][0].nodes.forEach(n => placed.push({ m: n.m, cx: n.cx, top: rowTop[0], level: 0 }));
+      levels[0][0].nodes.forEach(n => placed.push({ m: n.m, cx: n.cx, top: rowTop[0], level: 0, h: rowH[0] }));
 
       for (let r = 1; r < levels.length; r++) {
         const groups = levels[r].map(g => {
@@ -7365,7 +7909,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const right = groups.filter(x => x.dir === 1);
         const left = groups.filter(x => x.dir === -1);
         const tracks = Math.max(right.length, left.length);
-        const y0 = rowTop[r - 1] + H;
+        const y0 = rowTop[r - 1] + rowH[r - 1];
         const gapH = 46 + tracks * TREE_TRACK_STEP;
         const y1 = y0 + gapH;
         const busY = y1 - 20;
@@ -7378,48 +7922,79 @@ document.addEventListener('DOMContentLoaded', function () {
         groups.forEach(x => {
           const p = x.g.parent.cx;
           const kids = x.g.nodes;
+          const pBranch = getBranchForLine(x.g.parent.m);
+          const addSeg = (bKey, seg) => {
+            paths.push(seg);
+            (branchPaths[bKey] || branchPaths[0]).push(seg);
+          };
+
           if (x.dir === 0 && kids.length === 1) {
-            paths.push(`M${p} ${y0}V${y1}`);
+            const kBranch = getBranchForLine(kids[0].m) || pBranch;
+            addSeg(kBranch, `M${p} ${y0}V${y1}`);
           } else {
-            paths.push(x.dir === 0
+            addSeg(pBranch, x.dir === 0
               ? `M${p} ${y0}V${busY}`
               : `M${p} ${y0}V${x.ty}H${x.bc}V${busY}`);
-            if (kids.length > 1) paths.push(`M${x.g.first} ${busY}H${x.g.last}`);
-            kids.forEach(k => paths.push(`M${k.cx} ${busY}V${y1}`));
+            if (kids.length > 1) {
+              // Vẽ các đoạn ngang từ tâm bus (x.bc) đến từng con theo đúng màu Cành của người con đó
+              kids.forEach(k => {
+                const kBranch = getBranchForLine(k.m) || pBranch;
+                if (Math.abs(k.cx - x.bc) > 0.1) {
+                  addSeg(kBranch, `M${x.bc} ${busY}H${k.cx}`);
+                }
+              });
+            }
+            kids.forEach(k => {
+              const kBranch = getBranchForLine(k.m) || pBranch;
+              addSeg(kBranch, `M${k.cx} ${busY}V${y1}`);
+            });
           }
-          kids.forEach(k => placed.push({ m: k.m, cx: k.cx, top: y1, level: r }));
+          kids.forEach(k => placed.push({ m: k.m, cx: k.cx, top: y1, level: r, h: rowH[r] }));
         });
       }
 
       const width = maxX - minX + PAD * 2;
-      const height = rowTop[rowTop.length - 1] + H + PAD;
-      return { nodes: placed, paths, width, height };
+      const height = rowTop[rowTop.length - 1] + rowH[rowH.length - 1] + PAD;
+      return { nodes: placed, paths, branchPaths, width, height };
+    }
+
+    function buildBranchColoredPathsSvg(branchPaths, strokeWidth = 3.2) {
+      return [0, 1, 2, 3, 4].map(bKey => {
+        const segs = (branchPaths && branchPaths[bKey]) || [];
+        if (!segs.length) return '';
+        const color = (BRANCH_PALETTE[bKey] && BRANCH_PALETTE[bKey].lineColor) || '#8B1E1E';
+        return `<path d="${segs.join('')}" fill="none" stroke="${color}" stroke-width="${strokeWidth}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      }).join('');
     }
 
     function buildTreeLayoutHtml(rootMembers, search, genFilter, eldestLookup, rootBadgeSuffix = '') {
       const layout = computeTreeLayout(rootMembers, getSortedChildren);
-      const cards = layout.nodes.map(({ m, cx, top, level }) => {
+      const metaMap = buildGenealogyMetaMap();
+      const cards = layout.nodes.map(({ m, cx, top, level, h: cardH }) => {
         const matchSearch = !search || vnNorm(m.name).includes(vnNorm(search));
         const matchGen = genFilter === 'all' || String(m.gen) === genFilter;
         const eldestInfo = eldestLookup.get(String(m.id)) || null;
-        const isDeceased = Boolean(m.death);
+        const meta = metaMap.get(String(m.id)) || { branch: 1, branchCode: '', isFounder: false, isClanHead: false, isBranchHead: false };
+        const bIdx = (meta.branch >= 1 && meta.branch <= 4) ? meta.branch : 1;
         const isFemale = m.gender === 'Nữ';
 
-        let cardThemeClass = isDeceased ? 'border-stone-400 bg-[#FFFDF9] hover:bg-amber-50' : 'border-[#C59B27] bg-[#FFFDF9] hover:bg-amber-50';
-        if (isFemale) cardThemeClass = 'female-member-card';
-        if (eldestInfo) cardThemeClass = eldestInfo.type === 'gold' ? 'eldest-gold-card' : 'eldest-blue-card';
+        let cardThemeClass = `branch-${bIdx}-${isFemale ? 'female' : 'male'}`;
+        if (meta.isFounder) cardThemeClass += ' branch-founder-card';
+        if (meta.isClanHead) cardThemeClass += ' clan-head-platinum';
+        else if (meta.isBranchHead) cardThemeClass += ` branch-${bIdx}-head`;
+
         const searchRing = (search && matchSearch) || (genFilter !== 'all' && matchGen) ? 'ring-2 ring-red-600' : '';
         const badge = 'Đời ' + m.gen + (level === 0 ? rootBadgeSuffix : '');
 
         return `<div class="tree-node" data-mid="${m.id}" style="left:${cx - TREE_CARD_W / 2}px;top:${top}px">
-          <div onclick="if(!window.__treeWasDragged){ showMemberDetail(${m.id}); scrollToMemberDetail(); }" class="member-node-card cursor-pointer border-2 ${cardThemeClass} ${searchRing} rounded-lg px-1.5 py-1 shadow-sm transition">
-            ${renderMemberTreeCardContent(m, badge, eldestInfo)}
+          <div onclick="if(!window.__treeWasDragged){ showMemberDetail(${m.id}); scrollToMemberDetail(); }" style="height:${cardH}px;min-height:${cardH}px;max-height:${cardH}px" class="member-node-card cursor-pointer border-2 ${cardThemeClass} ${searchRing} rounded-lg px-1.5 py-1 shadow-sm transition">
+            ${renderMemberTreeCardContent(m, badge, eldestInfo, meta)}
           </div>
         </div>`;
       }).join('');
 
       const svg = `<svg class="tree-lines" width="${layout.width}" height="${layout.height}" viewBox="0 0 ${layout.width} ${layout.height}" aria-hidden="true">
-        <path d="${layout.paths.join('')}" fill="none" stroke="#8B1E1E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        ${buildBranchColoredPathsSvg(layout.branchPaths, 3.2)}
       </svg>`;
 
       return { html: svg + cards, width: layout.width, height: layout.height };
@@ -7926,33 +8501,39 @@ document.addEventListener('DOMContentLoaded', function () {
         : (scope === '1' ? 'PHẢ ĐỒ DÒNG HỌ NGÔ ĐÌNH — CÀNH 1 (CÀNH TRƯỞNG)' : `PHẢ ĐỒ DÒNG HỌ NGÔ ĐÌNH — CÀNH ${scope}`);
 
       const svgEldestLookup = computeEldestSonsSet();
+      const svgMetaMap = buildGenealogyMetaMap();
       let nodesSvg = '';
       layout.nodes.forEach(({ m, cx, top }) => {
         const x = cx - BOX_W / 2, y = top;
-        const isDeceased = Boolean(m.death);
+        const meta = svgMetaMap.get(String(m.id)) || { branch: 1, branchCode: '', isFounder: false, isClanHead: false, isBranchHead: false };
+        const bIdx = (meta.branch >= 1 && meta.branch <= 4) ? meta.branch : 1;
+        const pal = BRANCH_PALETTE[bIdx];
+        const isFemale = m.gender === 'Nữ';
         const eldestInfo = svgEldestLookup.get(String(m.id)) || null;
-        let stroke = isDeceased ? '#57534E' : '#C59B27';
-        let fill = isDeceased ? '#F5F5F4' : '#FFFDF9';
-        if (m.gender === 'Nữ') { stroke = '#DB2777'; fill = '#FCE7F3'; }
-        if (eldestInfo) {
-          stroke = eldestInfo.type === 'gold' ? '#D97706' : '#2563EB';
-          fill = eldestInfo.type === 'gold' ? '#FEF08A' : '#DBEAFE';
-        }
+
+        const fill = isFemale ? pal.femaleBg : pal.maleBg;
+        const stroke = isFemale ? pal.femaleBorder : pal.maleBorder;
+        const textFill = isFemale ? pal.femaleText : pal.maleText;
+        const subFill = (!isFemale && bIdx >= 2) ? '#F8FAFC' : '#44403C';
+        const strokeW = meta.isFounder ? '4.5' : (meta.isClanHead || meta.isBranchHead ? '3.5' : '2.5');
+        const rxVal = isFemale ? '18' : '10';
+
         const nameLines = svgWrapLines(m.name, 22, 2);
         let ty = y + 46;
-        let body = `<text x="${cx}" y="${y + 22}" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#8B1E1E">ĐỜI THỨ ${m.gen}</text>`;
+        const headerTag = `ĐỜI ${m.gen}${meta.branchCode ? ' • NHÁNH ' + meta.branchCode : ''}${eldestInfo ? ' • ' + eldestInfo.title.replace(/^[^\wÀ-ỹ]+/, '') : ''}`;
+        let body = `<text x="${cx}" y="${y + 21}" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="${textFill}">${escapeXml(headerTag)}</text>`;
         nameLines.forEach(line => {
-          body += `<text x="${cx}" y="${ty}" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#1C1917">${escapeXml(line)}</text>`;
+          body += `<text x="${cx}" y="${ty}" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="${textFill}">${escapeXml(line)}</text>`;
           ty += 19;
         });
         if (m.spouse) {
           const sp = svgWrapLines('+ ' + m.spouse, 28, 1)[0];
-          body += `<text x="${cx}" y="${ty + 1}" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-style="italic" fill="#44403C">${escapeXml(sp)}</text>`;
+          body += `<text x="${cx}" y="${ty + 1}" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-style="italic" fill="${subFill}">${escapeXml(sp)}</text>`;
           ty += 20;
         }
         const life = `${m.birth || ''}${m.death ? ' • Giỗ ' + m.death : ''}`.trim();
-        if (life) body += `<text x="${cx}" y="${Math.min(ty + 3, y + BOX_H - 12)}" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#57534E">${escapeXml(life)}</text>`;
-        nodesSvg += `<g id="member-${m.id}"><rect x="${x}" y="${y}" width="${BOX_W}" height="${BOX_H}" rx="12" ry="12" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />${body}</g>`;
+        if (life) body += `<text x="${cx}" y="${Math.min(ty + 3, y + BOX_H - 12)}" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="${subFill}">${escapeXml(life)}</text>`;
+        nodesSvg += `<g id="member-${m.id}"><rect x="${x}" y="${y}" width="${BOX_W}" height="${BOX_H}" rx="${rxVal}" ry="${rxVal}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}" />${body}</g>`;
       });
 
       const svgContent = `<?xml version="1.0" encoding="UTF-8" standalone="no"?>
@@ -7963,7 +8544,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <text x="${pageW / 2}" y="104" text-anchor="middle" font-family="Times New Roman, serif" font-size="46" font-weight="bold" fill="#8B1E1E">${escapeXml(titleText)}</text>
   <text x="${pageW / 2}" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#44403C">Làng Phúc Hoà, TDP. Thống Nhất, phường Hiệp Hoà, TP. Bắc Ninh</text>
   <g transform="translate(${offsetX} ${offsetY - HEADER_H + HEADER_H})">
-    <path id="connector-lines" d="${layout.paths.join('')}" fill="none" stroke="#8B1E1E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+    <g id="connector-lines">${buildBranchColoredPathsSvg(layout.branchPaths, 4)}</g>
     <g id="member-nodes">${nodesSvg}</g>
   </g>
 </svg>`;
@@ -8043,7 +8624,29 @@ document.addEventListener('DOMContentLoaded', function () {
                </div>`
             : '');
 
-      const balancedHeaderHtml = partnerAvatarBox
+      // Nhiều vợ: chồng + tất cả các vợ nằm chung 1 hàng, ô tự co theo bề ngang khung
+      const multiWives = !isFemale && wives.length > 1;
+      const nCells = 1 + wives.length;
+      const icoSz = nCells >= 5 ? 26 : (nCells >= 4 ? 32 : 40);
+      const cellBox = (avatar, name, isWife, label) => {
+        const bd = isWife ? 'border-rose-400' : 'border-[#C59B27]';
+        const body = avatar
+          ? `<img src="${escapeHtmlAttr(avatar)}" alt="${escapeHtmlAttr(name)}" class="w-full aspect-square object-cover rounded-2xl border-2 ${bd} shadow-md bg-white cursor-zoom-in" onclick="openNewsLightbox('${escapeHtmlAttr(avatar)}')">`
+          : `<div class="w-full aspect-square rounded-2xl border-2 ${isWife ? 'border-rose-300 bg-rose-50/90 text-rose-700' : 'border-amber-300 bg-amber-50 text-[#8B1E1E]'} flex items-center justify-center shadow-sm">${hbIcon(isWife ? 'female' : 'male', icoSz)}</div>`;
+        return `<div class="min-w-0 flex flex-col items-center" style="flex:1 1 0;max-width:112px" title="${escapeHtmlAttr(name)}">
+          ${body}
+          <span class="w-full text-center truncate text-[10px] font-bold ${isWife ? 'text-rose-800' : 'text-[#8B1E1E]'} mt-1">${label}</span>
+          <span class="w-full text-center truncate text-[9px] text-stone-600 leading-tight">${escapeXml(name)}</span>
+        </div>`;
+      };
+      const multiHeaderHtml = multiWives
+        ? `<div class="flex flex-nowrap items-start justify-center gap-2 w-full mx-auto" style="max-width:${nCells * 112 + (nCells - 1) * 8}px">
+             ${cellBox(m.avatar, m.name || '', false, 'Phu Quân')}
+             ${wives.map((w, i) => cellBox(w.avatar, w.name || '', true, 'Phu Nhân ' + (i + 1))).join('')}
+           </div>`
+        : '';
+
+      const balancedHeaderHtml = multiHeaderHtml ? multiHeaderHtml : partnerAvatarBox
         ? `<div class="grid grid-cols-2 gap-3 w-full max-w-xs mx-auto items-center">
              <div class="flex flex-col items-center">${mainAvatarBox}<span class="text-[11px] font-bold text-[#8B1E1E] mt-1">${isFemale ? 'Nữ' : 'Phu Quân'}</span></div>
              <div class="flex flex-col items-center">${partnerAvatarBox}<span class="text-[11px] font-bold text-rose-800 mt-1">${isFemale ? 'Chàng rể' : (wives.length > 1 ? `Phu Nhân (${wives.length})` : 'Phu Nhân')}</span></div>
@@ -8661,23 +9264,8 @@ document.addEventListener('DOMContentLoaded', function () {
     // 3. THỐNG KÊ TỰ ĐỘNG & BIỂU ĐỒ CHART.JS SINH ĐỘNG
     const statsCharts = {};
 
-    function getMemberBranchNumber(member, memberMap) {
-      let cur = member;
-      const visited = new Set();
-      while (cur && !visited.has(cur.id)) {
-        visited.add(cur.id);
-        if (Number(cur.gen) === 2) {
-          if (cur.id === 2 || /cành\s*1/i.test(cur.name)) return 1;
-          if (cur.id === 3 || /cành\s*2/i.test(cur.name)) return 2;
-          if (cur.id === 4 || /cành\s*3/i.test(cur.name)) return 3;
-          if (cur.id === 5 || /cành\s*4/i.test(cur.name)) return 4;
-        }
-        const mBranch = String(cur.name || '').match(/cành\s*([1-4])/i);
-        if (mBranch) return Number(mBranch[1]);
-        if (!cur.parentId) break;
-        cur = memberMap.get(String(cur.parentId));
-      }
-      return 0;
+    function getMemberBranchNumber(member) {
+      return getMemberTreeBranchNum(member);
     }
 
     function parseYearNum(val) {
@@ -9373,6 +9961,266 @@ document.addEventListener('DOMContentLoaded', function () {
       return { filteredMembers, filterDesc, currentYear };
     }
 
+
+    // ================= ĐỊNH DẠNG MÀU SẮC & VIỀN HOÀNG GIA CHO FILE EXCEL =================
+    const ROYAL_EXCEL_STYLES = {
+      title: {
+        font: { name: 'Times New Roman', sz: 15, bold: true, color: { rgb: 'FDE68A' } },
+        fill: { fgColor: { rgb: '8B1E1E' } },
+        alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+        border: { top: { style: 'medium', color: { rgb: 'C59B27' } }, bottom: { style: 'medium', color: { rgb: 'C59B27' } } }
+      },
+      subTitle: {
+        font: { name: 'Times New Roman', sz: 11, italic: true, color: { rgb: '4A0B0B' } },
+        fill: { fgColor: { rgb: 'FEF3C7' } },
+        alignment: { horizontal: 'center', vertical: 'center', wrapText: true }
+      },
+      summaryBar: {
+        font: { name: 'Times New Roman', sz: 11, bold: true, color: { rgb: '8B1E1E' } },
+        fill: { fgColor: { rgb: 'FDE68A' } },
+        alignment: { horizontal: 'left', vertical: 'center', wrapText: true },
+        border: {
+          top: { style: 'thin', color: { rgb: 'C59B27' } },
+          bottom: { style: 'medium', color: { rgb: '8B1E1E' } },
+          left: { style: 'thin', color: { rgb: 'C59B27' } },
+          right: { style: 'thin', color: { rgb: 'C59B27' } }
+        }
+      },
+      tableHeader: {
+        font: { name: 'Times New Roman', sz: 11, bold: true, color: { rgb: 'FFFBEB' } },
+        fill: { fgColor: { rgb: '7A1616' } },
+        alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+        border: {
+          top: { style: 'medium', color: { rgb: 'C59B27' } },
+          bottom: { style: 'medium', color: { rgb: 'C59B27' } },
+          left: { style: 'thin', color: { rgb: 'C59B27' } },
+          right: { style: 'thin', color: { rgb: 'C59B27' } }
+        }
+      },
+      totalRow: {
+        font: { name: 'Times New Roman', sz: 11, bold: true, color: { rgb: '8B1E1E' } },
+        fill: { fgColor: { rgb: 'FDE68A' } },
+        alignment: { vertical: 'center', wrapText: true },
+        border: {
+          top: { style: 'medium', color: { rgb: '8B1E1E' } },
+          bottom: { style: 'double', color: { rgb: '8B1E1E' } },
+          left: { style: 'thin', color: { rgb: 'C59B27' } },
+          right: { style: 'thin', color: { rgb: 'C59B27' } }
+        }
+      }
+    };
+
+    function applyRoyalSheetStyle(ws, opts = {}) {
+      if (!ws || !ws['!ref']) return;
+      const { titleRows = 4, headerRowIdx = 5, colWidths = [], totalRowIdx = -1, centerCols = [], moneyCols = [] } = opts;
+      const range = XLSX.utils.decode_range(ws['!ref']);
+      const totalCols = range.e.c + 1;
+
+      if (titleRows > 0) {
+        ws['!merges'] = ws['!merges'] || [];
+        for (let r = 0; r < titleRows; r++) {
+          ws['!merges'].push({ s: { r, c: 0 }, e: { r, c: totalCols - 1 } });
+        }
+      }
+
+      ws['!rows'] = ws['!rows'] || [];
+      if (titleRows > 0) ws['!rows'][0] = { hpt: 30 };
+      if (titleRows > 1) ws['!rows'][1] = { hpt: 20 };
+      if (titleRows > 2) ws['!rows'][2] = { hpt: 20 };
+      if (titleRows > 3) ws['!rows'][3] = { hpt: 24 };
+      ws['!rows'][headerRowIdx] = { hpt: 28 };
+
+      for (let R = range.s.r; R <= range.e.r; ++R) {
+        if (R > headerRowIdx) ws['!rows'][R] = { hpt: 22 };
+        for (let C = range.s.c; C <= range.e.c; ++C) {
+          const addr = XLSX.utils.encode_cell({ r: R, c: C });
+          if (!ws[addr]) ws[addr] = { t: 's', v: '' };
+          const val = String(ws[addr].v ?? '');
+
+          if (titleRows > 0 && R === 0) {
+            ws[addr].s = ROYAL_EXCEL_STYLES.title;
+          } else if (titleRows > 1 && R < titleRows - 1) {
+            ws[addr].s = ROYAL_EXCEL_STYLES.subTitle;
+          } else if (titleRows > 0 && R === titleRows - 1) {
+            ws[addr].s = ROYAL_EXCEL_STYLES.summaryBar;
+          } else if (R === headerRowIdx) {
+            ws[addr].s = ROYAL_EXCEL_STYLES.tableHeader;
+          } else if (R > headerRowIdx) {
+            const isTotal = (R === totalRowIdx) || /TỔNG CỘNG/i.test(val);
+            if (isTotal) {
+              ws[addr].s = {
+                ...ROYAL_EXCEL_STYLES.totalRow,
+                alignment: {
+                  horizontal: centerCols.includes(C) ? 'center' : (moneyCols.includes(C) ? 'right' : 'left'),
+                  vertical: 'center',
+                  wrapText: true
+                }
+              };
+              if (moneyCols.includes(C) && typeof ws[addr].v === 'number') ws[addr].z = '#,##0';
+              continue;
+            }
+
+            const isEven = (R - headerRowIdx) % 2 === 0;
+            let bg = isEven ? 'FFF8E7' : 'FFFFFF';
+            let fg = '2C1E16';
+            let bold = false;
+
+            if (val === 'Còn sống' || val === 'Có' || val === 'Khớp họ tên đầy đủ') { bg = 'DCFCE7'; fg = '166534'; bold = true; }
+            else if (val === 'Đã khuất' || val === 'Không') { bg = 'F5F5F4'; fg = '57534E'; bold = true; }
+            else if (val === 'Chưa nộp' || val === 'Chưa xác định') { bg = 'FEE2E2'; fg = '991B1B'; bold = true; }
+            else if (val === 'Nam') { bg = 'DBEAFE'; fg = '1E40AF'; bold = true; }
+            else if (val === 'Nữ') { bg = 'FCE7F3'; fg = '9D174D'; bold = true; }
+
+            ws[addr].s = {
+              font: { name: 'Times New Roman', sz: 11, bold, color: { rgb: fg } },
+              fill: { fgColor: { rgb: bg } },
+              alignment: {
+                horizontal: centerCols.includes(C) ? 'center' : (moneyCols.includes(C) ? 'right' : 'left'),
+                vertical: 'center',
+                wrapText: true
+              },
+              border: {
+                top: { style: 'thin', color: { rgb: 'E7D39C' } },
+                bottom: { style: 'thin', color: { rgb: 'E7D39C' } },
+                left: { style: 'thin', color: { rgb: 'E7D39C' } },
+                right: { style: 'thin', color: { rgb: 'E7D39C' } }
+              }
+            };
+            if (moneyCols.includes(C) && typeof ws[addr].v === 'number') {
+              ws[addr].z = '#,##0';
+            }
+          }
+        }
+      }
+
+      if (colWidths.length) {
+        ws['!cols'] = colWidths.map(w => ({ wch: w }));
+      }
+      ws['!freeze'] = { xSplit: 0, ySplit: headerRowIdx + 1 };
+    }
+
+    function exportFullColoredStatsWorkbook() {
+      const menu = document.getElementById('excelExportMenu');
+      if (menu) menu.classList.add('hidden');
+      if (!guardStatsExport()) return;
+      if (typeof XLSX === 'undefined') {
+        alert('Thư viện xuất Excel đang tải, vui lòng thử lại sau giây lát!');
+        return;
+      }
+
+      const { filteredMembers, filterDesc } = getFilteredStatsContext();
+      const todayVN = new Date().toLocaleDateString('vi-VN');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const wb = XLSX.utils.book_new();
+
+      const aliveList = filteredMembers.filter(m => !m.deceased);
+      const deceasedList = filteredMembers.filter(m => m.deceased);
+      const allGens = [...new Set(filteredMembers.map(m => Number(m.gen) || 1))].sort((a, b) => a - b);
+
+      // SHEET 1: TỔNG HỢP THEO ĐỜI
+      const genRows = [
+        ['BÁO CÁO THỐNG KÊ NHÂN KHẨU HỌC THEO TỪNG ĐỜI — DÒNG HỌ NGÔ ĐÌNH'],
+        ['Địa chỉ: Làng Phúc Hoà, TDP. Thống Nhất, phường Hiệp Hoà, TP. Bắc Ninh'],
+        [`Ngày xuất: ${todayVN} | ${filterDesc}`],
+        [`Tổng cộng: ${filteredMembers.length} thành viên | Còn sống: ${aliveList.length} người | Đã khuất: ${deceasedList.length} vị`],
+        [],
+        ['Thế hệ / Đời', 'Tổng số', 'Nam', 'Nữ', 'Còn sống', 'Nam còn sống', 'Nữ còn sống', 'Đã khuất', 'Tỷ lệ còn sống (%)']
+      ];
+
+      allGens.forEach(g => {
+        const list = filteredMembers.filter(m => Number(m.gen) === g);
+        const alv = list.filter(m => !m.deceased);
+        const dec = list.filter(m => m.deceased);
+        genRows.push([
+          `Đời thứ ${g}`,
+          list.length,
+          list.filter(m => m.gender === 'Nam').length,
+          list.filter(m => m.gender === 'Nữ').length,
+          alv.length,
+          alv.filter(m => m.gender === 'Nam').length,
+          alv.filter(m => m.gender === 'Nữ').length,
+          dec.length,
+          list.length ? `${((alv.length / list.length) * 100).toFixed(1)}%` : '0.0%'
+        ]);
+      });
+
+      genRows.push([
+        'TỔNG CỘNG',
+        filteredMembers.length,
+        filteredMembers.filter(m => m.gender === 'Nam').length,
+        filteredMembers.filter(m => m.gender === 'Nữ').length,
+        aliveList.length,
+        aliveList.filter(m => m.gender === 'Nam').length,
+        aliveList.filter(m => m.gender === 'Nữ').length,
+        deceasedList.length,
+        filteredMembers.length ? `${((aliveList.length / filteredMembers.length) * 100).toFixed(1)}%` : '0.0%'
+      ]);
+
+      const wsGen = XLSX.utils.aoa_to_sheet(genRows);
+      applyRoyalSheetStyle(wsGen, {
+        titleRows: 4,
+        headerRowIdx: 5,
+        totalRowIdx: genRows.length - 1,
+        centerCols: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+        colWidths: [18, 12, 12, 12, 14, 16, 16, 14, 20]
+      });
+      XLSX.utils.book_append_sheet(wb, wsGen, '1_Tong_Hop_Theo_Doi');
+
+      const appendMemberSheet = (sheetTitle, bannerTitle, list) => {
+        const rows = [
+          [bannerTitle],
+          ['Địa chỉ: Làng Phúc Hoà, TDP. Thống Nhất, phường Hiệp Hoà, TP. Bắc Ninh'],
+          [`Ngày xuất: ${todayVN} | ${filterDesc}`],
+          [`Tổng số: ${list.length} người (Nam: ${list.filter(m => m.gender === 'Nam').length} | Nữ: ${list.filter(m => m.gender === 'Nữ').length})`],
+          [],
+          ['STT', 'Họ và tên', 'Giới tính', 'Đời', 'Cành', 'Năm sinh', 'Tuổi / Hưởng thọ', 'Bậc học / Nhóm tuổi', 'Tình trạng', 'Ngày giỗ (ÂL)', 'Vợ / Chàng rể', 'Số điện thoại', 'Nghề nghiệp / Học vấn', 'Địa chỉ / Nơi cư trú']
+        ];
+        list.forEach((m, i) => {
+          const isFem = m.gender === 'Nữ';
+          rows.push([
+            i + 1,
+            m.name || '',
+            m.gender || '',
+            `Đời ${m.gen}`,
+            m.branchLabel,
+            m.birth || '',
+            m.ageDisplay !== '' ? m.ageDisplay : 'Chưa rõ',
+            m.deceased ? 'Đã khuất' : m.eduStageLabel,
+            m.deceased ? 'Đã khuất' : 'Còn sống',
+            m.death || '',
+            isFem ? (m.sonInLaw || m.spouse || '') : (m.spouse || ''),
+            m.phone || '',
+            m.job || '',
+            m.location || 'Làng Phúc Hoà, Hiệp Hoà, Bắc Ninh'
+          ]);
+        });
+        const ws = XLSX.utils.aoa_to_sheet(rows);
+        applyRoyalSheetStyle(ws, {
+          titleRows: 4,
+          headerRowIdx: 5,
+          centerCols: [0, 2, 3, 4, 5, 6, 8, 9, 11],
+          colWidths: [6, 28, 11, 10, 16, 12, 18, 28, 13, 15, 25, 15, 26, 30]
+        });
+        XLSX.utils.book_append_sheet(wb, ws, sheetTitle);
+      };
+
+      appendMemberSheet('2_Tat_Ca_Thanh_Vien', 'DANH SÁCH TOÀN BỘ THÀNH VIÊN PHẢ HỆ — DÒNG HỌ NGÔ ĐÌNH', filteredMembers);
+      appendMemberSheet('3_Nguoi_Con_Song', 'DANH SÁCH THÀNH VIÊN CÒN SỐNG — DÒNG HỌ NGÔ ĐÌNH', aliveList);
+      appendMemberSheet('4_Nguoi_Da_Khuat', 'DANH SÁCH TIÊN TỔ ĐÃ KHUẤT & LỊCH GIỖ — DÒNG HỌ NGÔ ĐÌNH', deceasedList);
+      appendMemberSheet(
+        '5_Cu_Cao_Nien_60+',
+        'DANH SÁCH CÁC CỤ CAO NIÊN TỪ 60 TUỔI TRỞ LÊN — DÒNG HỌ NGÔ ĐÌNH',
+        aliveList.filter(m => m.numericAge !== null && m.numericAge >= 60).sort((a, b) => b.numericAge - a.numericAge)
+      );
+      appendMemberSheet(
+        '6_Khuyen_Hoc_0_24',
+        'DANH SÁCH KHUYẾN HỌC (MẦM NON ĐẾN SAU THPT 0–24 TUỔI) — DÒNG HỌ NGÔ ĐÌNH',
+        aliveList.filter(m => m.eduStage !== null).sort((a, b) => (a.numericAge || 0) - (b.numericAge || 0))
+      );
+
+      XLSX.writeFile(wb, `Bao_Cao_Thong_Ke_Toan_Dien_Ho_Ngo_Dinh_${dateStr}.xlsx`);
+    }
+
     function exportSpecificExcel(type) {
       const menu = document.getElementById('excelExportMenu');
       if (menu) menu.classList.add('hidden');
@@ -9571,6 +10419,12 @@ document.addEventListener('DOMContentLoaded', function () {
         { wch: 32 },  // Địa chỉ / Nơi cư trú
         { wch: 42 }   // Ghi chú
       ];
+      applyRoyalSheetStyle(ws, {
+        titleRows: 4,
+        headerRowIdx: 5,
+        centerCols: [0, 2, 3, 4, 5, 6, 9, 10, 11, 12, 14, 15, 16],
+        colWidths: [6, 30, 10, 10, 16, 15, 16, 26, 32, 18, 16, 12, 18, 28, 13, 11, 15, 28, 32, 42]
+      });
       XLSX.utils.book_append_sheet(wb, ws, sheetName);
       XLSX.writeFile(wb, fileName);
     }
@@ -11902,12 +12756,14 @@ document.addEventListener('DOMContentLoaded', function () {
         const fmtDate = d => String(d || '');
         const sheetFrom = (rows, headers) => {
           const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [Object.fromEntries(headers.map(h => [h, '']))], { header: headers });
-          ws['!cols'] = headers.map(h => {
+          const widths = headers.map(h => {
             let w = String(h).length;
             rows.forEach(r => { const l = String(r[h] == null ? '' : r[h]).length; if (l > w) w = l; });
-            return { wch: Math.min(60, Math.max(8, w + 2)) };
+            return Math.min(60, Math.max(10, w + 3));
           });
-          ws['!freeze'] = { xSplit: 0, ySplit: 1 };
+          const moneyCols = headers.map((h, i) => (/VNĐ|tiền|thu|chi|lệch|dự kiến/i.test(String(h)) && !/lượt|tỷ lệ|nguồn/i.test(String(h))) ? i : -1).filter(i => i >= 0);
+          const centerCols = headers.map((h, i) => (/STT|Hạng|Năm|Đời|Ngày|Tháng|Mã|Tỷ lệ|Số lượt|Số lần|Số nam|Đã nộp|Chưa nộp|Còn sống|Tình trạng/i.test(String(h))) ? i : -1).filter(i => i >= 0);
+          applyRoyalSheetStyle(ws, { titleRows: 0, headerRowIdx: 0, colWidths: widths, centerCols, moneyCols });
           return ws;
         };
         const add = (name, rows, headers) => XLSX.utils.book_append_sheet(wb, sheetFrom(rows, headers), name);
@@ -11945,8 +12801,11 @@ document.addEventListener('DOMContentLoaded', function () {
           []
         ]);
         XLSX.utils.sheet_add_json(wsTQ, [...perFund, total], { header: tqHeaders, origin: 'A6' });
-        wsTQ['!cols'] = tqHeaders.map(h => ({ wch: Math.min(48, Math.max(12, String(h).length + 2)) }));
-        wsTQ['!cols'][3] = { wch: 48 };
+        const tqWidths = tqHeaders.map(h => Math.min(48, Math.max(12, String(h).length + 3)));
+        tqWidths[3] = 48;
+        const tqMoney = tqHeaders.map((h, i) => /VNĐ/i.test(h) ? i : -1).filter(i => i >= 0);
+        const tqCenter = tqHeaders.map((h, i) => /STT|Mã|Tỷ lệ|Số lượt|người/i.test(h) ? i : -1).filter(i => i >= 0);
+        applyRoyalSheetStyle(wsTQ, { titleRows: 4, headerRowIdx: 5, colWidths: tqWidths, centerCols: tqCenter, moneyCols: tqMoney });
         XLSX.utils.book_append_sheet(wb, wsTQ, 'Tong_Quan');
 
         // ---------- 2. THU CHI THEO NĂM x QUỸ ----------
@@ -13837,18 +14696,9 @@ document.addEventListener('DOMContentLoaded', function () {
       return chain;
     }
 
-    function getBranchOrder(member, memberMap) {
-      const chain = getAncestorChain(member.id, memberMap);
-      const branchNode = chain.find(n => Number(n.gen) === 2) || chain[chain.length - 1];
-      if (!branchNode) return 99;
-      if (branchNode.id === 2 || /cành\s*1/i.test(branchNode.name)) return 1;
-      if (branchNode.id === 3 || /cành\s*2/i.test(branchNode.name)) return 2;
-      if (branchNode.id === 4 || /cành\s*3/i.test(branchNode.name)) return 3;
-      if (branchNode.id === 5 || /cành\s*4/i.test(branchNode.name)) return 4;
-      const siblingIdx = state.members
-        .filter(m => String(m.parentId) === String(branchNode.parentId))
-        .findIndex(m => m.id === branchNode.id);
-      return siblingIdx >= 0 ? siblingIdx + 1 : 99;
+    function getBranchOrder(member) {
+      const b = getMemberTreeBranchNum(member);
+      return b >= 1 && b <= 4 ? b : 99;
     }
 
     function getSeniority(senior, junior, memberMap) {
