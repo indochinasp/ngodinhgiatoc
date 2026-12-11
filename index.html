@@ -3085,6 +3085,51 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   </style>
 
+  <style id="header-two-line-fit">
+    /* === Khẩu hiệu (hàng 1) -> DÒNG HỌ NGÔ ĐÌNH (hàng 2) -> địa chỉ (hàng 3), mọi kích thước màn hình === */
+    header.royal-header-bg #headerBrandWrap > div:last-child {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      overflow: visible !important;
+      min-width: 0 !important;
+    }
+    header.royal-header-bg #headerTaglineText {
+      order: 1 !important;
+      display: block !important;
+      width: max-content !important;
+      max-width: none !important;
+      white-space: nowrap !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      transform: none !important;
+      position: relative !important;
+      z-index: 60 !important;          /* luôn nằm trên nút Đăng nhập */
+      pointer-events: none !important; /* không chặn bấm nút phía dưới */
+    }
+    header.royal-header-bg h1.red-gold-metallic-title {
+      order: 2 !important;
+      display: block !important;       /* xuống dòng riêng */
+      width: max-content !important;
+      max-width: none !important;
+      white-space: nowrap !important;
+      word-break: keep-all !important;
+      overflow-wrap: normal !important;
+      margin-top: 1px !important;
+      position: relative !important;
+      z-index: 60 !important;
+      pointer-events: none !important;
+    }
+    header.royal-header-bg #headerBrandWrap > div:last-child > p {
+      order: 3 !important;
+    }
+    /* Nút Đăng nhập nằm sát đáy header, khẩu hiệu ở hàng trên cùng */
+    header.royal-header-bg #headerControlsWrap {
+      align-self: flex-end !important;
+      z-index: 25 !important;
+    }
+  </style>
+
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -17650,54 +17695,64 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
   <script>
+    /* Tự co cỡ chữ khẩu hiệu + tiêu đề để vừa 2 bên màn hình, không bị cắt chữ.
+       - Hàng nào nằm cùng độ cao với cụm nút (Đăng nhập...) thì chỉ được rộng tới mép trái cụm nút.
+       - Hàng nằm phía trên cụm nút (khẩu hiệu) được phép chạy tràn sang phía trên nút, tối đa tới mép phải màn hình. */
     (function () {
-      function fitHeaderTagline() {
-        var el = document.getElementById('headerTaglineText');
-        var headerRow = document.getElementById('headerMainRow');
-        if (!el || !headerRow) return;
-
-        el.style.transform = '';
-        el.style.letterSpacing = '';
-        el.style.wordSpacing = '';
-
-        var rectEl = el.getBoundingClientRect();
-        var rectRow = headerRow.getBoundingClientRect();
-        var rightPad = window.innerWidth <= 639 ? 8 : 12;
-        var availWidth = rectRow.right - rectEl.left - rightPad;
-
-        if (availWidth <= 40) return;
-
-        var naturalWidth = el.scrollWidth;
-        if (naturalWidth > availWidth) {
-          var ratio = availWidth / naturalWidth;
-          // Dồn nhẹ khoảng cách chữ trước để giữ chiều cao chữ rõ nét
-          if (ratio < 1 && ratio >= 0.86) {
-            el.style.letterSpacing = '-0.035em';
-            el.style.wordSpacing = '-0.12em';
-            naturalWidth = el.scrollWidth;
-            ratio = Math.min(1, availWidth / naturalWidth);
-          } else if (ratio < 0.86) {
-            el.style.letterSpacing = '-0.04em';
-            el.style.wordSpacing = '-0.14em';
-            naturalWidth = el.scrollWidth;
-            ratio = Math.min(1, availWidth / naturalWidth);
+      var MIN_PX = 8;
+      function fit(el, row, ctrl) {
+        if (!el) return;
+        el.style.removeProperty('font-size');
+        el.style.removeProperty('letter-spacing');
+        for (var pass = 0; pass < 3; pass++) {
+          var r = el.getBoundingClientRect();
+          var rr = row.getBoundingClientRect();
+          var pad = window.innerWidth <= 639 ? 8 : 12;
+          var limit = Math.min(rr.right - pad, window.innerWidth - pad);
+          if (ctrl) {
+            var c = ctrl.getBoundingClientRect();
+            var overlapV = c.width > 0 && r.bottom > c.top + 1 && r.top < c.bottom - 1;
+            if (overlapV) limit = Math.min(limit, c.left - 8);
           }
-          if (ratio < 0.995) {
-            el.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
-          }
+          var avail = limit - r.left;
+          var w = el.scrollWidth || r.width;
+          if (avail <= 40 || w <= avail + 0.5) break;
+          var cur = parseFloat(getComputedStyle(el).fontSize) || 14;
+          var next = Math.max(MIN_PX, cur * (avail / w) * 0.995);
+          if (next >= cur - 0.05) break;
+          el.style.setProperty('font-size', next.toFixed(2) + 'px', 'important');
+          if (next <= MIN_PX) break;
         }
       }
-
-      window.addEventListener('resize', fitHeaderTagline);
-      window.addEventListener('orientationchange', function () {
-        setTimeout(fitHeaderTagline, 120);
-      });
-      document.addEventListener('DOMContentLoaded', fitHeaderTagline);
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(fitHeaderTagline);
+      function fitHeaderTexts() {
+        var row = document.getElementById('headerMainRow');
+        var ctrl = document.getElementById('headerControlsWrap');
+        var tag = document.getElementById('headerTaglineText');
+        var h1 = document.querySelector('header.royal-header-bg h1.red-gold-metallic-title');
+        var addr = document.querySelector('header.royal-header-bg #headerBrandWrap > div:last-child > p');
+        if (!row) return;
+        [tag, h1, addr].forEach(function (e) { if (e) { e.style.removeProperty('transform'); } });
+        fit(tag, row, ctrl);
+        fit(h1, row, ctrl);
+        if (addr) fit(addr, row, ctrl);
+        fit(tag, row, ctrl); // đo lại vì chiều cao hàng có thể đổi sau khi co chữ
       }
-      setTimeout(fitHeaderTagline, 100);
-      setTimeout(fitHeaderTagline, 500);
+      var t;
+      function schedule() { clearTimeout(t); t = setTimeout(fitHeaderTexts, 30); }
+      window.addEventListener('resize', schedule);
+      window.addEventListener('orientationchange', function () { setTimeout(fitHeaderTexts, 150); });
+      document.addEventListener('DOMContentLoaded', fitHeaderTexts);
+      window.addEventListener('load', fitHeaderTexts);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaderTexts);
+      if (window.ResizeObserver) {
+        var ro = new ResizeObserver(schedule);
+        document.addEventListener('DOMContentLoaded', function () {
+          var c = document.getElementById('headerControlsWrap');
+          if (c) ro.observe(c);
+        });
+      }
+      setTimeout(fitHeaderTexts, 100);
+      setTimeout(fitHeaderTexts, 600);
     })();
   </script>
 
