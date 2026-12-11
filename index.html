@@ -2926,6 +2926,147 @@ document.addEventListener('DOMContentLoaded', function () {
     box-shadow: 0 0 0 1.5px rgba(248, 113, 113, 0.8), 0 0 10px rgba(239, 68, 68, 0.45) !important;
   }
 </style>
+  <style id="profile-modal-compact-v2">
+    /* Thu gọn bảng Thông tin cá nhân vừa khít màn hình điện thoại & giảm độ cao nút, ô nhập */
+    #profileModal {
+      padding: 0.65rem !important;
+    }
+    #profileModal .pf-card {
+      width: min(21.5rem, calc(100vw - 1.3rem)) !important;
+      max-width: 21.5rem !important;
+      max-height: 92dvh !important;
+      border-radius: 1rem !important;
+    }
+    #profileModal .pf-banner {
+      padding: 0.65rem 2.5rem 2.25rem 0.9rem !important;
+      border-radius: 0.85rem 0.85rem 0 0 !important;
+    }
+    #profileModal .pf-banner h3 {
+      font-size: 1rem !important;
+      line-height: 1.2 !important;
+    }
+    #profileModal .pf-banner p {
+      font-size: 0.68rem !important;
+      margin-top: 0.1rem !important;
+    }
+    #profileModal .pf-x {
+      top: 0.48rem !important;
+      right: 0.55rem !important;
+      width: 1.65rem !important;
+      height: 1.65rem !important;
+      min-height: 1.65rem !important;
+      font-size: 0.82rem !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    #profileModal .pf-body {
+      gap: 0.5rem !important;
+      padding: 0 0.85rem 0.85rem !important;
+    }
+    #profileModal .pf-avwrap {
+      width: 4.35rem !important;
+      height: 4.35rem !important;
+      margin: -2.18rem auto 0 !important;
+    }
+    #profileModal .pf-avbig {
+      font-size: 1.55rem !important;
+      box-shadow: 0 0 0 3px #FFFDF9, 0 0 0 4.5px #C59B27 !important;
+    }
+    #profileModal .pf-cam {
+      right: -0.15rem !important;
+      bottom: 0 !important;
+      width: 1.55rem !important;
+      height: 1.55rem !important;
+      min-height: 1.55rem !important;
+      border-width: 2px !important;
+    }
+    #profileModal .pf-cam svg {
+      width: 0.78rem !important;
+      height: 0.78rem !important;
+    }
+    #profileModal .pf-link {
+      margin: -0.2rem auto 0 !important;
+      min-height: auto !important;
+      padding: 0 !important;
+      font-size: 0.67rem !important;
+      line-height: 1.2 !important;
+    }
+    #profileModal .pf-grid {
+      gap: 0.45rem 0.5rem !important;
+      grid-template-columns: 1fr 1fr !important;
+    }
+    #profileModal .pf-f label {
+      margin-bottom: 0.15rem !important;
+      font-size: 0.62rem !important;
+      letter-spacing: 0.03em !important;
+    }
+    #profileModal .pf-f input {
+      height: 1.95rem !important;
+      min-height: 1.95rem !important;
+      padding: 0.28rem 0.58rem !important;
+      border-radius: 0.58rem !important;
+      font-size: 0.8rem !important;
+      line-height: 1.2 !important;
+    }
+    #profileModal .pf-msg {
+      padding: 0.35rem 0.55rem !important;
+      font-size: 0.72rem !important;
+      border-radius: 0.58rem !important;
+    }
+    #profileModal .pf-actions {
+      gap: 0.45rem !important;
+      margin-top: 0.1rem !important;
+    }
+    #profileModal .pf-btn {
+      height: 2rem !important;
+      min-height: 2rem !important;
+      padding: 0 0.7rem !important;
+      border-radius: 0.62rem !important;
+      font-size: 0.78rem !important;
+      line-height: 1 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    #profileModal .pf-meta {
+      font-size: 0.64rem !important;
+      line-height: 1.2 !important;
+    }
+    #profileModal .pf-tools-box {
+      padding: 0.48rem 0.55rem !important;
+      border-radius: 0.72rem !important;
+    }
+    #profileModal .pf-tools-title {
+      font-size: 0.62rem !important;
+      margin-bottom: 0.35rem !important;
+    }
+    #profileModal .pf-tools-grid {
+      gap: 0.38rem !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    #profileModal .pf-tool-btn {
+      height: 1.9rem !important;
+      min-height: 1.9rem !important;
+      padding: 0 0.45rem !important;
+      border-radius: 0.55rem !important;
+      font-size: 0.72rem !important;
+      gap: 0.28rem !important;
+    }
+    #profileModal .pf-tool-btn svg {
+      width: 0.82rem !important;
+      height: 0.82rem !important;
+    }
+    @media (max-width: 350px) {
+      #profileModal .pf-grid {
+        grid-template-columns: 1fr !important;
+      }
+      #profileModal .pf-tool-btn {
+        font-size: 0.68rem !important;
+        padding: 0 0.32rem !important;
+      }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -3032,9 +3173,17 @@ document.addEventListener('DOMContentLoaded', function () {
             Thông Báo Họp Họ, Mừng Thọ, Hiếu Hỉ &amp; Tin Vui Đỗ Đạt
           </h2>
         </div>
-        <button id="btnAddNews" type="button" onclick="openNewsModal()" class="hidden shrink-0 bg-[#8B1E1E] hover:bg-[#681212] text-amber-50 px-4 py-2.5 rounded-xl font-semibold text-sm shadow-md border border-[#C59B27] transition cursor-pointer">
-          + Đăng tin / Sự kiện mới
-        </button>
+        <div id="newsAdminActions" class="hidden shrink-0 flex-wrap items-center gap-2">
+          <button id="btnAddNews" type="button" onclick="openNewsModal('add')" class="bg-emerald-700 hover:bg-emerald-800 text-amber-50 px-3.5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm shadow-md border border-emerald-400/50 transition cursor-pointer flex items-center gap-1.5">
+            <span>➕</span><span>Thêm</span>
+          </button>
+          <button id="btnEditNews" type="button" onclick="editSelectedNews()" class="bg-amber-500 hover:bg-amber-600 disabled:opacity-40 disabled:cursor-not-allowed text-stone-950 px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-md border border-amber-300 transition cursor-pointer flex items-center gap-1.5">
+            <span>✏️</span><span>Sửa</span>
+          </button>
+          <button id="btnDeleteNews" type="button" onclick="deleteSelectedNews()" class="bg-red-700 hover:bg-red-800 disabled:opacity-40 disabled:cursor-not-allowed text-white px-3.5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm shadow-md border border-red-400/50 transition cursor-pointer flex items-center gap-1.5">
+            <span>🗑️</span><span>Xóa</span>
+          </button>
+        </div>
       </div>
 
       <!-- Thanh lọc chuyên mục & tìm kiếm nhanh -->
@@ -4529,7 +4678,6 @@ document.addEventListener('DOMContentLoaded', function () {
           </div>
         </div>
 
-        <p class="pf-note">Thông tin lưu trên Firebase, hiển thị ở thẻ <strong>Liên hệ</strong> và tự điền vào biểu mẫu <strong>Báo tin</strong>.</p>
         <p id="profileMsg" class="hidden"></p>
 
         <div class="pf-actions">
@@ -4817,13 +4965,14 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 
-  <!-- MODAL ĐĂNG TIN (CÓ CHỨC NĂNG CHÈN ẢNH TỪ MÁY HOẶC LINK URL) -->
+  <!-- MODAL ĐĂNG TIN / SỬA TIN (CÓ CHỨC NĂNG CHÈN ẢNH TỪ MÁY HOẶC LINK URL) -->
   <div id="newsModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50 overflow-y-auto">
     <div class="bg-[#FFFDF9] border-2 border-[#C59B27] rounded-2xl max-w-lg w-full p-6 space-y-4 my-8">
       <div class="flex items-center justify-between border-b border-amber-200 pb-2">
-        <h3 class="font-serif-vn text-xl font-bold text-[#8B1E1E]">Đăng Tin Tức / Sự Kiện Mới</h3>
+        <h3 id="newsModalTitle" class="font-serif-vn text-xl font-bold text-[#8B1E1E]">Đăng Tin Tức / Sự Kiện Mới</h3>
         <button type="button" onclick="closeModal('newsModal')" class="text-stone-500 hover:text-stone-800 font-bold cursor-pointer">✕</button>
       </div>
+      <input type="hidden" id="editingNewsId" value="">
       <div class="space-y-3 text-sm">
         <div>
           <label for="newsCategory" class="font-semibold block mb-1">Chuyên mục</label>
@@ -4871,7 +5020,7 @@ document.addEventListener('DOMContentLoaded', function () {
       </div>
       <div class="flex justify-end gap-2">
         <button type="button" onclick="closeModal('newsModal')" class="px-4 py-2 rounded-xl bg-stone-200 text-stone-700 text-sm font-semibold cursor-pointer">Hủy</button>
-        <button type="button" onclick="saveNews()" class="px-4 py-2 rounded-xl bg-[#8B1E1E] text-white text-sm font-semibold cursor-pointer">Đăng bài</button>
+        <button id="btnSubmitNews" type="button" onclick="saveNews()" class="px-4 py-2 rounded-xl bg-[#8B1E1E] text-white text-sm font-semibold cursor-pointer">Đăng bài</button>
       </div>
     </div>
   </div>
@@ -5367,6 +5516,10 @@ document.addEventListener('DOMContentLoaded', function () {
       return Boolean(authSession && authSession.idToken && info && info.isAdmin);
     }
 
+    function canManageNews() {
+      return Boolean(authSession && authSession.idToken);
+    }
+
     function canEditTree() {
       const info = getAccountInfo();
       return Boolean(authSession && authSession.idToken && info && (info.isAdmin || info.canEditTree));
@@ -5469,7 +5622,13 @@ document.addEventListener('DOMContentLoaded', function () {
       renderHeaderAvatar();
       if (isLogged && !profileState.loaded && !profileState.loading) loadMyProfile();
 
-      document.getElementById('btnAddNews').classList.toggle('hidden', !isAdmin);
+      const newsActions = document.getElementById('newsAdminActions');
+      if (newsActions) {
+        const allowNews = canManageNews();
+        newsActions.classList.toggle('hidden', !allowNews);
+        newsActions.classList.toggle('flex', allowNews);
+      }
+      updateNewsAdminButtonsState();
       document.getElementById('btnAddMember').classList.toggle('hidden', !allowTreeEdit);
       const detailActions = document.getElementById('memberDetailActions');
       if (detailActions) detailActions.classList.toggle('hidden', !allowTreeEdit);
@@ -7093,10 +7252,18 @@ document.addEventListener('DOMContentLoaded', function () {
                 Tin tiếp →
               </button>
             </div>
-            ${isAdminUser() ? `
-              <button type="button" onclick="deleteNews(${item.id})" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-semibold cursor-pointer transition">
-                🗑️ Xóa bản tin này
-              </button>
+            ${canManageNews() ? `
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="openNewsModal('add')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-semibold cursor-pointer transition">
+                  ➕ Thêm
+                </button>
+                <button type="button" onclick="editNews(${item.id})" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-semibold cursor-pointer transition">
+                  ✏️ Sửa
+                </button>
+                <button type="button" onclick="deleteNews(${item.id})" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-semibold cursor-pointer transition">
+                  🗑️ Xóa
+                </button>
+              </div>
             ` : `<span class="text-stone-400 italic">Trang thông tin nội bộ dòng họ Ngô Đình</span>`}
           </div>
         </article>
@@ -7115,6 +7282,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!items.length) {
         list.innerHTML = `<div class="bg-[#FFFDF9] border border-amber-200 rounded-xl p-6 text-center text-xs text-stone-500">${(Array.isArray(state.news) && state.news.length) ? 'Không tìm thấy bản tin nào phù hợp.' : 'Chưa có dữ liệu'}</div>`;
         renderNewsDetail(null, []);
+        updateNewsAdminButtonsState();
         return;
       }
 
@@ -7202,6 +7370,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       observeRevealElements(list);
       renderNewsDetail(activeItem, items);
+      updateNewsAdminButtonsState();
       startNewsAutoScroll();
     }
 
@@ -7263,11 +7432,71 @@ document.addEventListener('DOMContentLoaded', function () {
       newsTickerTimer = requestAnimationFrame(step);
     }
 
-    function openNewsModal() {
+    function updateNewsAdminButtonsState() {
+      const hasSelected = Boolean(
+        selectedNewsId !== null &&
+        Array.isArray(state.news) &&
+        state.news.some(n => String(n.id) === String(selectedNewsId))
+      );
+      const editBtn = document.getElementById('btnEditNews');
+      const delBtn = document.getElementById('btnDeleteNews');
+      if (editBtn) editBtn.disabled = !hasSelected;
+      if (delBtn) delBtn.disabled = !hasSelected;
+    }
+
+    function openNewsModal(mode = 'add', newsId = null) {
+      if (!canManageNews()) return alert('Vui lòng đăng nhập tài khoản quản trị hoặc thành viên được cấp quyền để quản lý bản tin!');
       clearNewsImage();
-      document.getElementById('newsTitle').value = '';
-      document.getElementById('newsContent').value = '';
+      const modalTitle = document.getElementById('newsModalTitle');
+      const submitBtn = document.getElementById('btnSubmitNews');
+      const hiddenId = document.getElementById('editingNewsId');
+      const catEl = document.getElementById('newsCategory');
+      const titleEl = document.getElementById('newsTitle');
+      const contentEl = document.getElementById('newsContent');
+
+      if (mode === 'edit' && newsId !== null) {
+        const target = (state.news || []).find(n => String(n.id) === String(newsId));
+        if (!target) return alert('Không tìm thấy bản tin cần sửa!');
+        if (hiddenId) hiddenId.value = String(target.id);
+        if (modalTitle) modalTitle.textContent = '✏️ Chỉnh Sửa Bản Tin / Sự Kiện';
+        if (submitBtn) submitBtn.textContent = 'Lưu thay đổi';
+        if (catEl) {
+          const hasOption = Array.from(catEl.options).some(opt => opt.value === target.category);
+          if (!hasOption && target.category) {
+            const opt = document.createElement('option');
+            opt.value = target.category;
+            opt.textContent = target.category;
+            catEl.appendChild(opt);
+          }
+          catEl.value = target.category || 'Bản tin chung';
+        }
+        if (titleEl) titleEl.value = target.title || '';
+        if (contentEl) contentEl.value = target.content || '';
+        pendingNewsImages = [...getNewsImages(target)];
+        renderNewsImagePreviews();
+      } else {
+        if (hiddenId) hiddenId.value = '';
+        if (modalTitle) modalTitle.textContent = 'Đăng Tin Tức / Sự Kiện Mới';
+        if (submitBtn) submitBtn.textContent = 'Đăng bài';
+        if (catEl) catEl.value = 'Bản tin chung';
+        if (titleEl) titleEl.value = '';
+        if (contentEl) contentEl.value = '';
+      }
       document.getElementById('newsModal').classList.replace('hidden', 'flex');
+    }
+
+    function editNews(id) {
+      openNewsModal('edit', id);
+    }
+
+    function editSelectedNews() {
+      if (selectedNewsId === null) return alert('Vui lòng chọn một bản tin ở danh sách bên trái để sửa!');
+      openNewsModal('edit', selectedNewsId);
+    }
+
+    async function deleteSelectedNews() {
+      if (selectedNewsId === null) return alert('Vui lòng chọn một bản tin ở danh sách bên trái để xóa!');
+      await deleteNews(selectedNewsId);
     }
 
     function openNewsLightbox(src) {
@@ -7446,7 +7675,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function saveNews() {
-      if (!isAdminUser()) return alert('Chỉ tài khoản Admin Trưởng dòng họ mới có quyền đăng hoặc sửa tin tức!');
+      if (!canManageNews()) return alert('Vui lòng đăng nhập tài khoản quản trị hoặc thành viên được cấp quyền để đăng hoặc sửa tin tức!');
+      const editingId = (document.getElementById('editingNewsId')?.value || '').trim();
       const category = document.getElementById('newsCategory').value;
       const title = document.getElementById('newsTitle').value.trim();
       const content = document.getElementById('newsContent').value.trim();
@@ -7455,31 +7685,54 @@ document.addEventListener('DOMContentLoaded', function () {
         pendingNewsImages.push(pendingUrl);
       }
       if (!title || !content) return alert('Vui lòng nhập đầy đủ tiêu đề và nội dung!');
-      const today = new Date().toLocaleDateString('vi-VN');
-      const newId = Date.now();
-      state.news.unshift({
-        id: newId,
-        category,
-        title,
-        date: today,
-        author: getCurrentAuthorLabel(),
-        image: pendingNewsImages[0] || '',
-        images: [...pendingNewsImages],
-        content
-      });
-      selectedNewsId = newId;
+
+      if (editingId) {
+        const idx = (state.news || []).findIndex(n => String(n.id) === String(editingId));
+        if (idx === -1) return alert('Không tìm thấy bản tin cần cập nhật!');
+        const existing = state.news[idx];
+        state.news[idx] = {
+          ...existing,
+          category,
+          title,
+          image: pendingNewsImages[0] || '',
+          images: [...pendingNewsImages],
+          content,
+          updatedAt: new Date().toLocaleDateString('vi-VN'),
+          updatedBy: getCurrentAuthorLabel()
+        };
+        selectedNewsId = existing.id;
+      } else {
+        const today = new Date().toLocaleDateString('vi-VN');
+        const newId = Date.now();
+        state.news.unshift({
+          id: newId,
+          category,
+          title,
+          date: today,
+          author: getCurrentAuthorLabel(),
+          image: pendingNewsImages[0] || '',
+          images: [...pendingNewsImages],
+          content
+        });
+        selectedNewsId = newId;
+      }
+
       saveState();
       renderNews();
       closeModal('newsModal');
       clearNewsImage();
+      if (document.getElementById('editingNewsId')) document.getElementById('editingNewsId').value = '';
       document.getElementById('newsTitle').value = '';
       document.getElementById('newsContent').value = '';
     }
 
     async function deleteNews(id) {
-      if (!isAdminUser()) return alert('Chỉ tài khoản Admin Trưởng dòng họ mới có quyền xóa tin tức!');
+      if (!canManageNews()) return alert('Vui lòng đăng nhập tài khoản quản trị hoặc thành viên được cấp quyền để xóa tin tức!');
       if (!(await appConfirm('Bạn có chắc muốn xóa bài viết này?', { okText: 'Xóa', danger: true }))) return;
-      state.news = state.news.filter(n => n.id !== id);
+      state.news = state.news.filter(n => String(n.id) !== String(id));
+      if (String(selectedNewsId) === String(id)) {
+        selectedNewsId = state.news.length ? state.news[0].id : null;
+      }
       saveState();
       renderNews();
     }
