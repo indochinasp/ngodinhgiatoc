@@ -2082,37 +2082,40 @@ document.addEventListener('DOMContentLoaded', function () {
 
   <style id="tree-legend-and-shadow-v4">
     /* =====================================================================
-       1) CHÚ GIẢI MÀU: 1 hàng trên PC, tự co lại; điện thoại tự xuống hàng
+       1) CHÚ GIẢI MÀU: Luôn nằm gọn trên 1 DÒNG DUY NHẤT trên mọi màn hình
        ===================================================================== */
     .tree-legend {
       display: flex !important;
-      flex-wrap: wrap;
+      flex-wrap: nowrap !important;
       align-items: stretch;
-      gap: 5px;
-      padding: 8px 10px;
+      gap: 3px;
+      padding: 6px 6px;
       container-type: inline-size;
       container-name: legend;
       box-shadow: 0 2px 10px -4px rgba(120, 53, 15, .25), inset 0 1px 0 rgba(255,255,255,.9);
     }
-    .tree-legend > .tl-chip {
+    .tree-legend > .tl-chip,
+    .tree-legend > .tl-branch-head-wrap > button.tl-chip {
       flex: 1 1 0;
       min-width: 0;
       display: flex !important;
       align-items: center;
       justify-content: center;
-      gap: .3em;
-      padding: 5px 4px !important;
-      border-radius: 9999px;
+      gap: 0.2em;
+      padding: 4px 2px !important;
+      border-radius: 8px !important;
+      border-width: 1.5px !important;
       white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.2;
-      font-size: clamp(8px, 1.1cqw, 12.5px);   /* chữ tự co theo bề ngang khung */
+      text-overflow: clip;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-size: clamp(7.2px, 1.12cqw, 12px);
       transition: transform .18s ease, box-shadow .18s ease;
-      box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 4px 10px -3px var(--chip-sh, rgba(0,0,0,.28)),
+      box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 3px 8px -3px var(--chip-sh, rgba(0,0,0,.28)),
                   inset 0 1px 0 rgba(255,255,255,.55);
     }
-    .tree-legend > .tl-chip.tl-lead { flex-grow: 1.25; }
+    .tree-legend > .tl-chip.tl-lead { flex-grow: 1.32; }
     .tree-legend > .tl-chip:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(0,0,0,.14), 0 8px 16px -4px var(--chip-sh, rgba(0,0,0,.35)), inset 0 1px 0 rgba(255,255,255,.6); }
     .tree-legend > .tl-chip:nth-child(1)  { --chip-sh: rgba(202,138,4,.55); }
     .tree-legend > .tl-chip:nth-child(2)  { --chip-sh: rgba(41,37,36,.45); }
@@ -2125,20 +2128,30 @@ document.addEventListener('DOMContentLoaded', function () {
     .tree-legend > .tl-chip:nth-child(9)  { --chip-sh: rgba(21,128,61,.40); }
     .tree-legend > .tl-chip:nth-child(10) { --chip-sh: rgba(109,40,217,.40); }
 
-    /* Khung hẹp (điện thoại / màn nhỏ): xuống hàng — Trưởng họ + Trưởng cành | 4 Nam | 4 Nữ */
-    @container legend (max-width: 720px) {
-      .tree-legend > .tl-chip { flex: 1 1 calc(25% - 5px); font-size: clamp(8.5px, 2.6cqw, 12px); padding: 6px 3px !important; }
-      .tree-legend > .tl-chip.tl-lead { flex: 1 1 calc(50% - 5px); }
+    /* Trên màn hình nhỏ / điện thoại: tự co chữ & ẩn chữ phụ để 10 khung luôn nằm gọn trên 1 hàng */
+    .tl-short-label { display: none; }
+    @container legend (max-width: 680px) {
+      .tree-legend { gap: 2px; padding: 5px 4px; }
+      .tree-legend > .tl-chip,
+      .tree-legend > .tl-branch-head-wrap > button.tl-chip {
+        font-size: clamp(6.8px, 1.55cqw, 10px);
+        padding: 4px 1px !important;
+        gap: 1px;
+        letter-spacing: -0.03em;
+      }
+      .tree-legend > .tl-chip.tl-lead,
+      .tree-legend .tl-branch-head-wrap { flex-grow: 1.55; }
+      .tl-full-label { display: none; }
+      .tl-short-label { display: inline; }
     }
-    @container legend (max-width: 340px) {
-      .tree-legend > .tl-chip { gap: 2px; padding: 5px 2px !important; }
-    }
-    /* Trình duyệt cũ không có container query: quay về media query */
     @supports not (container-type: inline-size) {
-      .tree-legend > .tl-chip { font-size: 11px; }
+      .tree-legend > .tl-chip,
+      .tree-legend > .tl-branch-head-wrap > button.tl-chip { font-size: 10.5px; }
       @media (max-width: 760px) {
-        .tree-legend > .tl-chip { flex: 1 1 calc(25% - 6px); font-size: 9.5px; }
-        .tree-legend > .tl-chip.tl-lead { flex: 1 1 calc(50% - 6px); }
+        .tree-legend > .tl-chip,
+        .tree-legend > .tl-branch-head-wrap > button.tl-chip { font-size: 7.5px; padding: 4px 1px !important; }
+        .tl-full-label { display: none; }
+        .tl-short-label { display: inline; }
       }
     }
 
@@ -2206,15 +2219,159 @@ document.addEventListener('DOMContentLoaded', function () {
         0 20px 30px -8px rgba(var(--sh), .40),
         0 34px 44px -18px rgba(var(--sh), .34);
     }
-    /* Trưởng cành: viền nhấn đậm theo màu Cành */
-    #familyTreeContainer .branch-1-head { --ring-c: #92400E; --ring-w: 3px; }
-    #familyTreeContainer .branch-2-head { --ring-c: #7C2D12; --ring-w: 3px; }
-    #familyTreeContainer .branch-3-head { --ring-c: #14532D; --ring-w: 3px; }
-    #familyTreeContainer .branch-4-head { --ring-c: #1E3A8A; --ring-w: 3px; }
-    /* Trưởng họ: vẫn giữ hiệu ứng bạch kim nhấp nháy, thêm viền bạc */
-    #familyTreeContainer .clan-head-platinum { --ring-c: #E5E7EB; --ring-w: 3px; --sh: 180, 83, 9; }
+    /* Trưởng cành: viền khung đỏ nổi bật theo quy tắc kế vị hiện tại */
+    #familyTreeContainer .branch-1-head,
+    #familyTreeContainer .branch-2-head,
+    #familyTreeContainer .branch-3-head,
+    #familyTreeContainer .branch-4-head {
+      --ring-c: #DC2626;
+      --ring-w: 3.5px;
+      --glow: 220, 38, 38;
+      border-color: #DC2626 !important;
+    }
+    /* Trưởng họ: giữ hiệu ứng vàng bạch kim rực rỡ + khung viền đỏ nổi bật */
+    #familyTreeContainer .clan-head-platinum {
+      --ring-c: #DC2626;
+      --ring-w: 4px;
+      --sh: 180, 83, 9;
+      --glow: 220, 38, 38;
+      border-color: #DC2626 !important;
+    }
     /* Người được tìm kiếm / lọc đời: viền đỏ nổi bật */
     #familyTreeContainer .member-node-card.ring-red-600 { --ring-c: #DC2626; --ring-w: 4px; --glow: 220, 38, 38; }
+
+    /* Hiệu ứng nhấp nháy khung đỏ khi nhấn nút trên thanh chú giải màu sắc */
+    @keyframes legendRedPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 4px #DC2626, 0 0 22px 6px rgba(220, 38, 38, 0.78);
+        transform: scale(1.06);
+      }
+      50% {
+        box-shadow: 0 0 0 2px #F87171, 0 0 8px 2px rgba(220, 38, 38, 0.35);
+        transform: scale(1.01);
+      }
+    }
+    #familyTreeContainer .member-node-card.legend-focus-red {
+      --ring-c: #DC2626;
+      --ring-w: 4px;
+      --glow: 220, 38, 38;
+      border-color: #DC2626 !important;
+      animation: legendRedPulse 0.75s ease-in-out 4 !important;
+      z-index: 25;
+    }
+    .tree-legend > .tl-chip {
+      cursor: pointer;
+      user-select: none;
+    }
+    .tree-legend > .tl-chip:active {
+      transform: scale(0.97);
+    }
+    .tree-legend > .tl-chip.tl-active,
+    .tree-legend .tl-branch-head-wrap.tl-active > button {
+      outline: 2.5px solid #DC2626;
+      outline-offset: 1px;
+    }
+
+    /* Dropdown chọn Trưởng cành 2, 3, 4 */
+    .tree-legend {
+      overflow: visible !important;
+      position: relative;
+      z-index: 35;
+    }
+    .tl-branch-head-wrap {
+      position: relative;
+      flex: 1.38 1 0;
+      min-width: 0;
+      display: flex;
+      border-radius: 8px;
+    }
+    .tl-branch-head-wrap > button.tl-chip {
+      width: 100%;
+      flex: 1 1 auto;
+    }
+    .tl-branch-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 225px;
+      background: #FFFDF9;
+      border: 2px solid #C59B27;
+      border-radius: 14px;
+      box-shadow: 0 16px 36px -6px rgba(92, 14, 14, 0.35), 0 4px 12px rgba(197, 155, 39, 0.25);
+      padding: 6px;
+      z-index: 60;
+      animation: tlDropIn 0.2s cubic-bezier(0.2, 0.85, 0.3, 1.1) both;
+    }
+    @keyframes tlDropIn {
+      from { opacity: 0; transform: translateX(-50%) translateY(-6px) scale(0.96); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+    .tl-branch-dropdown button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #2C1E16;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .tl-branch-dropdown button:hover {
+      background: #FEF3C7;
+      color: #8B1E1E;
+      transform: translateX(2px);
+    }
+
+    /* Hiệu ứng đóng khung chớp đỏ tạo điểm nhấn mạnh trên Sơ đồ */
+    @keyframes legendRedPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 4.5px #DC2626, 0 0 26px 8px rgba(220, 38, 38, 0.88), inset 0 0 12px rgba(220, 38, 38, 0.35);
+        transform: scale(1.07);
+      }
+      50% {
+        box-shadow: 0 0 0 2px #FCA5A5, 0 0 8px 2px rgba(220, 38, 38, 0.28);
+        transform: scale(1.01);
+      }
+    }
+    #familyTreeContainer .member-node-card.legend-focus-red {
+      --ring-c: #DC2626;
+      --ring-w: 4.5px;
+      --glow: 220, 38, 38;
+      border-color: #DC2626 !important;
+      animation: legendRedPulse 0.65s ease-in-out 5 !important;
+      z-index: 30;
+    }
+
+    /* Hiệu ứng chuyển cảnh mượt khi cuộn xuống bảng Thông tin chi tiết */
+    @keyframes detailCardTransition {
+      0% {
+        opacity: 0.45;
+        transform: translateY(14px) scale(0.985);
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.65), 0 12px 28px rgba(139, 30, 30, 0.22);
+      }
+      45% {
+        opacity: 1;
+        transform: translateY(0) scale(1.01);
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.45), 0 12px 28px rgba(139, 30, 30, 0.18);
+      }
+      100% {
+        opacity: 1;
+        transform: none;
+        box-shadow: 0 4px 20px rgba(139, 30, 30, 0.06);
+      }
+    }
+    #memberDetailBox.flash-detail {
+      animation: detailCardTransition 0.85s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+      border-radius: 12px;
+    }
 
 
     /* =====================================================================
@@ -2642,36 +2799,55 @@ document.addEventListener('DOMContentLoaded', function () {
             </div>
           </div>
           <div class="tree-legend mb-3 bg-stone-50/95 border border-amber-200/90 rounded-xl no-print" role="list" aria-label="Chú giải màu phả đồ">
-            <span role="listitem" class="tl-chip tl-lead inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-full font-extrabold text-amber-950 border-2 border-slate-300" style="background: linear-gradient(135deg, #FEF9C3, #FDE047); box-shadow: 0 0 8px rgba(226,232,240,0.95);">
-              👑 Trưởng họ
-            </span>
-            <span role="listitem" class="tl-chip tl-lead inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-full font-bold text-stone-800 bg-white border-2 border-stone-700">
-              🔷 Trưởng cành
-            </span>
-            <span role="listitem" class="tl-chip inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full font-bold text-stone-900 border border-amber-700 shadow-2xs" style="background: linear-gradient(135deg, #FEF9C3, #FACC15);">
-              🟡 Nam Cành 1
-            </span>
-            <span role="listitem" class="tl-chip inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full font-bold text-white border border-orange-900 shadow-2xs" style="background: linear-gradient(135deg, #F2622E, #DC2626);">
-              🟠 Nam Cành 2
-            </span>
-            <span role="listitem" class="tl-chip inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full font-bold text-white border border-emerald-950 shadow-2xs" style="background: linear-gradient(135deg, #3FA34D, #15803D);">
-              🟢 Nam Cành 3
-            </span>
-            <span role="listitem" class="tl-chip inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full font-bold text-white border border-blue-950 shadow-2xs" style="background: linear-gradient(135deg, #2F80ED, #1D4ED8);">
-              🔵 Nam Cành 4
-            </span>
-            <span role="listitem" class="tl-chip inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full font-bold border border-amber-600 shadow-2xs" style="background: linear-gradient(135deg, #FFFBEB, #FDE68A); color: #78350F;">
-              🌸 Nữ Cành 1
-            </span>
-            <span role="listitem" class="tl-chip inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full font-bold border border-rose-600 shadow-2xs" style="background: linear-gradient(135deg, #FFE4E6, #FDA4AF); color: #881337;">
-              🌺 Nữ Cành 2
-            </span>
-            <span role="listitem" class="tl-chip inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full font-bold border border-emerald-700 shadow-2xs" style="background: linear-gradient(135deg, #F0FDF4, #86EFAC); color: #14532D;">
-              🌿 Nữ Cành 3
-            </span>
-            <span role="listitem" class="tl-chip inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full font-bold border border-violet-700 shadow-2xs" style="background: linear-gradient(135deg, #F5F3FF, #C4B5FD); color: #2E1065;">
-              💜 Nữ Cành 4
-            </span>
+            <button type="button" role="listitem" data-legend-key="clan-head" onclick="handleLegendChipClick('clan-head', this)" title="Nhấn để định vị Trưởng họ trên sơ đồ và xem thông tin chi tiết" class="tl-chip tl-lead inline-flex items-center justify-center font-extrabold text-amber-950 border-2 border-red-600" style="background: linear-gradient(135deg, #FEF9C3, #FDE047); box-shadow: 0 0 8px rgba(220,38,38,0.45);">
+              <span>👑</span><span class="tl-full-label">Trưởng họ</span><span class="tl-short-label">Tr.Họ</span>
+            </button>
+            <div class="tl-branch-head-wrap" id="legendBranchHeadWrap" role="listitem">
+              <button type="button" id="btnLegendBranchHead" data-legend-key="branch-head" onclick="toggleBranchHeadDropdown(event)" title="Nhấn để chọn Trưởng cành 2, Cành 3 hoặc Cành 4" aria-haspopup="true" aria-expanded="false" class="tl-chip tl-lead inline-flex items-center justify-center font-bold text-stone-800 bg-white border-2 border-red-600">
+                <span>🔷</span><span class="tl-full-label">Trưởng cành ▾</span><span class="tl-short-label">Tr.Cành▾</span>
+              </button>
+              <div id="legendBranchHeadMenu" class="tl-branch-dropdown hidden" role="menu" aria-label="Chọn Trưởng cành">
+                <div class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#8B1E1E] border-b border-amber-200 mb-1">
+                  Chọn Trưởng cành định vị:
+                </div>
+                <button type="button" role="menuitem" onclick="selectBranchHeadFromLegend(2)">
+                  <span class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full bg-orange-600 border border-orange-900"></span> Trưởng Cành 2</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-orange-100 text-orange-900 font-bold">Cành 2</span>
+                </button>
+                <button type="button" role="menuitem" onclick="selectBranchHeadFromLegend(3)">
+                  <span class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-600 border border-emerald-950"></span> Trưởng Cành 3</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold">Cành 3</span>
+                </button>
+                <button type="button" role="menuitem" onclick="selectBranchHeadFromLegend(4)">
+                  <span class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-600 border border-blue-950"></span> Trưởng Cành 4</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-100 text-blue-900 font-bold">Cành 4</span>
+                </button>
+              </div>
+            </div>
+            <button type="button" role="listitem" data-legend-key="b1-male" onclick="handleLegendChipClick('b1-male', this)" title="Nhấn để xem Cành 1 (Nam) trên sơ đồ và thông tin chi tiết" class="tl-chip inline-flex items-center justify-center font-bold text-stone-900 border border-amber-700 shadow-2xs" style="background: linear-gradient(135deg, #FEF9C3, #FACC15);">
+              <span>🟡</span><span class="tl-full-label">Nam C1</span><span class="tl-short-label">♂C1</span>
+            </button>
+            <button type="button" role="listitem" data-legend-key="b2-male" onclick="handleLegendChipClick('b2-male', this)" title="Nhấn để xem Cành 2 (Nam) trên sơ đồ và thông tin chi tiết" class="tl-chip inline-flex items-center justify-center font-bold text-white border border-orange-900 shadow-2xs" style="background: linear-gradient(135deg, #F2622E, #DC2626);">
+              <span>🟠</span><span class="tl-full-label">Nam C2</span><span class="tl-short-label">♂C2</span>
+            </button>
+            <button type="button" role="listitem" data-legend-key="b3-male" onclick="handleLegendChipClick('b3-male', this)" title="Nhấn để xem Cành 3 (Nam) trên sơ đồ và thông tin chi tiết" class="tl-chip inline-flex items-center justify-center font-bold text-white border border-emerald-950 shadow-2xs" style="background: linear-gradient(135deg, #3FA34D, #15803D);">
+              <span>🟢</span><span class="tl-full-label">Nam C3</span><span class="tl-short-label">♂C3</span>
+            </button>
+            <button type="button" role="listitem" data-legend-key="b4-male" onclick="handleLegendChipClick('b4-male', this)" title="Nhấn để xem Cành 4 (Nam) trên sơ đồ và thông tin chi tiết" class="tl-chip inline-flex items-center justify-center font-bold text-white border border-blue-950 shadow-2xs" style="background: linear-gradient(135deg, #2F80ED, #1D4ED8);">
+              <span>🔵</span><span class="tl-full-label">Nam C4</span><span class="tl-short-label">♂C4</span>
+            </button>
+            <button type="button" role="listitem" data-legend-key="b1-female" onclick="handleLegendChipClick('b1-female', this)" title="Nhấn để xem Nữ Cành 1 trên sơ đồ và thông tin chi tiết" class="tl-chip inline-flex items-center justify-center font-bold border border-amber-600 shadow-2xs" style="background: linear-gradient(135deg, #FFFBEB, #FDE68A); color: #78350F;">
+              <span>🌸</span><span class="tl-full-label">Nữ C1</span><span class="tl-short-label">♀C1</span>
+            </button>
+            <button type="button" role="listitem" data-legend-key="b2-female" onclick="handleLegendChipClick('b2-female', this)" title="Nhấn để xem Nữ Cành 2 trên sơ đồ và thông tin chi tiết" class="tl-chip inline-flex items-center justify-center font-bold border border-rose-600 shadow-2xs" style="background: linear-gradient(135deg, #FFE4E6, #FDA4AF); color: #881337;">
+              <span>🌺</span><span class="tl-full-label">Nữ C2</span><span class="tl-short-label">♀C2</span>
+            </button>
+            <button type="button" role="listitem" data-legend-key="b3-female" onclick="handleLegendChipClick('b3-female', this)" title="Nhấn để xem Nữ Cành 3 trên sơ đồ và thông tin chi tiết" class="tl-chip inline-flex items-center justify-center font-bold border border-emerald-700 shadow-2xs" style="background: linear-gradient(135deg, #F0FDF4, #86EFAC); color: #14532D;">
+              <span>🌿</span><span class="tl-full-label">Nữ C3</span><span class="tl-short-label">♀C3</span>
+            </button>
+            <button type="button" role="listitem" data-legend-key="b4-female" onclick="handleLegendChipClick('b4-female', this)" title="Nhấn để xem Nữ Cành 4 trên sơ đồ và thông tin chi tiết" class="tl-chip inline-flex items-center justify-center font-bold border border-violet-700 shadow-2xs" style="background: linear-gradient(135deg, #F5F3FF, #C4B5FD); color: #2E1065;">
+              <span>💜</span><span class="tl-full-label">Nữ C4</span><span class="tl-short-label">♀C4</span>
+            </button>
           </div>
           <div id="treeViewport" onwheel="handleTreeWheel(event)" class="tree-viewport">
             <div id="treeZoomSizer" class="tree-zoom-sizer">
@@ -7678,46 +7854,69 @@ document.addEventListener('DOMContentLoaded', function () {
         return Boolean((m.death && String(m.death).trim()) || (m.deathYear && String(m.deathYear).trim()));
       }
 
-      // Dò người đứng đầu theo quy tắc <= 65 tuổi (con ruột, nam, đích tôn nối đích tôn)
-      function findActiveHead(startNode) {
-        let cur = startNode;
-        const visited = new Set();
-        while (cur && !visited.has(String(cur.id))) {
-          visited.add(String(cur.id));
-          const deceased = isDeceasedSafe(cur);
-          const bYear = parseYearNum(cur.birth);
-
-          if (!deceased && !bYear) {
-            const meta = metaMap.get(String(cur.id));
-            if (meta) meta.missingBirthYear = true;
-            return cur;
-          }
-
-          if (!deceased && bYear && (currentYear - bYear) <= 65) {
-            return cur;
-          }
-
-          const bioSons = (childrenMap.get(String(cur.id)) || []).filter(k => k.gender === 'Nam' && !isMemberAdopted(k));
-          if (bioSons.length) {
-            cur = bioSons[0];
-            continue;
-          }
-
-          const pKey = (cur.parentId === null || cur.parentId === undefined || cur.parentId === '') ? '__ROOT__' : String(cur.parentId);
-          const siblings = (childrenMap.get(pKey) || []).filter(k => k.gender === 'Nam' && !isMemberAdopted(k));
-          const myIdx = siblings.findIndex(s => String(s.id) === String(cur.id));
-          const nextBrother = myIdx >= 0 ? siblings[myIdx + 1] : null;
-          const anySiblingHasKids = siblings.some(s => (childrenMap.get(String(s.id)) || []).length > 0);
-          if (nextBrother && anySiblingHasKids) {
-            cur = nextBrother;
-            continue;
-          }
-          return cur;
+      // Dò người đứng đầu theo quy tắc <= 65 tuổi (con trai ruột đích tôn nối đích tôn;
+      // nếu đã mất hoặc > 65 tuổi thì truyền cho con trai ruột trưởng; nếu không có con trai ruột nối dõi thì chuyển sang em trai ruột kế tiếp)
+      function isEligibleLivingMale(node) {
+        if (!node || node.gender !== 'Nam' || isMemberAdopted(node)) return false;
+        if (isDeceasedSafe(node)) return false;
+        const bYear = parseYearNum(node.birth);
+        if (!bYear) {
+          const meta = metaMap.get(String(node.id));
+          if (meta) meta.missingBirthYear = true;
+          return true;
         }
-        return cur;
+        return (currentYear - bYear) <= 65;
       }
 
-      // 1. Trưởng dòng họ (tính từ Thủy tổ)
+      function findEligibleInSubtree(node, visited = new Set()) {
+        if (!node || visited.has(String(node.id))) return null;
+        visited.add(String(node.id));
+        if (isEligibleLivingMale(node)) return node;
+
+        const bioSons = (childrenMap.get(String(node.id)) || []).filter(k => k.gender === 'Nam' && !isMemberAdopted(k));
+        for (const son of bioSons) {
+          const found = findEligibleInSubtree(son, visited);
+          if (found) return found;
+        }
+        return null;
+      }
+
+      function findActiveHead(startNode) {
+        if (!startNode) return null;
+        const visited = new Set();
+        // 1. Tìm trong nhánh chính xuất phát từ startNode (ưu tiên con trai ruột trưởng -> cháu đích tôn -> em trai ruột kế tiếp)
+        const direct = findEligibleInSubtree(startNode, visited);
+        if (direct) return direct;
+
+        // 2. Nếu nhánh startNode không còn con trai ruột đủ điều kiện, leo ngược lên từng đời tổ tiên để chuyển sang em trai ruột kế tiếp
+        let ancestor = startNode;
+        while (ancestor) {
+          const pKey = (ancestor.parentId === null || ancestor.parentId === undefined || ancestor.parentId === '') ? '__ROOT__' : String(ancestor.parentId);
+          const siblings = (childrenMap.get(pKey) || []).filter(k => k.gender === 'Nam' && !isMemberAdopted(k));
+          const myIdx = siblings.findIndex(s => String(s.id) === String(ancestor.id));
+          if (myIdx >= 0) {
+            for (let i = myIdx + 1; i < siblings.length; i++) {
+              const found = findEligibleInSubtree(siblings[i], visited);
+              if (found) return found;
+            }
+          }
+          if (pKey === '__ROOT__') break;
+          ancestor = members.find(m => String(m.id) === pKey) || null;
+        }
+
+        // 3. Dự phòng: nếu tất cả đều đã mất hoặc > 65 tuổi, lấy người nối dõi cuối cùng theo dòng con trai ruột trưởng
+        let fallback = startNode;
+        const fVisited = new Set();
+        while (fallback && !fVisited.has(String(fallback.id))) {
+          fVisited.add(String(fallback.id));
+          const bioSons = (childrenMap.get(String(fallback.id)) || []).filter(k => k.gender === 'Nam' && !isMemberAdopted(k));
+          if (bioSons.length) { fallback = bioSons[0]; continue; }
+          break;
+        }
+        return fallback;
+      }
+
+      // 1. Trưởng dòng họ (tính từ Thủy tổ — ưu tiên truyền theo Cành 1, nếu hết người nối dõi thì sang các em ruột)
       if (roots.length) {
         const clanHead = findActiveHead(roots[0]);
         if (clanHead && metaMap.has(String(clanHead.id))) {
@@ -8191,6 +8390,207 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
 
+    let legendBranchHeadCycle = 0;
+
+    function focusTreeMemberWithRedHighlight(memberId, scrollToDetail = true) {
+      if (memberId === null || memberId === undefined) return;
+      const strId = String(memberId);
+      let node = document.querySelector('#familyTreeContainer .tree-node[data-mid="' + strId + '"]');
+      if (!node) {
+        const br = document.getElementById('treeBranchFilter');
+        if (br && br.value !== 'all') {
+          br.value = 'all';
+          renderTree();
+        }
+        node = document.querySelector('#familyTreeContainer .tree-node[data-mid="' + strId + '"]');
+      }
+
+      document.querySelectorAll('#familyTreeContainer .member-node-card.legend-focus-red').forEach(el => {
+        el.classList.remove('legend-focus-red');
+      });
+
+      if (node) {
+        const card = node.querySelector('.member-node-card');
+        if (card) {
+          void card.offsetWidth;
+          card.classList.add('legend-focus-red');
+          setTimeout(() => card.classList.remove('legend-focus-red'), 3400);
+        }
+      }
+
+      try { showMemberDetail(memberId); } catch (e) { /* chưa sẵn sàng */ }
+
+      requestAnimationFrame(() => {
+        const vp = document.getElementById('treeViewport');
+        if (node && vp) {
+          if (treeZoom < 0.65) {
+            treeZoom = 0.72;
+            applyTreeZoom();
+          }
+          const nr = node.getBoundingClientRect();
+          const vr = vp.getBoundingClientRect();
+          vp.scrollTo({
+            left: vp.scrollLeft + (nr.left + nr.width / 2) - (vr.left + vr.width / 2),
+            top: vp.scrollTop + (nr.top + nr.height / 2) - (vr.top + vr.height / 2),
+            behavior: 'smooth'
+          });
+        }
+        if (scrollToDetail) {
+          setTimeout(() => {
+            const box = document.getElementById('memberDetailBox');
+            const panel = document.getElementById('memberDetailPanel');
+            if (box) {
+              box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              box.classList.remove('flash-detail');
+              void box.offsetWidth;
+              box.classList.add('flash-detail');
+            }
+            if (panel) {
+              panel.classList.remove('news-detail-animate');
+              void panel.offsetWidth;
+              panel.classList.add('news-detail-animate');
+            }
+          }, 420);
+        }
+      });
+    }
+
+    function closeBranchHeadDropdown() {
+      const menu = document.getElementById('legendBranchHeadMenu');
+      const btn = document.getElementById('btnLegendBranchHead');
+      if (menu) menu.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleBranchHeadDropdown(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('legendBranchHeadMenu');
+      const btn = document.getElementById('btnLegendBranchHead');
+      if (!menu) return;
+      const isHidden = menu.classList.contains('hidden');
+      closeBranchHeadDropdown();
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    function selectBranchHeadFromLegend(branchNum) {
+      closeBranchHeadDropdown();
+      document.querySelectorAll('.tree-legend > .tl-chip, .tl-branch-head-wrap').forEach(el => el.classList.remove('tl-active'));
+      const wrap = document.getElementById('legendBranchHeadWrap');
+      if (wrap) wrap.classList.add('tl-active');
+
+      const metaMap = buildGenealogyMetaMap();
+      const members = state.members || [];
+      const bNum = Number(branchNum);
+
+      // Lọc theo cành được chọn hoặc hiển thị trên sơ đồ
+      const branchEl = document.getElementById('treeBranchFilter');
+      if (branchEl && branchEl.value !== 'all' && String(branchEl.value) !== String(bNum)) {
+        branchEl.value = String(bNum);
+        renderTree();
+      }
+
+      let found = members.find(m => {
+        const mt = metaMap.get(String(m.id));
+        return mt && mt.branch === bNum && mt.isBranchHead;
+      });
+      if (!found) {
+        found = members.find(m => {
+          const mt = metaMap.get(String(m.id));
+          return mt && mt.branch === bNum && mt.isFounder;
+        }) || members.find(m => {
+          const mt = metaMap.get(String(m.id));
+          return mt && mt.branch === bNum && m.gender === 'Nam';
+        });
+      }
+
+      if (found) {
+        focusTreeMemberWithRedHighlight(found.id, true);
+      }
+    }
+
+    document.addEventListener('click', function (e) {
+      const wrap = document.getElementById('legendBranchHeadWrap');
+      if (wrap && !wrap.contains(e.target)) {
+        closeBranchHeadDropdown();
+      }
+    });
+
+    function handleLegendChipClick(key, chipEl) {
+      document.querySelectorAll('.tree-legend > .tl-chip, .tl-branch-head-wrap').forEach(el => el.classList.remove('tl-active'));
+      if (chipEl) chipEl.classList.add('tl-active');
+
+      const metaMap = buildGenealogyMetaMap();
+      const members = state.members || [];
+      const branchEl = document.getElementById('treeBranchFilter');
+
+      if (key === 'clan-head') {
+        let target = members.find(m => {
+          const mt = metaMap.get(String(m.id));
+          return mt && mt.isClanHead;
+        });
+        if (!target) {
+          target = members.find(m => vnNorm(m.name).includes('ngo dong duong'));
+        }
+        if (branchEl && branchEl.value !== 'all') {
+          branchEl.value = 'all';
+          renderTree();
+        }
+        if (target) {
+          focusTreeMemberWithRedHighlight(target.id, true);
+        }
+        return;
+      }
+
+      if (key === 'branch-head') {
+        toggleBranchHeadDropdown();
+        return;
+      }
+
+      const mMatch = /^b([1-4])-(male|female)$/.exec(key);
+      if (mMatch) {
+        const bNum = Number(mMatch[1]);
+        const targetGender = mMatch[2] === 'female' ? 'Nữ' : 'Nam';
+
+        if (branchEl) {
+          branchEl.value = String(bNum);
+          renderTree();
+        }
+
+        // Tìm đại diện tiêu biểu của nhóm màu đang chọn trong cành đó
+        let candidate = null;
+        if (targetGender === 'Nam') {
+          candidate = members.find(m => {
+            const mt = metaMap.get(String(m.id));
+            return mt && mt.branch === bNum && (mt.isClanHead || mt.isBranchHead);
+          }) || members.find(m => {
+            const mt = metaMap.get(String(m.id));
+            return mt && mt.branch === bNum && mt.isFounder;
+          }) || members.find(m => {
+            const mt = metaMap.get(String(m.id));
+            return mt && mt.branch === bNum && m.gender === 'Nam';
+          });
+        } else {
+          const femalesInBranch = members
+            .filter(m => {
+              const mt = metaMap.get(String(m.id));
+              return mt && mt.branch === bNum && m.gender === 'Nữ';
+            })
+            .sort((a, b) => Number(b.gen) - Number(a.gen) || compareMembersByOrder(a, b));
+          candidate = femalesInBranch[0] || members.find(m => {
+            const mt = metaMap.get(String(m.id));
+            return mt && mt.branch === bNum && mt.isFounder;
+          });
+        }
+
+        if (candidate) {
+          focusTreeMemberWithRedHighlight(candidate.id, true);
+        }
+      }
+    }
+
     function pickTreeSuggest(i) {
       const m = treeSuggestItems[i];
       if (!m) return;
@@ -8200,22 +8600,8 @@ document.addEventListener('DOMContentLoaded', function () {
       const clr = document.getElementById('treeSearchClear');
       if (clr) clr.style.display = 'block';
       renderTree();
-      let node = document.querySelector('#familyTreeContainer .tree-node[data-mid="' + m.id + '"]');
-      if (!node) {
-        // Người này nằm ngoài cành đang lọc → chuyển về Toàn họ
-        const br = document.getElementById('treeBranchFilter');
-        if (br && br.value !== 'all') { br.value = 'all'; renderTree(); }
-        node = document.querySelector('#familyTreeContainer .tree-node[data-mid="' + m.id + '"]');
-      }
-      try { showMemberDetail(m.id); } catch (e) { /* chưa sẵn sàng */ }
-      requestAnimationFrame(() => {
-        const vp = document.getElementById('treeViewport');
-        if (!node || !vp) return;
-        const nr = node.getBoundingClientRect();
-        const vr = vp.getBoundingClientRect();
-        vp.scrollLeft += (nr.left + nr.width / 2) - (vr.left + vr.width / 2);
-        vp.scrollTop += (nr.top + nr.height / 2) - (vr.top + vr.height / 2);
-      });
+      // Đóng khung chớp đỏ tạo điểm nhấn trên Sơ đồ + cuộn mượt & hiệu ứng chuyển cảnh xuống bảng Thông tin chi tiết
+      focusTreeMemberWithRedHighlight(m.id, true);
     }
 
     document.addEventListener('click', ev => {
