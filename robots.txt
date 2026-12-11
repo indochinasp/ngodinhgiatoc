@@ -1,4 +1,8 @@
+# robots.txt cho Cổng Thông Tin Dòng Họ Ngô Đình
+# Website: https://ngodinhgiatoc.github.io/
+
 User-agent: *
 Allow: /
 
-Sitemap: https://donghongodinh.github.io/sitemap.xml
+# Khai báo vị trí Sitemap
+Sitemap: https://ngodinhgiatoc.github.io/sitemap.xml

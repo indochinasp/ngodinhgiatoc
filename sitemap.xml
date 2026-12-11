@@ -1,60 +1,83 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Trang chủ / Cổng Thông Tin Điện Tử Dòng Họ Ngô Đình -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- Trang chủ / Tin tức & Sự kiện -->
   <url>
-    <loc>https://donghongodinh.github.io/</loc>
+    <loc>https://ngodinhgiatoc.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ngodinhgiatoc.github.io/" />
     <lastmod>2026-12-11</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ngodinhgiatoc.github.io/logo.png</image:loc>
+      <image:title>Logo Dòng Họ Ngô Đình — Làng Phúc Hoà, TDP. Thống Nhất, P. Hiệp Hoà, TP. Bắc Ninh</image:title>
+      <image:caption>Cổng Thông Tin Điện Tử Dòng Họ Ngô Đình</image:caption>
+    </image:image>
   </url>
 
-  <!-- Các phân mục chức năng chính -->
+  <!-- Phả đồ Gia phả 10 đời -->
   <url>
-    <loc>https://donghongodinh.github.io/#news</loc>
+    <loc>https://ngodinhgiatoc.github.io/?tab=tree</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ngodinhgiatoc.github.io/?tab=tree" />
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
+
+  <!-- Nguồn cội & Phả đồ cổ 1894 -->
   <url>
-    <loc>https://donghongodinh.github.io/#tree</loc>
+    <loc>https://ngodinhgiatoc.github.io/?tab=origin</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ngodinhgiatoc.github.io/?tab=origin" />
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
+
+  <!-- Ngày giỗ & Lịch họ -->
   <url>
-    <loc>https://donghongodinh.github.io/#origin</loc>
+    <loc>https://ngodinhgiatoc.github.io/?tab=anniversary</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ngodinhgiatoc.github.io/?tab=anniversary" />
     <lastmod>2026-12-11</lastmod>
-    <changefreq>yearly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Thống kê thành viên dòng họ -->
   <url>
-    <loc>https://donghongodinh.github.io/#fund</loc>
+    <loc>https://ngodinhgiatoc.github.io/?tab=stats</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ngodinhgiatoc.github.io/?tab=stats" />
     <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Quỹ dòng họ & Minh bạch thu chi -->
   <url>
-    <loc>https://donghongodinh.github.io/#contact</loc>
+    <loc>https://ngodinhgiatoc.github.io/?tab=fund</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ngodinhgiatoc.github.io/?tab=fund" />
     <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Thư viện ảnh & Tư liệu -->
   <url>
-    <loc>https://donghongodinh.github.io/#stats</loc>
+    <loc>https://ngodinhgiatoc.github.io/?tab=gallery</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ngodinhgiatoc.github.io/?tab=gallery" />
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Liên hệ & Báo tin gia phả -->
+  <url>
+    <loc>https://ngodinhgiatoc.github.io/?tab=contact</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ngodinhgiatoc.github.io/?tab=contact" />
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>
-    <loc>https://donghongodinh.github.io/#anniversary</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://donghongodinh.github.io/#gallery</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
+
 </urlset>
