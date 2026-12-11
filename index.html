@@ -3830,9 +3830,6 @@ document.addEventListener('DOMContentLoaded', function () {
                         <h5 class="font-serif-vn font-bold text-[#8B1E1E] text-base">
                           PHẦN II. PHIÊN ÂM, DỊCH NGHĨA CHI TIẾT TỪNG TRANG (<span id="gpTotalPagesLabel">32</span> TRANG ẢNH GỐC)
                         </h5>
-                        <p class="text-xs text-stone-600">
-                          Dữ liệu metadata đồng bộ từ Firebase <code class="bg-amber-100 px-1 rounded text-[#8B1E1E]">phado_1894.json</code> &amp; ảnh scan chất lượng cao tại <code class="bg-amber-100 px-1 rounded text-[#8B1E1E]">phado_1894/</code>.
-                        </p>
                       </div>
                       <span id="gpFilteredCountBadge" class="text-xs font-bold text-[#8B1E1E] bg-amber-100 border border-amber-300 px-3 py-1 rounded-full self-start sm:self-auto">
                         Hiển thị 0/32 trang
@@ -3849,10 +3846,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         <select id="gpPageJumpSelect" onchange="jumpToGiaPhaPage(this.value)" class="px-2.5 py-1.5 text-xs border border-amber-300 rounded-lg bg-white font-semibold text-stone-800 max-w-full sm:max-w-[290px]">
                           <option value="all">📑 Tất cả trang tư liệu</option>
                         </select>
-                        <span class="px-2.5 py-1.5 text-xs border border-emerald-300 rounded-lg bg-emerald-50 font-semibold text-emerald-800">
-                          ♾️ Cuộn đến đâu tải đến đấy (32 trang)
-                        </span>
-                      </div>
+                        </div>
 
                       <!-- Lưới chọn nhanh số trang 1..32 -->
                       <div id="gpQuickPageGrid" class="flex flex-wrap items-center gap-1 pt-1 border-t border-amber-200/70"></div>
@@ -15350,7 +15344,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (html) {
         container.innerHTML = html;
         if (badgeEl) {
-          badgeEl.textContent = '✅ Đồng bộ từ Database (history)';
+          badgeEl.textContent = '✅ Đã tải lịch sử dòng họ lên trang!';
           badgeEl.className = 'text-[11px] bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-0.5 rounded-full font-semibold';
         }
       }
