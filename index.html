@@ -5025,9 +5025,18 @@ document.addEventListener('DOMContentLoaded', function () {
       gallery: []
     };
 
+    let fundDbOnline = false;
+
+    function persistPortalCache() {
+      try {
+        const { funds, collectionCampaigns, ...cacheState } = state;
+        localStorage.setItem('ngodinh_portal_v7', JSON.stringify(cacheState));
+      } catch (e) { /* bỏ qua */ }
+    }
+
     let savedV5 = JSON.parse(localStorage.getItem('ngodinh_portal_v7') || 'null');
     let state = (savedV5 && Array.isArray(savedV5.members) && savedV5.members.length && savedV5.members.length > 0)
-      ? { ...savedV5, members: savedV5.members.map((m, idx) => normalizeMemberRecord(m, idx)) }
+      ? { ...savedV5, members: savedV5.members.map((m, idx) => normalizeMemberRecord(m, idx)), funds: [], collectionCampaigns: [] }
       : structuredClone(DEFAULT_DATA);
     if (!Array.isArray(state.archives)) {
       state.archives = structuredClone(DEFAULT_ARCHIVES);
@@ -5212,7 +5221,7 @@ document.addEventListener('DOMContentLoaded', function () {
         fetchFirebaseNode('ngodinh_portal/collectionCampaigns').then(res => {
           if (res && res.ok) {
             state.collectionCampaigns = toArrayRecords(res.data);
-            localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state));
+            persistPortalCache();
             if (typeof renderFund === 'function') renderFund();
           }
         }).catch(() => {});
@@ -6096,7 +6105,7 @@ document.addEventListener('DOMContentLoaded', function () {
               const arr = toArrayRecords(res.data);
               if (arr.length) {
                 state.news = arr;
-                localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state));
+                persistPortalCache();
                 renderNews();
                 observeRevealElements(document.getElementById('tab-news'));
               }
@@ -6128,7 +6137,7 @@ document.addEventListener('DOMContentLoaded', function () {
               const mergedMembers = Array.from(mergedMap.values());
               if (mergedMembers.length > 0) {
                 state.members = mergedMembers;
-                localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state));
+                persistPortalCache();
                 renderTree();
                 populateKinshipSelectors();
                 renderStats();
@@ -6140,6 +6149,14 @@ document.addEventListener('DOMContentLoaded', function () {
               updateFirebaseStatusUI(true, 'Đã kết nối database');
             }
           } else if (sectionKey === 'funds') {
+            if (!navigator.onLine) {
+              fundDbOnline = false;
+              state.funds = [];
+              state.collectionCampaigns = [];
+              renderFund();
+              updateFirebaseStatusUI(false, 'Vui lòng kết nối với internet');
+              return;
+            }
             const [portalFundRes, rootFundRes, campRes] = await Promise.all([
               fetchFirebaseNode('ngodinh_portal/funds'),
               fetchFirebaseNode('funds'),
@@ -6157,15 +6174,24 @@ document.addEventListener('DOMContentLoaded', function () {
               const mergedFunds = Array.from(fundMap.values());
               if (mergedFunds.length > 0 || portalFundRes.data !== null || rootFundRes.data !== null) {
                 state.funds = mergedFunds;
+              } else {
+                state.funds = [];
               }
               if (campRes.ok) {
                 state.collectionCampaigns = toArrayRecords(campRes.data);
               }
-              localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state));
+              fundDbOnline = true;
+              persistPortalCache();
               renderFund();
               observeRevealElements(document.getElementById('tab-fund'));
               dbLazyLoaded.funds = true;
               updateFirebaseStatusUI(true, 'Đã kết nối database');
+            } else {
+              fundDbOnline = false;
+              state.funds = [];
+              state.collectionCampaigns = [];
+              renderFund();
+              updateFirebaseStatusUI(false, 'Chờ kết nối với Database');
             }
             if (typeof startFundRealtimeSync === 'function') startFundRealtimeSync();
           } else if (sectionKey === 'archives') {
@@ -6176,14 +6202,14 @@ document.addEventListener('DOMContentLoaded', function () {
             ]);
             if (histRes && histRes.ok && histRes.data !== null) {
               state.history = histRes.data;
-              localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state));
+              persistPortalCache();
               renderHistoryFromDb();
             }
             if (res.ok) {
               const arr = toArrayRecords(res.data);
               if (arr.length) {
                 state.archives = arr;
-                localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state));
+                persistPortalCache();
                 renderArchives();
               }
               observeRevealElements(document.getElementById('tab-origin'));
@@ -6210,7 +6236,7 @@ document.addEventListener('DOMContentLoaded', function () {
               state.galleryLinks = { ...structuredClone(DEFAULT_DATA.galleryLinks), ...linksRes.data };
             }
             ensureGalleryState();
-            try { localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state)); } catch (e) { /* bỏ qua */ }
+            try { persistPortalCache(); } catch (e) { /* bỏ qua */ }
             renderGallery();
             observeRevealElements(document.getElementById('tab-gallery'));
             dbLazyLoaded.gallery = true;
@@ -6318,7 +6344,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function saveState() {
-      localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state));
+      persistPortalCache();
       pushToFirebase();
     }
 
@@ -10851,7 +10877,7 @@ document.addEventListener('DOMContentLoaded', function () {
           const campRes = await fetchFirebaseNode('ngodinh_portal/collectionCampaigns');
           if (campRes.ok) {
             state.collectionCampaigns = toArrayRecords(campRes.data);
-            localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state));
+            persistPortalCache();
             renderFund();
             renderManagedCampaignsList();
           }
@@ -10974,12 +11000,12 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       state.collectionCampaigns = updatedCampaigns;
-      localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state));
+      persistPortalCache();
 
       const syncRes = await pushCollectionCampaignsToFirebase(updatedCampaigns);
       if (!syncRes.ok) {
         state.collectionCampaigns = prevCampaigns;
-        localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state));
+        persistPortalCache();
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.innerHTML = editId ? '💾 Lưu cập nhật' : '📲 Tạo mã VietQR';
@@ -11013,11 +11039,11 @@ document.addEventListener('DOMContentLoaded', function () {
       const prevCampaigns = [...getCollectionCampaigns()];
       const updatedCampaigns = prevCampaigns.filter(c => String(c.id) !== String(campaignId));
       state.collectionCampaigns = updatedCampaigns;
-      localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state));
+      persistPortalCache();
       const syncRes = await pushCollectionCampaignsToFirebase(updatedCampaigns);
       if (!syncRes.ok) {
         state.collectionCampaigns = prevCampaigns;
-        localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state));
+        persistPortalCache();
         alert(`Lỗi khi xóa đợt thu trên Firebase (${syncRes.reason || 'Từ chối ghi dữ liệu'})!`);
         return;
       }
@@ -11418,6 +11444,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     async function refreshFundsRealtimeNow(highlightNew = true) {
       if (!fbConfig || !fbConfig.dbUrl) return;
+      if (!navigator.onLine) {
+        fundDbOnline = false;
+        state.funds = [];
+        state.collectionCampaigns = [];
+        if (typeof renderFund === 'function') renderFund();
+        return;
+      }
       const prevSig = getFundSnapshotSig(state.funds);
       try {
         const [portalFundRes, rootFundRes, campRes] = await Promise.all([
@@ -11437,12 +11470,15 @@ document.addEventListener('DOMContentLoaded', function () {
           const mergedFunds = Array.from(fundMap.values());
           if (mergedFunds.length > 0 || portalFundRes.data !== null || rootFundRes.data !== null) {
             state.funds = mergedFunds;
+          } else {
+            state.funds = [];
           }
           if (campRes.ok) {
             state.collectionCampaigns = toArrayRecords(campRes.data);
           }
+          fundDbOnline = true;
           const newSig = getFundSnapshotSig(state.funds);
-          localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state));
+          persistPortalCache();
           dbLazyLoaded.funds = true;
           if (typeof renderFund === 'function') {
             renderFund();
@@ -11450,8 +11486,18 @@ document.addEventListener('DOMContentLoaded', function () {
               requestAnimationFrame(highlightNewestThuRow);
             }
           }
+        } else {
+          fundDbOnline = false;
+          state.funds = [];
+          state.collectionCampaigns = [];
+          if (typeof renderFund === 'function') renderFund();
         }
-      } catch (e) {}
+      } catch (e) {
+        fundDbOnline = false;
+        state.funds = [];
+        state.collectionCampaigns = [];
+        if (typeof renderFund === 'function') renderFund();
+      }
     }
 
     async function checkFundPaymentSeqUpdate() {
@@ -12326,6 +12372,41 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function renderFund() {
+      if (!navigator.onLine || !fundDbOnline) {
+        const waitBox = '<div class="p-6 text-center text-sm font-bold text-[#8B1E1E] bg-amber-50/80 border-t border-amber-200">⏳ Chờ kết nối với Database</div>';
+        const waitRow = '<tr><td colspan="7" class="p-6 text-center text-sm font-bold text-[#8B1E1E] bg-amber-50/80">⏳ Chờ kết nối với Database</td></tr>';
+        const masterKpiEl = document.getElementById('fundMasterKpi');
+        if (masterKpiEl) {
+          masterKpiEl.innerHTML = `
+            <div class="royal-border bg-gradient-to-r from-[#8B1E1E] via-[#741616] to-[#580E0E] text-amber-100 rounded-2xl p-5 shadow-md text-center">
+              <div class="text-sm sm:text-base font-bold text-amber-200">⏳ Chờ kết nối với Database</div>
+              <div class="text-xs text-amber-100/80 mt-1">Dữ liệu Quỹ và Thu-Chi chỉ hiển thị trực tiếp từ máy chủ khi có kết nối mạng ổn định</div>
+            </div>`;
+        }
+        const cardsEl = document.getElementById('fundSummaryCards');
+        if (cardsEl) {
+          cardsEl.innerHTML = FUND_CATEGORIES.map(c => `
+            <div class="fund-card royal-border bg-[#FFFDF9] rounded-2xl p-3 flex flex-col justify-between ${c.accentBorder}">
+              <div class="text-xs font-bold text-stone-700">${c.icon} ${c.name}</div>
+              <div class="mt-2 py-2 text-center text-xs font-bold text-[#8B1E1E] bg-amber-50/80 rounded-lg border border-amber-200/80">Chờ kết nối với Database</div>
+            </div>`).join('');
+        }
+        const ledgerCountEl = document.getElementById('fundLedgerCountBadge');
+        if (ledgerCountEl) ledgerCountEl.textContent = 'Chờ kết nối với Database';
+        const thuBody = document.getElementById('fundThuBody');
+        const chiBody = document.getElementById('fundChiBody');
+        const statOverview = document.getElementById('fundStatOverview');
+        const statDetail = document.getElementById('fundStatDetail');
+        const breakdownBody = document.getElementById('fundBreakdownTableBody');
+        const breakdownFoot = document.getElementById('fundBreakdownTableFoot');
+        if (thuBody) thuBody.innerHTML = waitBox;
+        if (chiBody) chiBody.innerHTML = waitBox;
+        if (statOverview) statOverview.innerHTML = '';
+        if (statDetail) statDetail.innerHTML = waitBox;
+        if (breakdownBody) breakdownBody.innerHTML = waitRow;
+        if (breakdownFoot) breakdownFoot.innerHTML = '';
+        return;
+      }
       try { loadFundClaims(); } catch (e) {}
       const fmt = n => Number(n || 0).toLocaleString('vi-VN') + ' đ';
       const allFunds = Array.isArray(state.funds) ? state.funds : [];
@@ -13233,7 +13314,7 @@ document.addEventListener('DOMContentLoaded', function () {
       // Đánh dấu thư viện đã được Admin khởi tạo: danh sách rỗng khi đó là chủ ý (không nạp lại dữ liệu mẫu)
       state.galleryLinks.initialized = true;
       try {
-        localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state));
+        persistPortalCache();
       } catch (e) {
         console.warn('Không lưu được bản sao localStorage (dung lượng đầy?):', e);
       }
@@ -16706,9 +16787,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!(await appConfirm(summary, { title: 'Duyệt & nhập vào phả đồ', okText: 'Duyệt & nhập' }))) return;
       const backup = structuredClone(state.members);
       apply();
-      localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state));
+      persistPortalCache();
       const ok = await pushToFirebase();
-      if (!ok) { state.members = backup; localStorage.setItem('ngodinh_portal_v7', JSON.stringify(state)); return alert('Không lưu được lên máy chủ nên chưa nhập vào phả đồ. Vui lòng đăng nhập lại rồi thử lại!'); }
+      if (!ok) { state.members = backup; persistPortalCache(); return alert('Không lưu được lên máy chủ nên chưa nhập vào phả đồ. Vui lòng đăng nhập lại rồi thử lại!'); }
       refreshAll();
       try { const upd = { status: 'approved', reviewedBy: getCurrentAuthorLabel(), reviewedAt: Date.now() }; await ctPatch(key, upd); Object.assign(r, upd); }
       catch (e) { alert('Đã nhập vào phả đồ nhưng chưa cập nhật được trạng thái tin báo.'); }
@@ -16916,6 +16997,61 @@ document.addEventListener('DOMContentLoaded', function () {
         if (m && m.classList.contains('flex')) closeModal('logoWelcomeModal');
       }
     });
+  </script>
+  <!-- Thông báo trạng thái kết nối Internet -->
+  <div id="networkStatusToast" style="display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:99999;padding:12px 22px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);border:2px solid #C59B27;align-items:center;gap:8px;">
+    <span id="networkStatusIcon">⚠️</span>
+    <span id="networkStatusMsg">Vui lòng kết nối với internet</span>
+  </div>
+
+  <script>
+    (function () {
+      let wasOffline = !navigator.onLine;
+      let reloadTimer = null;
+
+      function updateNetworkBanner(isOnline) {
+        const box = document.getElementById('networkStatusToast');
+        const icon = document.getElementById('networkStatusIcon');
+        const msg = document.getElementById('networkStatusMsg');
+        if (!box || !icon || !msg) return;
+
+        box.style.display = 'flex';
+        if (!isOnline) {
+          wasOffline = true;
+          if (reloadTimer) { clearTimeout(reloadTimer); reloadTimer = null; }
+          box.style.background = '#7F1D1D';
+          box.style.color = '#FEF3C7';
+          icon.textContent = '⚠️';
+          msg.textContent = 'Vui lòng kết nối với internet';
+          if (typeof fundDbOnline !== 'undefined') fundDbOnline = false;
+          if (typeof state !== 'undefined' && state) {
+            state.funds = [];
+            state.collectionCampaigns = [];
+          }
+          if (typeof renderFund === 'function') renderFund();
+        } else if (wasOffline) {
+          box.style.background = '#065F46';
+          box.style.color = '#ECFDF5';
+          icon.textContent = '✅';
+          msg.textContent = 'Đã khôi phục Interner';
+          reloadTimer = setTimeout(function () {
+            window.location.reload();
+          }, 1500);
+        }
+      }
+
+      window.addEventListener('offline', function () {
+        updateNetworkBanner(false);
+      });
+
+      window.addEventListener('online', function () {
+        updateNetworkBanner(true);
+      });
+
+      if (!navigator.onLine) {
+        updateNetworkBanner(false);
+      }
+    })();
   </script>
 </body>
 </html>
