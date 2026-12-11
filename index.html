@@ -1387,11 +1387,11 @@ document.addEventListener('DOMContentLoaded', function () {
       flex-direction: column;
       align-items: stretch;
       gap: 0.35rem;
-      padding: 0.38rem 0.45rem;
-      border-radius: 1rem;
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(253, 230, 138, 0.32);
-      box-shadow: 0 4px 14px rgba(35, 4, 4, 0.28);
+      padding: 0;
+      border-radius: 0;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
       box-sizing: border-box;
     }
     .hb-row {
@@ -1404,8 +1404,8 @@ document.addEventListener('DOMContentLoaded', function () {
     #authActionBar:not(.is-logged) {
       flex-direction: row;
       align-items: center;
-      border-radius: 9999px;
-      padding: 0.28rem;
+      border-radius: 0;
+      padding: 0;
     }
     #authActionBar:not(.is-logged) .hb-row-bottom {
       display: none !important;
@@ -1553,19 +1553,25 @@ document.addEventListener('DOMContentLoaded', function () {
         width: max-content !important;
         max-width: 100% !important;
         gap: 0.18rem !important;
-        padding: 0.18rem !important;
-        border-radius: 0.65rem !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
         box-sizing: border-box !important;
       }
-      /* Khi chưa đăng nhập trên mobile: 2 nút xếp dọc gọn gàng, khung viền bao vừa khít cả 2 nút */
+      /* Khi chưa đăng nhập trên mobile: 2 nút xếp dọc gọn gàng, bỏ hoàn toàn khung viền bao ngoài */
       #authActionBar:not(.is-logged) {
         display: inline-flex !important;
         flex-direction: column !important;
         align-items: stretch !important;
         width: max-content !important;
-        border-radius: 0.65rem !important;
-        padding: 0.18rem !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
         gap: 0.18rem !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
       }
       #authActionBar:not(.is-logged) .hb-row-top {
         display: flex !important;
