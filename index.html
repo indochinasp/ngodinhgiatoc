@@ -5523,20 +5523,65 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let fundDbOnline = false;
 
+    /* ===== BỘ NHỚ ĐỆM localStorage — chỉ là dự phòng khi CHƯA tải được database =====
+       - Tin tức, phả hệ, tư liệu, thư viện ảnh...: mở trang là hiện ngay bản lưu trên máy, database trả dữ liệu thì thay bằng dữ liệu mới nhất.
+       - Quỹ - Thu Chi (funds, collectionCampaigns): KHÔNG BAO GIỜ ghi/đọc localStorage, luôn lấy trực tiếp từ database theo thời gian thực. */
+    const PORTAL_CACHE_KEY = 'ngodinh_portal_v7';
+    const PORTAL_CACHE_META = '__cacheMeta';
+    const FUND_STATE_KEYS = ['funds', 'collectionCampaigns'];
+    const portalCacheInfo = { restored: false, savedAt: 0 };
+
+    function readPortalCache() {
+      try {
+        const raw = localStorage.getItem(PORTAL_CACHE_KEY);
+        if (!raw) return null;
+        const obj = JSON.parse(raw);
+        return obj && typeof obj === 'object' && !Array.isArray(obj) ? obj : null;
+      } catch (e) { return null; } // dữ liệu lưu bị hỏng → bỏ qua, không làm hỏng cả trang
+    }
+
     function persistPortalCache() {
       try {
-        const { funds, collectionCampaigns, ...cacheState } = state;
-        localStorage.setItem('ngodinh_portal_v7', JSON.stringify(cacheState));
+        const cacheState = {};
+        Object.keys(state).forEach(k => { if (!FUND_STATE_KEYS.includes(k)) cacheState[k] = state[k]; });
+        cacheState[PORTAL_CACHE_META] = { savedAt: Date.now() };
+        // Quá dung lượng localStorage (ảnh thư viện lớn) thì bỏ phần nặng trước để vẫn giữ được phả hệ/tin tức
+        const attempts = [
+          () => cacheState,
+          () => { const c = { ...cacheState }; delete c.gallery; delete c.galleryAlbums; return c; },
+          () => { const c = { ...cacheState }; delete c.gallery; delete c.galleryAlbums; delete c.news; return c; }
+        ];
+        for (const build of attempts) {
+          try { localStorage.setItem(PORTAL_CACHE_KEY, JSON.stringify(build())); return; } catch (e) { /* thử bản nhẹ hơn */ }
+        }
       } catch (e) { /* bỏ qua */ }
     }
 
-    let savedV5 = JSON.parse(localStorage.getItem('ngodinh_portal_v7') || 'null');
-    let state = (savedV5 && Array.isArray(savedV5.members) && savedV5.members.length && savedV5.members.length > 0)
-      ? { ...savedV5, members: savedV5.members.map((m, idx) => normalizeMemberRecord(m, idx)), funds: [], collectionCampaigns: [] }
-      : structuredClone(DEFAULT_DATA);
+    let savedV5 = readPortalCache();
+    let state = structuredClone(DEFAULT_DATA);
+    if (savedV5) {
+      // Khôi phục TỪNG mục độc lập (trước đây chưa có phả hệ là bỏ luôn cả tin tức, tư liệu, ảnh)
+      Object.keys(savedV5).forEach(k => {
+        if (FUND_STATE_KEYS.includes(k) || k === PORTAL_CACHE_META || k === 'members' || k === 'galleryLinks') return;
+        if (savedV5[k] !== undefined && savedV5[k] !== null) state[k] = savedV5[k];
+      });
+      try {
+        if (Array.isArray(savedV5.members) && savedV5.members.length) {
+          state.members = savedV5.members.map((m, idx) => normalizeMemberRecord(m, idx));
+        }
+      } catch (e) { state.members = []; }
+      if (savedV5.galleryLinks && typeof savedV5.galleryLinks === 'object') {
+        state.galleryLinks = { ...state.galleryLinks, ...savedV5.galleryLinks };
+      }
+      portalCacheInfo.restored = true;
+      portalCacheInfo.savedAt = (savedV5[PORTAL_CACHE_META] && savedV5[PORTAL_CACHE_META].savedAt) || 0;
+    }
+    ['news', 'members', 'gallery', 'galleryAlbums'].forEach(k => { if (!Array.isArray(state[k])) state[k] = []; });
     if (!Array.isArray(state.archives)) {
       state.archives = structuredClone(DEFAULT_ARCHIVES);
     }
+    state.funds = [];                // Quỹ - Thu Chi luôn bắt đầu rỗng, chỉ nhận dữ liệu từ database
+    state.collectionCampaigns = [];
 
     const DEFAULT_FB_URL = 'https://ngodinhgiatoc-3f06d-default-rtdb.asia-southeast1.firebasedatabase.app/';
     const DEFAULT_API_KEY = 'AIzaSyBBfMvQ0qZrz4O4KfQrHtNdVw1Zft6qYyM';
@@ -5836,6 +5881,7 @@ document.addEventListener('DOMContentLoaded', function () {
           profileState = { data: null, loaded: false, loading: false, loadStatus: 0, pendingAvatar: undefined };
           applyAuthUI();
           await syncFromFirebase();
+          if (typeof restartFundRealtimeSync === 'function') restartFundRealtimeSync();
         } else {
           const msg = data.error && data.error.message ? data.error.message : 'Sai mật khẩu hoặc chưa tạo tài khoản trên Firebase';
           errEl.textContent = `❌ Đăng nhập thất bại (${msg})`;
@@ -5854,6 +5900,7 @@ document.addEventListener('DOMContentLoaded', function () {
       profileState = { data: null, loaded: false, loading: false, loadStatus: 0, pendingAvatar: undefined };
       closeModal('profileModal');
       applyAuthUI();
+      if (typeof restartFundRealtimeSync === 'function') restartFundRealtimeSync();
     }
 
     /* ================= HỒ SƠ CÁ NHÂN (ghi vào bản ghi liên hệ trong ngodinh_portal/contact) ================= */
@@ -5917,6 +5964,7 @@ document.addEventListener('DOMContentLoaded', function () {
           authSession.idToken = d.id_token;
           authSession.refreshToken = d.refresh_token || authSession.refreshToken;
           sessionStorage.setItem('ngodinh_fb_auth', JSON.stringify(authSession));
+          if (typeof restartFundRealtimeSync === 'function') restartFundRealtimeSync();
           return true;
         }
       } catch (e) { /* bỏ qua */ }
@@ -6588,18 +6636,52 @@ document.addEventListener('DOMContentLoaded', function () {
     const dbLazyLoadingPromises = {};
     let currentActiveTab = 'news';
 
-    async function fetchFirebaseNode(path) {
+    async function fetchFirebaseNode(path, opts) {
       if (!fbConfig.dbUrl) return { ok: false, data: null };
       const baseUrl = fbConfig.dbUrl.replace(/\/$/, '');
       const authQuery = authSession && authSession.idToken ? `?auth=${encodeURIComponent(authSession.idToken)}` : '';
+      // Có giới hạn thời gian: mạng treo thì coi như chưa tải được (để dùng bản lưu trên máy / thử lại) thay vì chờ mãi
+      const timeoutMs = (opts && opts.timeoutMs) || 20000;
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
       try {
-        const res = await fetch(`${baseUrl}/${path}.json${authQuery}`);
+        const res = await fetch(`${baseUrl}/${path}.json${authQuery}`, ctrl ? { signal: ctrl.signal } : undefined);
         if (!res.ok) return { ok: false, status: res.status, data: null };
         const data = await res.json();
         return { ok: true, data };
       } catch (e) {
         return { ok: false, error: e, data: null };
+      } finally {
+        if (timer) clearTimeout(timer);
       }
+    }
+
+    /* ----- Chưa tải được database: dùng tạm bản lưu trên máy (trừ Quỹ) và tự thử lại ----- */
+    const dbSectionRetry = {};
+    function hasCachedSection(sectionKey) {
+      const v = sectionKey === 'members' ? state.members : sectionKey === 'news' ? state.news
+        : sectionKey === 'archives' ? state.archives : sectionKey === 'gallery' ? state.gallery : null;
+      return Array.isArray(v) && v.length > 0;
+    }
+    function useCacheFallback(sectionKey) {
+      updateFirebaseStatusUI(false, hasCachedSection(sectionKey)
+        ? 'Chưa tải được database — đang hiển thị dữ liệu lưu trên máy'
+        : 'Chưa tải được database');
+      scheduleSectionRetry(sectionKey);
+    }
+    function scheduleSectionRetry(sectionKey) {
+      if (dbLazyLoaded[sectionKey]) return;
+      const slot = dbSectionRetry[sectionKey] || (dbSectionRetry[sectionKey] = { tries: 0, timer: null });
+      if (slot.timer) return;
+      const isFund = sectionKey === 'funds'; // Quỹ: thử lại dày (3 giây), không giãn cách
+      const delay = isFund ? 3000 : Math.min(60000, 5000 * Math.pow(2, slot.tries));
+      slot.timer = setTimeout(() => {
+        slot.timer = null; slot.tries++;
+        if (dbLazyLoaded[sectionKey]) { slot.tries = 0; return; }
+        if (isFund && currentActiveTab !== 'fund') return; // rời tab Quỹ thì dừng, mở lại tab sẽ tải lại
+        if (!navigator.onLine || document.visibilityState === 'hidden') { scheduleSectionRetry(sectionKey); return; }
+        loadDatabaseSection(sectionKey, true);
+      }, delay);
     }
 
     async function loadDatabaseSection(sectionKey, force = false) {
@@ -6624,8 +6706,10 @@ document.addEventListener('DOMContentLoaded', function () {
               }
               dbLazyLoaded.news = true;
               updateFirebaseStatusUI(true, 'Đã kết nối database');
-            } else {
+            } else if (res.status === 401 || res.status === 403) {
               updateFirebaseStatusUI(false, 'Lỗi kết nối database (Từ chối truy cập)');
+            } else {
+              useCacheFallback('news');
             }
           } else if (sectionKey === 'members') {
             const [portalMemRes, rootMemRes, unlinkedRes] = await Promise.all([
@@ -6660,6 +6744,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 try { if (typeof renderFund === 'function') renderFund(); } catch (e) {}
               }
               updateFirebaseStatusUI(true, 'Đã kết nối database');
+            } else {
+              useCacheFallback('members');
             }
           } else if (sectionKey === 'funds') {
             if (!navigator.onLine) {
@@ -6705,6 +6791,7 @@ document.addEventListener('DOMContentLoaded', function () {
               state.collectionCampaigns = [];
               renderFund();
               updateFirebaseStatusUI(false, 'Chờ kết nối với Database');
+              scheduleSectionRetry('funds');
             }
             if (typeof startFundRealtimeSync === 'function') startFundRealtimeSync();
           } else if (sectionKey === 'archives') {
@@ -6727,6 +6814,8 @@ document.addEventListener('DOMContentLoaded', function () {
               }
               observeRevealElements(document.getElementById('tab-origin'));
               dbLazyLoaded.archives = true;
+            } else {
+              useCacheFallback('archives');
             }
           } else if (sectionKey === 'gallery') {
             const [galRes, albRes, linksRes] = await Promise.all([
@@ -6749,15 +6838,19 @@ document.addEventListener('DOMContentLoaded', function () {
               state.galleryLinks = { ...structuredClone(DEFAULT_DATA.galleryLinks), ...linksRes.data };
             }
             ensureGalleryState();
-            try { persistPortalCache(); } catch (e) { /* bỏ qua */ }
+            const galleryFromDb = galRes.ok || albRes.ok || linksRes.ok;
+            if (galleryFromDb) { try { persistPortalCache(); } catch (e) { /* bỏ qua */ } }
             renderGallery();
             observeRevealElements(document.getElementById('tab-gallery'));
-            dbLazyLoaded.gallery = true;
+            if (galleryFromDb) dbLazyLoaded.gallery = true; // trước đây đánh dấu "đã tải" kể cả khi cả 3 yêu cầu đều lỗi
+            else useCacheFallback('gallery');
           }
         } catch (e) {
           updateFirebaseStatusUI(false, 'Lỗi kết nối database (Mất kết nối mạng)');
+          scheduleSectionRetry(sectionKey);
         } finally {
           delete dbLazyLoadingPromises[sectionKey];
+          if (dbLazyLoaded[sectionKey] && dbSectionRetry[sectionKey]) dbSectionRetry[sectionKey].tries = 0;
         }
       })();
 
@@ -11721,7 +11814,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (pfTxn) cancelPayTxn();
       pfMode = mode === 'proxy' ? 'proxy' : 'self';
       pfCatKey = catKey || 'tong_khoan';
-      try { if (!state.members || !state.members.length) await loadDatabaseSection('members'); } catch (e) {}
+      try { if (!state.members || !state.members.length || !dbLazyLoaded.members) await loadDatabaseSection('members', true); } catch (e) {}
       // Đợt thu: chỉ lấy từ Firebase (dự phòng bằng bản đã tải nếu mất kết nối)
       let fromDb = null;
       if (fbConfig?.dbUrl) {
@@ -12033,6 +12126,10 @@ document.addEventListener('DOMContentLoaded', function () {
     let fundLastKnownSeq = null;
     let fundLastPaidSig = '';
     let fundRealtimeStarted = false;
+    let fundOpenStreams = 0;          // số luồng SSE đang thông
+    let fundStreamFailCount = 0;
+    let fundStreamRestartTimer = null;
+    let fundVisibilityHooked = false;
 
     function getFundSnapshotSig(list) {
       if (!Array.isArray(list) || !list.length) return '0';
@@ -12126,7 +12223,25 @@ document.addEventListener('DOMContentLoaded', function () {
       } catch (e) {}
     }
 
+    // Mở lại luồng realtime (khi đổi token đăng nhập/đăng xuất hoặc luồng bị ngắt do hết hạn token)
+    function restartFundRealtimeSync() {
+      if (!fundRealtimeStarted) return;
+      stopFundRealtimeSync();
+      startFundRealtimeSync();
+    }
+    function scheduleFundStreamRestart() {
+      if (fundStreamRestartTimer) return;
+      const delay = Math.min(60000, 3000 * Math.pow(2, fundStreamFailCount++));
+      fundStreamRestartTimer = setTimeout(async () => {
+        fundStreamRestartTimer = null;
+        if (authSession && authSession.refreshToken) await refreshAuthToken().catch(() => {});
+        restartFundRealtimeSync();
+        refreshFundsRealtimeNow(false);
+      }, delay);
+    }
+
     function stopFundRealtimeSync() {
+      fundOpenStreams = 0;
       fundRealtimeStreams.forEach(es => { try { es.close(); } catch (e) {} });
       fundRealtimeStreams = [];
       if (fundRealtimeTimer) { clearInterval(fundRealtimeTimer); fundRealtimeTimer = null; }
@@ -12153,7 +12268,8 @@ document.addEventListener('DOMContentLoaded', function () {
         'ngodinh_portal/fundPaymentSeq',
         'fundPaymentSeq',
         'ngodinh_portal/funds',
-        'funds'
+        'funds',
+        'ngodinh_portal/collectionCampaigns'   // đợt thu đổi cũng cập nhật ngay
       ];
       if (typeof EventSource !== 'undefined') {
         watchPaths.forEach(p => {
@@ -12175,9 +12291,15 @@ document.addEventListener('DOMContentLoaded', function () {
               }
               scheduleRealtimeRefresh();
             };
+            let isOpen = false;
+            es.onopen = () => { if (!isOpen) { isOpen = true; fundOpenStreams++; } fundStreamFailCount = 0; };
             es.addEventListener('put', onFirebaseEvent);
             es.addEventListener('patch', onFirebaseEvent);
-            es.onerror = () => {};
+            es.addEventListener('auth_revoked', () => scheduleFundStreamRestart()); // token hết hạn
+            es.onerror = () => {
+              if (isOpen) { isOpen = false; fundOpenStreams = Math.max(0, fundOpenStreams - 1); }
+              if (es.readyState === 2) scheduleFundStreamRestart(); // trình duyệt đã đóng hẳn luồng (VD 401) → mở lại
+            };
             fundRealtimeStreams.push(es);
           } catch (e) {}
         });
@@ -12189,8 +12311,17 @@ document.addEventListener('DOMContentLoaded', function () {
         if (document.visibilityState !== 'visible') return;
         if (currentActiveTab === 'fund' || pfTxn) {
           checkFundPaymentSeqUpdate();
+          // Luồng realtime chưa thông hoặc đang chưa có dữ liệu → tải đầy đủ lại từ database ngay, không dùng bản lưu cũ
+          if (navigator.onLine && (!fundDbOnline || fundOpenStreams < 1)) refreshFundsRealtimeNow(false);
         }
       }, 4000);
+      // Quay lại tab/ứng dụng sau khi bị ẩn: nạp lại ngay để không hiển thị số liệu cũ
+      if (!fundVisibilityHooked) {
+        fundVisibilityHooked = true;
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && fundRealtimeStarted && navigator.onLine) refreshFundsRealtimeNow(false);
+        });
+      }
     }
 
     /* Chờ Termux ghi status = 'paid' lên Firebase (hỏi lại mỗi 2.5 giây + nạp ngay Bảng Thu) */
