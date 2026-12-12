@@ -5024,9 +5024,9 @@ document.addEventListener('DOMContentLoaded', function () {
           </div>
           <p id="loginErrorMsg" class="text-xs text-red-700 font-semibold mt-1 hidden">❌ Mật khẩu không chính xác!</p>
           <div class="lm-meta-row">
-            <label class="lm-remember">
-              <input id="loginRememberCheck" type="checkbox">
-              <span>Ghi nhớ mật khẩu</span>
+            <label class="lm-remember" title="Tự động duy trì trạng thái đăng nhập khi tải lại trang hoặc mở lại trình duyệt">
+              <input id="loginRememberCheck" type="checkbox" checked>
+              <span>Duy trì đăng nhập</span>
             </label>
             <span class="lm-fb-tag" title="Xác thực trực tiếp qua Firebase Authentication">🔒 Firebase Auth</span>
           </div>
@@ -5962,7 +5962,48 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!fbConfig.dbUrl) fbConfig.dbUrl = DEFAULT_FB_URL;
     if (!fbConfig.apiKey) fbConfig.apiKey = DEFAULT_API_KEY;
 
-    let authSession = JSON.parse(sessionStorage.getItem('ngodinh_fb_auth') || 'null');
+    const AUTH_SESSION_KEY = 'ngodinh_fb_auth';
+    function loadSavedAuthSession() {
+      try {
+        const localRaw = localStorage.getItem(AUTH_SESSION_KEY);
+        if (localRaw) {
+          const parsed = JSON.parse(localRaw);
+          if (parsed && parsed.idToken) {
+            parsed.rememberSession = true;
+            return parsed;
+          }
+        }
+        const sessRaw = sessionStorage.getItem(AUTH_SESSION_KEY);
+        if (sessRaw) {
+          const parsed = JSON.parse(sessRaw);
+          if (parsed && parsed.idToken) {
+            parsed.rememberSession = false;
+            return parsed;
+          }
+        }
+      } catch (e) { /* bỏ qua lỗi bộ nhớ */ }
+      return null;
+    }
+    function persistAuthSession(sessionObj, remember) {
+      try {
+        if (!sessionObj) {
+          localStorage.removeItem(AUTH_SESSION_KEY);
+          sessionStorage.removeItem(AUTH_SESSION_KEY);
+          return;
+        }
+        const keep = typeof remember === 'boolean' ? remember : Boolean(sessionObj.rememberSession);
+        sessionObj.rememberSession = keep;
+        const serialized = JSON.stringify(sessionObj);
+        if (keep) {
+          localStorage.setItem(AUTH_SESSION_KEY, serialized);
+          sessionStorage.removeItem(AUTH_SESSION_KEY);
+        } else {
+          sessionStorage.setItem(AUTH_SESSION_KEY, serialized);
+          localStorage.removeItem(AUTH_SESSION_KEY);
+        }
+      } catch (e) { /* bỏ qua lỗi bộ nhớ */ }
+    }
+    let authSession = loadSavedAuthSession();
     let currentRole = authSession && authSession.username ? authSession.username : 'guest';
     // Hồ sơ cá nhân ghi thẳng vào bản ghi liên hệ có sẵn của chính tài khoản, VD: ngodinh_portal/contact/truongBan/doi_noi {name, phone, role, + address, job, avatar}
     const CONTACT_ROOT = 'ngodinh_portal/contact';
@@ -6213,7 +6254,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('loginPasswordInput').value = remembered.password;
         if (rememberChk) rememberChk.checked = true;
       } else if (rememberChk) {
-        rememberChk.checked = false;
+        rememberChk.checked = true;
       }
       document.getElementById('loginModal').classList.replace('hidden', 'flex');
       setTimeout(() => document.getElementById('loginPasswordInput').focus(), 100);
@@ -6240,15 +6281,19 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         const data = await res.json();
         if (res.ok && data.idToken) {
+          const rememberChecked = Boolean(document.getElementById('loginRememberCheck')?.checked);
+          const expiresInSec = parseInt(data.expiresIn, 10) || 3600;
           authSession = {
             username,
             email: data.email,
             localId: data.localId,
             idToken: data.idToken,
-            refreshToken: data.refreshToken
+            refreshToken: data.refreshToken,
+            expiresAt: Date.now() + expiresInSec * 1000,
+            rememberSession: rememberChecked
           };
-          sessionStorage.setItem('ngodinh_fb_auth', JSON.stringify(authSession));
-          if (document.getElementById('loginRememberCheck')?.checked) saveRememberedLogin(username, password);
+          persistAuthSession(authSession, rememberChecked);
+          if (rememberChecked) saveRememberedLogin(username, password);
           else clearRememberedLogin();
           closeModal('loginModal');
           profileState = { data: null, loaded: false, loading: false, loadStatus: 0, pendingAvatar: undefined };
@@ -6269,7 +6314,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function logoutAccount() {
       authSession = null;
       currentRole = 'guest';
-      sessionStorage.removeItem('ngodinh_fb_auth');
+      persistAuthSession(null);
       profileState = { data: null, loaded: false, loading: false, loadStatus: 0, pendingAvatar: undefined };
       closeModal('profileModal');
       applyAuthUI();
@@ -6334,9 +6379,11 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         const d = await res.json();
         if (res.ok && d.id_token) {
+          const expiresInSec = parseInt(d.expires_in, 10) || 3600;
           authSession.idToken = d.id_token;
           authSession.refreshToken = d.refresh_token || authSession.refreshToken;
-          sessionStorage.setItem('ngodinh_fb_auth', JSON.stringify(authSession));
+          authSession.expiresAt = Date.now() + expiresInSec * 1000;
+          persistAuthSession(authSession);
           if (typeof restartFundRealtimeSync === 'function') restartFundRealtimeSync();
           return true;
         }
@@ -6548,9 +6595,11 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         const data = await res.json();
         if (res.ok && data.idToken) {
+          const expiresInSec = parseInt(data.expiresIn, 10) || 3600;
           authSession.idToken = data.idToken;
           authSession.refreshToken = data.refreshToken;
-          sessionStorage.setItem('ngodinh_fb_auth', JSON.stringify(authSession));
+          authSession.expiresAt = Date.now() + expiresInSec * 1000;
+          persistAuthSession(authSession);
           const rememberedNow = loadRememberedLogin();
           if (rememberedNow && rememberedNow.username === authSession.username) saveRememberedLogin(authSession.username, newP);
           closeModal('changePassModal');
@@ -16619,6 +16668,31 @@ document.addEventListener('DOMContentLoaded', function () {
       syncTabUrlAndSeo('news', true);
     }
     applyAuthUI();
+
+    // Tự động gia hạn phiên đăng nhập khi mở lại trang hoặc trước khi Firebase idToken hết hạn (mỗi 45 phút)
+    async function ensureFreshAuthSession() {
+      if (!authSession || !authSession.refreshToken) return;
+      const now = Date.now();
+      const isExpiringSoon = !authSession.expiresAt || (authSession.expiresAt - now < 5 * 60 * 1000);
+      if (isExpiringSoon) {
+        const ok = await refreshAuthToken();
+        if (ok) {
+          applyAuthUI();
+        }
+      }
+    }
+    ensureFreshAuthSession();
+    setInterval(() => {
+      if (authSession && authSession.refreshToken) {
+        refreshAuthToken();
+      }
+    }, 45 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        ensureFreshAuthSession();
+      }
+    });
+
     initDragPan('treeViewport', '__treeWasDragged');
     initTreePinchZoom();
     initDragPan('anniversaryViewport', null);
