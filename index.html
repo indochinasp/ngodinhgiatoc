@@ -3300,6 +3300,193 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   </style>
 
+
+  <style id="member-modal-iphone11-compact">
+    /* Thu gọn bảng Thêm / Sửa Thành Viên Vào Phả Đồ vừa khít màn hình iPhone 11 (414px) & cuộn bên trong */
+    #memberModal {
+      padding: 0.5rem !important;
+      overflow-x: hidden !important;
+    }
+    #memberModal .mm-dialog {
+      width: min(24.25rem, calc(100vw - 1rem)) !important;
+      max-width: min(24.25rem, calc(100vw - 1rem)) !important;
+      max-height: 92dvh !important;
+      display: flex !important;
+      flex-direction: column !important;
+      margin: auto !important;
+      padding: 0.65rem 0.75rem !important;
+      border-radius: 1rem !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+    #memberModal .mm-head {
+      flex: 0 0 auto !important;
+      padding-bottom: 0.45rem !important;
+      margin-bottom: 0.45rem !important;
+      gap: 0.4rem !important;
+    }
+    #memberModal #memberModalTitle {
+      font-size: 0.98rem !important;
+      line-height: 1.25 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    #memberModal .mm-close {
+      width: 1.7rem !important;
+      height: 1.7rem !important;
+      min-height: 1.7rem !important;
+      padding: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border-radius: 9999px !important;
+      font-size: 0.9rem !important;
+      flex-shrink: 0 !important;
+    }
+    #memberModal .mm-scroll-body {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      overscroll-behavior: contain !important;
+      -webkit-overflow-scrolling: touch !important;
+      padding-right: 0.25rem !important;
+      margin-right: -0.15rem !important;
+      gap: 0.48rem !important;
+      font-size: 0.76rem !important;
+      box-sizing: border-box !important;
+    }
+    #memberModal .mm-scroll-body > div,
+    #memberModal .mm-scroll-body .grid,
+    #memberModal .spouse-row-card,
+    #memberModal .spouse-row-card > div {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    #memberModal .mm-scroll-body::-webkit-scrollbar {
+      width: 5px;
+    }
+    #memberModal .mm-scroll-body::-webkit-scrollbar-track {
+      background: #FDF6E7;
+      border-radius: 999px;
+    }
+    #memberModal .mm-scroll-body::-webkit-scrollbar-thumb {
+      background: #C59B27;
+      border-radius: 999px;
+    }
+    /* Thu gọn ô nhập, nhãn & nút bên trong bảng để vừa chiều ngang iPhone 11 */
+    #memberModal label {
+      font-size: 0.7rem !important;
+      line-height: 1.25 !important;
+      margin-bottom: 0.2rem !important;
+    }
+    #memberModal input[type="text"],
+    #memberModal input[type="tel"],
+    #memberModal input[type="url"],
+    #memberModal input[type="number"],
+    #memberModal input[type="date"],
+    #memberModal select {
+      height: 2rem !important;
+      min-height: 2rem !important;
+      padding: 0.25rem 0.52rem !important;
+      font-size: 0.78rem !important;
+      border-radius: 0.58rem !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    #memberModal textarea {
+      padding: 0.35rem 0.52rem !important;
+      font-size: 0.78rem !important;
+      border-radius: 0.58rem !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    #memberModal .mm-avatar-card {
+      padding: 0.5rem !important;
+      gap: 0.5rem !important;
+      flex-direction: row !important;
+      align-items: center !important;
+    }
+    #memberModal #mAvatarPreviewWrap {
+      width: 3rem !important;
+      height: 3rem !important;
+    }
+    #memberModal .mm-avatar-actions {
+      gap: 0.35rem !important;
+    }
+    #memberModal .mm-avatar-actions label,
+    #memberModal .mm-avatar-actions button {
+      height: 1.75rem !important;
+      min-height: 1.75rem !important;
+      padding: 0 0.55rem !important;
+      font-size: 0.7rem !important;
+      margin-bottom: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    #memberModal #mSpouseWrap,
+    #memberModal #femaleSonInLawSection,
+    #memberModal #mMotherOfChildWrap {
+      padding: 0.5rem !important;
+    }
+    #memberModal .spouse-row-card {
+      padding: 0.45rem !important;
+      overflow: hidden !important;
+    }
+    #memberModal .sp-avatar-row {
+      flex-wrap: nowrap !important;
+      gap: 0.35rem !important;
+    }
+    #memberModal .sp-avatar-row label {
+      height: 1.75rem !important;
+      min-height: 1.75rem !important;
+      padding: 0 0.45rem !important;
+      margin-bottom: 0 !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      font-size: 0.68rem !important;
+    }
+    #memberModal .sp-avatar-row .sp-avatar-url {
+      flex: 1 1 0% !important;
+      min-width: 0 !important;
+      width: 100% !important;
+    }
+    #memberModal .mm-footer {
+      flex: 0 0 auto !important;
+      padding-top: 0.48rem !important;
+      margin-top: 0.45rem !important;
+      gap: 0.45rem !important;
+    }
+    #memberModal .mm-footer button {
+      height: 2.1rem !important;
+      min-height: 2.1rem !important;
+      padding: 0 0.9rem !important;
+      font-size: 0.78rem !important;
+      border-radius: 0.65rem !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    @media (min-width: 640px) {
+      #memberModal .mm-dialog {
+        width: min(33rem, calc(100vw - 2rem)) !important;
+        max-width: min(33rem, calc(100vw - 2rem)) !important;
+        padding: 0.9rem 1.1rem !important;
+      }
+      #memberModal #memberModalTitle {
+        font-size: 1.12rem !important;
+      }
+    }
+  </style>
+
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -5288,23 +5475,24 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
 
   <!-- MODAL THÊM / SỬA THÀNH VIÊN -->
-  <div id="memberModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50 overflow-y-auto">
-    <div class="bg-[#FFFDF9] border-2 border-[#C59B27] rounded-2xl max-w-2xl w-full p-6 space-y-4 my-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-amber-200 pb-2">
-        <h3 id="memberModalTitle" class="font-serif-vn text-xl font-bold text-[#8B1E1E]">Thêm Thành Viên Vào Phả Đồ</h3>
-        <button type="button" onclick="closeModal('memberModal')" class="text-stone-500 hover:text-stone-800 font-bold text-lg cursor-pointer">✕</button>
+  <div id="memberModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-2 sm:p-4 z-50 overflow-hidden">
+    <div class="mm-dialog bg-[#FFFDF9] border-2 border-[#C59B27] rounded-2xl w-full shadow-2xl">
+      <div class="mm-head flex items-center justify-between border-b border-amber-200 pb-2">
+        <h3 id="memberModalTitle" class="font-serif-vn text-lg sm:text-xl font-bold text-[#8B1E1E]">Thêm Thành Viên Vào Phả Đồ</h3>
+        <button type="button" onclick="closeModal('memberModal')" class="mm-close text-stone-500 hover:text-stone-800 font-bold text-lg cursor-pointer px-1.5">✕</button>
       </div>
       <input type="hidden" id="mEditId" value="">
       <input type="hidden" id="mAvatarData" value="">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm max-h-[72vh] overflow-y-auto pr-1">
+
+      <div class="mm-scroll-body grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
         <!-- ẢNH CHÂN DUNG THÀNH VIÊN -->
-        <div class="sm:col-span-2 bg-amber-50/80 border border-amber-300 rounded-xl p-3 flex flex-col sm:flex-row items-center gap-3.5">
-          <div id="mAvatarPreviewWrap" class="w-16 h-16 rounded-full border-2 border-[#C59B27] bg-white overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
-            <span class="text-2xl text-amber-700">👤</span>
+        <div class="mm-avatar-card sm:col-span-2 bg-amber-50/80 border border-amber-300 rounded-xl p-2.5 flex items-center gap-2.5">
+          <div id="mAvatarPreviewWrap" class="w-12 h-12 rounded-full border-2 border-[#C59B27] bg-white overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
+            <span class="text-xl text-amber-700">👤</span>
           </div>
-          <div class="flex-1 w-full space-y-1.5">
-            <label class="font-semibold block text-xs text-[#8B1E1E] uppercase tracking-wider">🖼️ Ảnh chân dung thành viên</label>
-            <div class="flex flex-wrap items-center gap-2">
+          <div class="flex-1 min-w-0 space-y-1">
+            <label class="font-semibold block text-[11px] text-[#8B1E1E] uppercase tracking-wider">🖼️ Ảnh chân dung thành viên</label>
+            <div class="mm-avatar-actions flex flex-wrap items-center gap-1.5">
               <label class="px-3 py-1.5 rounded-lg bg-[#8B1E1E] hover:bg-[#681212] text-amber-100 text-xs font-semibold cursor-pointer transition shadow-sm">
                 📷 Chọn ảnh từ máy
                 <input id="mAvatarFile" type="file" accept="image/*" onchange="handleMemberAvatarUpload(event)" class="hidden">
@@ -5316,71 +5504,122 @@ document.addEventListener('DOMContentLoaded', function () {
             <input id="mAvatarUrl" type="url" oninput="handleMemberAvatarUrlInput(this.value)" placeholder="Hoặc dán đường dẫn URL ảnh chân dung (https://...)" class="w-full border border-amber-300 rounded-lg px-2.5 py-1.5 text-xs bg-white">
           </div>
         </div>
+
+        <!-- HỌ VÀ TÊN -->
         <div class="sm:col-span-2">
           <label for="mName" class="font-semibold block mb-1">Họ và tên <span class="text-red-600">*</span></label>
           <input id="mName" type="text" placeholder="Nhập họ và tên đầy đủ..." class="w-full border border-amber-300 rounded-xl p-2 bg-white">
         </div>
-        <div>
-          <label for="mGen" class="font-semibold block mb-1">Đời thứ</label>
-          <input id="mGen" type="number" min="1" max="15" value="4" class="w-full border border-amber-300 rounded-xl p-2 bg-white">
-        </div>
-        <div>
-          <label for="mGender" class="font-semibold block mb-1">Giới tính</label>
-          <select id="mGender" onchange="toggleFemaleFields()" class="w-full border border-amber-300 rounded-xl p-2 bg-white">
-            <option value="Nam">Nam</option>
-            <option value="Nữ">Nữ</option>
-          </select>
-        </div>
+
+        <!-- THUỘC CHA / MẸ & CHỌN MẸ -->
         <div>
           <label for="mParent" class="font-semibold block mb-1">Thuộc Cha / Mẹ</label>
           <select id="mParent" class="w-full border border-amber-300 rounded-xl p-2 bg-white"></select>
         </div>
-        <div>
-          <label for="mBirthOrder" class="font-semibold block mb-1">Thứ tự con trong nhà (Anh cả = 1, Anh 2 = 2...)</label>
-          <input id="mBirthOrder" type="number" min="1" max="30" placeholder="VD: 1 (Anh cả), 2 (Anh 2), 3 (Anh 3)..." class="w-full border border-amber-300 rounded-xl p-2 bg-white">
-        </div>
-        <div>
-          <label for="mChildRole" class="font-semibold block mb-1">Vai trò / Huyết thống</label>
-          <select id="mChildRole" class="w-full border border-amber-300 rounded-xl p-2 bg-white">
-            <option value="">-- Tự động / Không ghi rõ --</option>
-            <option value="Con trưởng (Con ruột)">Con trưởng (Con ruột)</option>
-            <option value="Con thứ (Con ruột)">Con thứ (Con ruột)</option>
-            <option value="Trưởng nữ (Con ruột)">Trưởng nữ (Con ruột)</option>
-            <option value="Thứ nữ (Con ruột)">Thứ nữ (Con ruột)</option>
-            <option value="Con nuôi">Con nuôi</option>
-            <option value="Con rể / Con dâu">Con rể / Con dâu</option>
+        <div id="mMotherOfChildWrap" class="bg-emerald-50/60 border border-emerald-300 rounded-xl p-2">
+          <label for="mMotherOfChild" class="font-semibold block text-xs text-emerald-900 mb-1">
+            <span data-hbi="baby" data-size="16" style="display:inline-block;vertical-align:middle"></span> Chọn mẹ:
+          </label>
+          <select id="mMotherOfChild" class="w-full border border-emerald-300 rounded-lg px-2 py-1.5 bg-white text-xs sm:text-sm font-medium">
+            <option value="">-- Chưa xác định / Chỉ có 1 phu nhân --</option>
           </select>
         </div>
-        <div id="mSpouseWrap" class="sm:col-span-2 bg-amber-50/70 border border-amber-300 rounded-xl p-3.5 space-y-3">
+
+        <!-- HÀNG 3 CỘT THU NHỎ: ĐỜI THỨ (KHÔNG ĐƯỢC NHẬP) | GIỚI TÍNH | THỨ TỰ ANH CHỊ EM -->
+        <div class="sm:col-span-2 grid grid-cols-3 gap-2">
+          <div>
+            <label for="mGen" class="font-semibold block mb-1 text-[11px] sm:text-xs truncate" title="Đời thứ (Tự động theo Cha/Mẹ)">Đời thứ (Tự động)</label>
+            <input id="mGen" type="number" min="1" max="15" value="4" readonly tabindex="-1" title="Đời thứ tự động tính theo Cha/Mẹ, không chỉnh sửa thủ công để bảo toàn cấu trúc gia phả" class="w-full border border-stone-300 rounded-xl px-2 py-2 bg-stone-100 text-stone-700 font-bold text-center cursor-not-allowed select-none">
+          </div>
+          <div>
+            <label for="mGender" class="font-semibold block mb-1 text-[11px] sm:text-xs truncate">Giới tính</label>
+            <select id="mGender" onchange="toggleFemaleFields()" class="w-full border border-amber-300 rounded-xl px-2 py-2 bg-white font-medium">
+              <option value="Nam">Nam</option>
+              <option value="Nữ">Nữ</option>
+            </select>
+          </div>
+          <div>
+            <label for="mBirthOrder" class="font-semibold block mb-1 text-[11px] sm:text-xs truncate" title="Anh cả = 1, Anh 2 = 2...">Anh cả = 1, Anh 2 = 2...</label>
+            <input id="mBirthOrder" type="number" min="1" max="30" placeholder="1, 2, 3..." class="w-full border border-amber-300 rounded-xl px-2 py-2 bg-white text-center">
+          </div>
+        </div>
+
+        <!-- HÀNG 2 CỘT THU NHỎ: VAI TRÒ / HUYẾT THỐNG & NGHỀ NGHIỆP / HỌC VẤN -->
+        <div class="sm:col-span-2 grid grid-cols-2 gap-2">
+          <div>
+            <label for="mChildRole" class="font-semibold block mb-1 text-[11px] sm:text-xs truncate">Vai trò / Huyết thống</label>
+            <select id="mChildRole" class="w-full border border-amber-300 rounded-xl px-2 py-2 bg-white text-xs sm:text-sm">
+              <option value="">-- Tự động / Không ghi --</option>
+              <option value="Con trưởng (Con ruột)">Con trưởng (Con ruột)</option>
+              <option value="Con thứ (Con ruột)">Con thứ (Con ruột)</option>
+              <option value="Trưởng nữ (Con ruột)">Trưởng nữ (Con ruột)</option>
+              <option value="Thứ nữ (Con ruột)">Thứ nữ (Con ruột)</option>
+              <option value="Con nuôi">Con nuôi</option>
+              <option value="Con rể / Con dâu">Con rể / Con dâu</option>
+            </select>
+          </div>
+          <div>
+            <label for="mJob" class="font-semibold block mb-1 text-[11px] sm:text-xs truncate">Nghề nghiệp / Học vấn</label>
+            <input id="mJob" type="text" placeholder="Giáo viên, Kỹ sư..." class="w-full border border-amber-300 rounded-xl px-2.5 py-2 bg-white text-xs sm:text-sm">
+          </div>
+        </div>
+
+        <!-- THÔNG TIN CÁ NHÂN CƠ BẢN -->
+        <div>
+          <label for="mPhone" class="font-semibold block mb-1">Số điện thoại (nếu có)</label>
+          <input id="mPhone" type="tel" placeholder="VD: 0912 345 678" class="w-full border border-amber-300 rounded-xl p-2 bg-white">
+        </div>
+        <div>
+          <label for="mCccd" class="font-semibold block mb-1">Số CCCD (nếu có)</label>
+          <input id="mCccd" type="text" maxlength="12" placeholder="12 chữ số CCCD" class="w-full border border-amber-300 rounded-xl p-2 bg-white font-mono">
+        </div>
+        <div>
+          <label for="mBirth" class="font-semibold block mb-1">Năm sinh</label>
+          <input id="mBirth" type="text" placeholder="1990" class="w-full border border-amber-300 rounded-xl p-2 bg-white">
+        </div>
+        <div>
+          <label for="mDeathFull" class="font-semibold block mb-1">Ngày tháng năm mất (nếu mất)</label>
+          <input id="mDeathFull" type="text" placeholder="VD: 15/08/2015 ÂL hoặc chỉ nhập 2015" class="w-full border border-amber-300 rounded-xl p-2 bg-white">
+          <input id="mDeathYear" type="hidden" value="">
+          <input id="mDeath" type="hidden" value="">
+        </div>
+
+        <!-- ẨN KHI GIỚI TÍNH LÀ NỮ: NƠI AN NGHỈ & ĐỊA CHỈ / NƠI CƯ TRÚ -->
+        <div id="mRestingPlaceWrap">
+          <label for="mRestingPlace" class="font-semibold block mb-1">Nơi an nghỉ (Mộ phần)</label>
+          <input id="mRestingPlace" type="text" placeholder="VD: Xứ Lăng, Nghĩa trang Làng Phúc Hoà..." class="w-full border border-amber-300 rounded-xl p-2 bg-white">
+        </div>
+        <div id="mLocationWrap">
+          <label for="mLocation" class="font-semibold block mb-1">Địa chỉ / Nơi cư trú</label>
+          <input id="mLocation" type="text" placeholder="Làng Phúc Hoà, Hiệp Hoà, Bắc Ninh" class="w-full border border-amber-300 rounded-xl p-2 bg-white">
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="mBio" class="font-semibold block mb-1">Ghi chú tiểu sử</label>
+          <textarea id="mBio" rows="2" placeholder="Ghi chú thêm về quá trình công tác, đóng góp..." class="w-full border border-amber-300 rounded-xl p-2 bg-white"></textarea>
+        </div>
+
+        <!-- ĐẨY XUỐNG CUỐI BẢNG: DANH SÁCH PHU NHÂN / VỢ CẢ / VỢ LẼ (ĐA THÊ) -->
+        <div id="mSpouseWrap" class="sm:col-span-2 bg-amber-50/70 border border-amber-300 rounded-xl p-3 sm:p-3.5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2">
             <div>
               <label class="font-bold text-xs uppercase tracking-wider text-[#8B1E1E] block"><span data-hbi="ring" data-size="18" style="display:inline-block;vertical-align:middle"></span> Danh sách Phu nhân / Vợ cả / Vợ lẽ (Đa thê)</label>
               <p class="text-[11px] text-stone-600">Ghi rõ tên bà, vai trò (Chính thất / Vợ lẽ / Vợ kế), Quê quán, SĐT, Số CCCD &amp; ảnh chân dung 2 bên cân đối</p>
             </div>
             <button type="button" onclick="addSpouseRow()" class="px-3 py-1.5 rounded-lg bg-[#8B1E1E] hover:bg-[#681212] text-amber-100 text-xs font-bold shadow-xs transition cursor-pointer">
-              + Thêm vợ / vợ lẽ
+              + Thêm vợ /(Có nhiều vợ)
             </button>
           </div>
           <input id="mSpouse" type="hidden" value="">
           <div id="mSpousesList" class="space-y-2.5"></div>
         </div>
 
-        <div id="mMotherOfChildWrap" class="sm:col-span-2 bg-emerald-50/60 border border-emerald-300 rounded-xl p-3 space-y-1.5">
-          <label for="mMotherOfChild" class="font-semibold block text-xs uppercase tracking-wider text-emerald-900">
-            <span data-hbi="baby" data-size="18" style="display:inline-block;vertical-align:middle"></span> Người con này do bà nào sinh ra? (Nếu Cha có nhiều vợ / vợ lẽ)
-          </label>
-          <select id="mMotherOfChild" class="w-full border border-emerald-300 rounded-xl p-2 bg-white text-sm font-medium">
-            <option value="">-- Chưa xác định / Chỉ có 1 phu nhân --</option>
-          </select>
-          <p class="text-[11px] text-stone-600">Tự động cập nhật danh sách các bà dựa theo Cha/Mẹ đã chọn ở trên.</p>
-        </div>
-
-        <!-- KHỐI THUỘC TÍNH RIÊNG KHI GIỚI TÍNH LÀ NỮ -->
-        <div id="femaleSonInLawSection" class="hidden sm:col-span-2 bg-rose-50/80 border border-rose-300 rounded-xl p-3.5 space-y-3">
+        <!-- ĐẨY XUỐNG CUỐI BẢNG: THÔNG TIN CHÀNG RỂ & GIA ĐÌNH BÊN CHỒNG (DÀNH CHO THÀNH VIÊN NỮ) -->
+        <div id="femaleSonInLawSection" class="hidden sm:col-span-2 bg-rose-50/80 border border-rose-300 rounded-xl p-3 sm:p-3.5 space-y-3">
           <div class="text-xs font-bold uppercase tracking-wider text-rose-800 flex items-center gap-1.5">
             <span><span data-hbi="ring" data-size="18" style="display:inline-block;vertical-align:middle"></span> Thông tin Chàng rể &amp; Gia đình bên chồng (Dành cho thành viên Nữ)</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
             <div>
               <label for="mSonInLaw" class="font-semibold block mb-1 text-stone-800">Tên chàng rể</label>
               <input id="mSonInLaw" type="text" placeholder="Họ và tên chàng rể..." class="w-full border border-rose-300 rounded-xl p-2 bg-white">
@@ -5395,45 +5634,9 @@ document.addEventListener('DOMContentLoaded', function () {
             </div>
           </div>
         </div>
-
-        <div>
-          <label for="mPhone" class="font-semibold block mb-1">Số điện thoại (nếu có)</label>
-          <input id="mPhone" type="tel" placeholder="VD: 0912 345 678" class="w-full border border-amber-300 rounded-xl p-2 bg-white">
-        </div>
-        <div>
-          <label for="mCccd" class="font-semibold block mb-1">Số CCCD (nếu có)</label>
-          <input id="mCccd" type="text" maxlength="12" placeholder="12 chữ số CCCD" class="w-full border border-amber-300 rounded-xl p-2 bg-white font-mono">
-        </div>
-        <div>
-          <label for="mBirth" class="font-semibold block mb-1">Năm sinh</label>
-          <input id="mBirth" type="text" placeholder="1990" class="w-full border border-amber-300 rounded-xl p-2 bg-white">
-        </div>
-        <div>
-          <label for="mDeathYear" class="font-semibold block mb-1">Năm mất (nếu đã mất)</label>
-          <input id="mDeathYear" type="text" placeholder="VD: 2015 (để trống nếu còn sống)" class="w-full border border-amber-300 rounded-xl p-2 bg-white">
-        </div>
-        <div>
-          <label for="mDeath" class="font-semibold block mb-1">Ngày giỗ Âm lịch (nếu mất)</label>
-          <input id="mDeath" type="text" placeholder="15/08 ÂL" class="w-full border border-amber-300 rounded-xl p-2 bg-white">
-        </div>
-        <div>
-          <label for="mRestingPlace" class="font-semibold block mb-1">Nơi an nghỉ (Mộ phần)</label>
-          <input id="mRestingPlace" type="text" placeholder="VD: Xứ Lăng, Nghĩa trang Làng Phúc Hoà..." class="w-full border border-amber-300 rounded-xl p-2 bg-white">
-        </div>
-        <div>
-          <label for="mLocation" class="font-semibold block mb-1">Địa chỉ / Nơi cư trú</label>
-          <input id="mLocation" type="text" placeholder="Làng Phúc Hoà, Hiệp Hoà, Bắc Ninh" class="w-full border border-amber-300 rounded-xl p-2 bg-white">
-        </div>
-        <div class="sm:col-span-2">
-          <label for="mJob" class="font-semibold block mb-1">Nghề nghiệp / Học vấn</label>
-          <input id="mJob" type="text" placeholder="Giáo viên, Kỹ sư, Học sinh..." class="w-full border border-amber-300 rounded-xl p-2 bg-white">
-        </div>
-        <div class="sm:col-span-2">
-          <label for="mBio" class="font-semibold block mb-1">Ghi chú tiểu sử</label>
-          <textarea id="mBio" rows="2" placeholder="Ghi chú thêm về quá trình công tác, đóng góp..." class="w-full border border-amber-300 rounded-xl p-2 bg-white"></textarea>
-        </div>
       </div>
-      <div class="flex justify-end gap-2 pt-2 border-t border-amber-200">
+
+      <div class="mm-footer flex justify-end gap-2 pt-2 border-t border-amber-200">
         <button type="button" onclick="closeModal('memberModal')" class="px-4 py-2 rounded-xl bg-stone-200 text-stone-700 text-sm font-semibold cursor-pointer">Hủy</button>
         <button type="button" onclick="saveMember()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold cursor-pointer">Lưu thông tin</button>
       </div>
@@ -9345,13 +9548,49 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let selectedMemberId = null;
 
+    function parseDeathFullInput(rawStr) {
+      const s = String(rawStr || '').trim();
+      if (!s) return { death: '', deathYear: '' };
+      if (/^\d{4}$/.test(s)) {
+        return { death: 'Không rõ', deathYear: s };
+      }
+      const yearMatch = s.match(/(?:^|\D)(\d{4})(?:\D|$)/);
+      const deathYear = yearMatch ? yearMatch[1] : '';
+      const dmMatch = s.match(/(\d{1,2}\s*[\/\-]\s*\d{1,2})/);
+      if (dmMatch) {
+        const dmClean = dmMatch[1].replace(/\s+/g, '');
+        return { death: `${dmClean} ÂL`, deathYear };
+      }
+      if (/không\s*rõ/i.test(s)) {
+        return { death: 'Không rõ', deathYear };
+      }
+      return { death: s, deathYear };
+    }
+
+    function formatDeathFullForInput(death, deathYear) {
+      const d = String(death || '').trim();
+      const y = String(deathYear || '').trim();
+      if (!d && !y) return '';
+      if ((!d || /^không\s*rõ$/i.test(d)) && y) return y;
+      if (d && y && !d.includes(y)) {
+        const dm = d.match(/(\d{1,2}[\/\-]\d{1,2})/);
+        if (dm) return `${dm[1]}/${y} ÂL`;
+        return `${d} (${y})`;
+      }
+      return d || y;
+    }
+
     function toggleFemaleFields() {
       const gender = document.getElementById('mGender').value;
       const isFemale = gender === 'Nữ';
       const femaleBox = document.getElementById('femaleSonInLawSection');
       const spouseWrap = document.getElementById('mSpouseWrap');
+      const restingWrap = document.getElementById('mRestingPlaceWrap');
+      const locationWrap = document.getElementById('mLocationWrap');
       if (femaleBox) femaleBox.classList.toggle('hidden', !isFemale);
       if (spouseWrap) spouseWrap.classList.toggle('hidden', isFemale);
+      if (restingWrap) restingWrap.classList.toggle('hidden', isFemale);
+      if (locationWrap) locationWrap.classList.toggle('hidden', isFemale);
     }
 
     function showMemberDetail(id) {
@@ -9455,7 +9694,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 ${w.birthPlace ? `<p><strong>Nơi sinh:</strong> ${w.birthPlace}</p>` : ''}
                 ${w.birthDate ? `<p><strong>Ngày sinh:</strong> ${w.birthDate.split('-').reverse().join('/')}</p>` : ''}
                 ${w.weddingDate ? `<p><strong>Ngày cưới:</strong> ${w.weddingDate.split('-').reverse().join('/')}</p>` : ''}
-                ${w.death ? `<p><strong>Ngày mất (Ngày giỗ):</strong> <span class="text-red-700 font-semibold">${w.death}</span></p>` : ''}
+                ${(w.death || w.deathYear) ? `<p><strong>Ngày mất / Ngày giỗ:</strong> <span class="text-red-700 font-semibold">${w.death && !/^không\s*rõ$/i.test(w.death) ? `${w.death}${w.deathYear && !w.death.includes(w.deathYear) ? ` (Năm ${w.deathYear})` : ''}` : `Ngày giỗ: Không rõ${w.deathYear ? ` • Mất năm ${w.deathYear}` : ''}`}</span></p>` : ''}
                 ${(w.death || w.restingPlace) ? `<p><strong>Nơi an nghỉ:</strong> ${w.restingPlace || 'Chưa cập nhật'}</p>` : ''}
                 <p><strong>Số điện thoại:</strong> ${w.phone ? `<span class="text-blue-700 font-semibold">${w.phone}</span>${phoneActionsHtml(w.phone)}` : 'Chưa cập nhật'}</p>
                 <p><strong>Số CCCD:</strong> ${w.cccd ? `<span class="font-mono font-semibold text-stone-900">${w.cccd}</span>` : 'Chưa cập nhật'}</p>
@@ -9511,9 +9750,9 @@ document.addEventListener('DOMContentLoaded', function () {
           <p><strong>Số điện thoại:</strong> ${m.phone ? `<span class="text-blue-700 font-semibold">${m.phone}</span>${phoneActionsHtml(m.phone)}` : 'Chưa cập nhật'}</p>
           <p><strong>Số CCCD:</strong> ${m.cccd ? `<span class="font-mono font-semibold text-stone-900">${m.cccd}</span>` : 'Chưa cập nhật'}</p>
           <p><strong>Năm sinh:</strong> ${m.birth || 'Chưa rõ'}</p>
-          ${m.death ? `<p><strong>Ngày giỗ (Âm lịch):</strong> <span class="text-red-700 font-semibold">${m.death}</span></p>` : ''}
-          ${(m.death || m.restingPlace) ? `<p><strong>Nơi an nghỉ (Mộ phần):</strong> ${m.restingPlace || 'Chưa cập nhật'}</p>` : ''}
-          <p><strong>Địa chỉ / Nơi cư trú:</strong> ${m.location || 'Làng Phúc Hoà, Hiệp Hoà, Bắc Ninh'}</p>
+          ${(m.death || m.deathYear) ? `<p><strong>Ngày giỗ / Năm mất:</strong> <span class="text-red-700 font-semibold">${m.death && !/^không\s*rõ$/i.test(m.death) ? `${m.death}${m.deathYear && !m.death.includes(m.deathYear) ? ` (Năm ${m.deathYear})` : ''}` : `Ngày giỗ: Không rõ${m.deathYear ? ` • Mất năm ${m.deathYear}` : ''}`}</span></p>` : ''}
+          ${(!isFemale && (m.death || m.deathYear || m.restingPlace)) ? `<p><strong>Nơi an nghỉ (Mộ phần):</strong> ${m.restingPlace || 'Chưa cập nhật'}</p>` : ''}
+          ${!isFemale ? `<p><strong>Địa chỉ / Nơi cư trú:</strong> ${m.location || 'Làng Phúc Hoà, Hiệp Hoà, Bắc Ninh'}</p>` : ''}
           <p><strong>Nghề nghiệp / Học vấn:</strong> ${m.job || 'Chưa cập nhật'}</p>
           <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-xs leading-relaxed">
             <strong>Ghi chú tiểu sử:</strong> ${m.bio || 'Thành viên dòng họ Ngô Đình tại làng Phúc Hoà, TDP. Thống Nhất.'}
@@ -9533,6 +9772,7 @@ document.addEventListener('DOMContentLoaded', function () {
         phone: w.phone || '',
         cccd: w.cccd || '',
         death: w.death || '',
+        deathYear: w.deathYear || '',
         restingPlace: w.restingPlace || '',
         avatar: w.avatar || '',
         birthPlace: w.birthPlace || '',
@@ -9566,8 +9806,8 @@ document.addEventListener('DOMContentLoaded', function () {
               </select>
             </div>
             <div>
-              <label class="font-semibold text-stone-700 block mb-0.5">Ngày mất / Ngày giỗ (ÂL)</label>
-              <input type="text" class="sp-death w-full border border-amber-300 rounded-lg px-2.5 py-1.5 bg-white" value="${escapeHtmlAttr(w.death || '')}" placeholder="VD: 29/12 ÂL (để trống nếu còn sống)">
+              <label class="font-semibold text-stone-700 block mb-0.5">Ngày tháng năm mất (nếu mất)</label>
+              <input type="text" class="sp-death w-full border border-amber-300 rounded-lg px-2.5 py-1.5 bg-white" value="${escapeHtmlAttr(formatDeathFullForInput(w.death || '', w.deathYear || ''))}" placeholder="VD: 29/12/2010 ÂL hoặc chỉ nhập 2010">
             </div>
             <div>
               <label class="font-semibold text-stone-700 block mb-0.5">Nơi an nghỉ của Phu Nhân</label>
@@ -9597,7 +9837,7 @@ document.addEventListener('DOMContentLoaded', function () {
               <label class="font-semibold text-stone-700 block mb-0.5">Quê quán</label>
               <input type="text" class="sp-origin w-full border border-amber-300 rounded-lg px-2.5 py-1.5 bg-white" value="${escapeHtmlAttr(w.origin)}" placeholder="Thôn/Xóm, Xã/Phường, Huyện/Quận, Tỉnh/TP...">
             </div>
-            <div class="sm:col-span-2 flex items-center gap-2.5 pt-1 border-t border-amber-100">
+            <div class="sp-avatar-row sm:col-span-2 flex items-center gap-2 pt-1 border-t border-amber-100">
               <input type="hidden" class="sp-avatar-data" value="${escapeHtmlAttr(w.avatar)}">
               <div class="sp-avatar-preview w-10 h-10 rounded-full border border-rose-300 bg-rose-50 overflow-hidden flex items-center justify-center shrink-0">
                 ${w.avatar ? `<img src="${escapeHtmlAttr(w.avatar)}" class="w-full h-full object-cover">` : `${hbIcon('female', 22)}`}
@@ -9622,14 +9862,16 @@ document.addEventListener('DOMContentLoaded', function () {
         const origin = (card.querySelector('.sp-origin')?.value || '').trim();
         const phone = (card.querySelector('.sp-phone')?.value || '').trim();
         const cccd = (card.querySelector('.sp-cccd')?.value || '').trim();
-        const death = (card.querySelector('.sp-death')?.value || '').trim();
+        const parsedSpDeath = parseDeathFullInput((card.querySelector('.sp-death')?.value || '').trim());
+        const death = parsedSpDeath.death;
+        const deathYear = parsedSpDeath.deathYear;
         const restingPlace = (card.querySelector('.sp-resting')?.value || '').trim();
         const avatar = (card.querySelector('.sp-avatar-data')?.value || '').trim();
         const birthPlace = (card.querySelector('.sp-bplace')?.value || '').trim();
         const birthDate = (card.querySelector('.sp-bdate')?.value || '').trim();
         const weddingDate = (card.querySelector('.sp-wdate')?.value || '').trim();
-        if (name || origin || phone || cccd || death || restingPlace || avatar) {
-          result.push({ name: name || `Phu nhân ${idx + 1}`, role, origin, phone, cccd, death, restingPlace, avatar, birthPlace, birthDate, weddingDate });
+        if (name || origin || phone || cccd || death || deathYear || restingPlace || avatar) {
+          result.push({ name: name || `Phu nhân ${idx + 1}`, role, origin, phone, cccd, death, deathYear, restingPlace, avatar, birthPlace, birthDate, weddingDate });
         }
       });
       return result;
@@ -9747,7 +9989,13 @@ document.addEventListener('DOMContentLoaded', function () {
           .map(m => `<option value="${m.id}">Đời ${m.gen} - ${m.name}</option>`)
           .join('');
 
+      const syncGenFromParent = () => {
+        const pid = sel.value;
+        const pObj = pid ? state.members.find(x => String(x.id) === String(pid)) : null;
+        document.getElementById('mGen').value = pObj ? Math.min(15, Number(pObj.gen) + 1) : 1;
+      };
       sel.onchange = function () {
+        syncGenFromParent();
         if (!(document.getElementById('mEditId')?.value || '').trim()) { applyAddChildDefaults(); return; }
         const curMother = document.getElementById('mMotherOfChild')?.value || '';
         populateMotherOfChildOptions(sel.value, curMother);
@@ -9780,6 +10028,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('mBirth').value = editingMember.birth || '';
         document.getElementById('mDeathYear').value = editingMember.deathYear || '';
         document.getElementById('mDeath').value = editingMember.death || '';
+        document.getElementById('mDeathFull').value = formatDeathFullForInput(editingMember.death || '', editingMember.deathYear || '');
         document.getElementById('mRestingPlace').value = editingMember.restingPlace || '';
         document.getElementById('mLocation').value = editingMember.location || '';
         document.getElementById('mJob').value = editingMember.job || '';
@@ -9790,7 +10039,7 @@ document.addEventListener('DOMContentLoaded', function () {
         editIdEl.value = '';
         document.getElementById('mName').value = '';
         const selectedObj = selectedMemberId ? state.members.find(x => String(x.id) === String(selectedMemberId)) : null;
-        document.getElementById('mGen').value = selectedObj ? Math.min(15, Number(selectedObj.gen) + 1) : 4;
+        document.getElementById('mGen').value = selectedObj ? Math.min(15, Number(selectedObj.gen) + 1) : 1;
         document.getElementById('mGender').value = 'Nam';
         if (selectedObj) sel.value = String(selectedObj.id);
         const existingSiblingsCount = selectedObj ? getSortedChildren(selectedObj.id).length : 0;
@@ -9808,6 +10057,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('mBirth').value = '';
         document.getElementById('mDeathYear').value = '';
         document.getElementById('mDeath').value = '';
+        document.getElementById('mDeathFull').value = '';
         document.getElementById('mRestingPlace').value = '';
         document.getElementById('mLocation').value = '';
         document.getElementById('mJob').value = '';
@@ -9899,6 +10149,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const birthOrder = rawBirthOrderVal !== '' && Number.isFinite(Number(rawBirthOrderVal)) ? Number(rawBirthOrderVal) : null;
       const childRole = (document.getElementById('mChildRole')?.value || '').trim();
 
+      const parsedDeath = parseDeathFullInput(document.getElementById('mDeathFull')?.value || '');
       const memberPayload = {
         parentId: parentVal ? Number(parentVal) : null,
         gen: Number(document.getElementById('mGen').value) || 1,
@@ -9915,11 +10166,11 @@ document.addEventListener('DOMContentLoaded', function () {
         phone: document.getElementById('mPhone').value.trim(),
         cccd: document.getElementById('mCccd').value.trim(),
         birth: document.getElementById('mBirth').value.trim(),
-        deathYear: document.getElementById('mDeathYear').value.trim(),
-        death: document.getElementById('mDeath').value.trim(),
-        restingPlace: (document.getElementById('mRestingPlace')?.value || '').trim(),
+        deathYear: parsedDeath.deathYear,
+        death: parsedDeath.death,
+        restingPlace: isFemale ? '' : (document.getElementById('mRestingPlace')?.value || '').trim(),
         avatar: (document.getElementById('mAvatarData')?.value || '').trim(),
-        location: document.getElementById('mLocation').value.trim(),
+        location: isFemale ? '' : document.getElementById('mLocation').value.trim(),
         job: document.getElementById('mJob').value.trim(),
         bio: document.getElementById('mBio').value.trim()
       };
