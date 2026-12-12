@@ -3244,6 +3244,62 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   </style>
 
+  <style id="mobile-no-flicker">
+    /* === ĐIỆN THOẠI / MÀN CẢM ỨNG: tắt hiệu ứng chạy liên tục trong sơ đồ phả hệ để hết chớp, đỡ giật ===
+       Giữ nguyên màu sắc, viền và vầng sáng tĩnh của Trưởng họ / Trưởng cành. */
+    @media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+      #familyTreeContainer .member-node-card,
+      #familyTreeContainer .member-node-card.head-lineage-fx,
+      #familyTreeContainer .member-node-card.head-lineage-clan,
+      #familyTreeContainer .member-node-card.head-lineage-branch,
+      #familyTreeContainer .member-node-card.clan-head-platinum,
+      #familyTreeContainer .member-node-card.legend-focus-red {
+        animation: none !important;
+        will-change: auto !important;
+        transition: none !important;
+      }
+      /* Vệt sáng ánh kim quét qua từng thẻ */
+      #familyTreeContainer .member-node-card::before,
+      #familyTreeContainer .member-node-card::after,
+      .tree-layout .member-node-card::after {
+        animation: none !important;
+      }
+      .tree-layout .member-node-card::after { display: none !important; }
+      /* Chữ nhãn Trưởng họ / Trưởng cành: đứng yên, không nhấp nháy */
+      #familyTreeContainer .head-blink {
+        animation: none !important;
+        opacity: 1 !important;
+        text-shadow: none !important;
+      }
+      /* Không nhấc thẻ / đổi độ sáng khi chạm */
+      #familyTreeContainer .member-node-card:hover,
+      #familyTreeContainer .member-node-card:active {
+        transform: none !important;
+        filter: none !important;
+      }
+      /* Nền thẻ trưởng đứng yên + vầng sáng tĩnh theo màu cành (thay cho nhịp đập) */
+      #familyTreeContainer .member-node-card.head-lineage-fx[class*="hb-"] {
+        background-size: 100% 100%, 100% 100% !important;
+        background-position: 0 0, 0 0 !important;
+        box-shadow:
+          0 0 0 3px var(--hb-r),
+          0 0 10px 2px rgba(var(--hb-glow), .55),
+          0 4px 10px rgba(var(--hb-glow), .30) !important;
+      }
+      #familyTreeContainer .member-node-card.head-lineage-fx:not([class*="hb-"]) {
+        background-size: 100% 100%, 100% 100% !important;
+        background-position: 0 0, 0 0 !important;
+      }
+      /* Giảm bóng nhiều lớp (nặng khi thu nhỏ) cho thẻ thường */
+      #familyTreeContainer .member-node-card:not(.head-lineage-fx) {
+        box-shadow:
+          inset 0 1.5px 0 rgba(255,255,255,.7),
+          0 0 0 var(--ring-w) var(--ring-c),
+          0 3px 6px rgba(var(--sh), .28) !important;
+      }
+    }
+  </style>
+
 </head>
 <body class="min-h-screen flex flex-col">
 
