@@ -4824,11 +4824,11 @@ document.addEventListener('DOMContentLoaded', function () {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
               <span>Đổi mật khẩu</span>
             </button>
-            <button id="btnExportBackup" type="button" onclick="exportBackup()" title="Sao lưu dữ liệu (tải file JSON)" aria-label="Sao lưu dữ liệu" class="hidden pf-tool-btn">
+            <button id="btnExportBackup" type="button" onclick="exportBackup()" title="Sao lưu toàn bộ database (tải file JSON về máy)" aria-label="Sao lưu toàn bộ database" class="hidden pf-tool-btn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span>Sao lưu dữ liệu</span>
             </button>
-            <label id="btnImportBackup" title="Nạp dữ liệu từ file sao lưu JSON" aria-label="Nạp dữ liệu từ file sao lưu" class="hidden pf-tool-btn">
+            <label id="btnImportBackup" title="Nạp toàn bộ database từ file sao lưu JSON" aria-label="Nạp toàn bộ database từ file sao lưu" class="hidden pf-tool-btn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               <span>Nạp dữ liệu</span>
               <input type="file" accept=".json" onchange="importBackup(event)" class="hidden">
@@ -15409,36 +15409,216 @@ document.addEventListener('DOMContentLoaded', function () {
       `}).join('');
     }
 
-    // SAO LƯU / PHỤC HỒI DỮ LIỆU
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `giapha-ngodinh-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
+    // SAO LƯU / PHỤC HỒI TOÀN BỘ DATABASE (Firebase Realtime Database)
+    const BACKUP_FORMAT = 'ngodinh-full-backup';
+    // Các nút gốc hiện có trong database (dùng khi Rules không cho đọc/ghi cả gốc "/")
+    const BACKUP_ROOT_NODES = ['fund_pay_tokens', 'fund_payments', 'ngodinh_portal', 'ngodinh_reports'];
+
+    function backupProgress(text) {
+      let el = document.getElementById('backupProgressToast');
+      if (!text) { if (el) el.remove(); return; }
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'backupProgressToast';
+        el.style.cssText = 'position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);z-index:99999;background:#1c1917;color:#fff;padding:.65rem 1.1rem;border-radius:999px;font-size:.85rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:90vw;text-align:center';
+        document.body.appendChild(el);
+      }
+      el.textContent = text;
     }
 
-    function importBackup(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          const normalized = normalizePortalPayload(parsed);
-          if (normalized && Array.isArray(normalized.members) && normalized.members.length) {
-            state = normalized;
-            saveState();
-            refreshAll();
-            alert('Đã chuẩn hóa và nạp dữ liệu dòng họ thành công!');
-          } else {
-            alert('File JSON không đúng định dạng dữ liệu gia phả!');
-          }
-        } catch (err) {
-          alert('Lỗi đọc file sao lưu JSON!');
+    // Gọi REST Firebase kèm token; tự làm mới token nếu hết hạn (401)
+    async function backupFetch(path, method, body) {
+      const base = (fbConfig.dbUrl || '').replace(/\/$/, '');
+      const url = () => `${base}/${path}.json?auth=${encodeURIComponent(authSession.idToken)}${method === 'PUT' ? '&print=silent' : ''}`;
+      const send = () => fetch(url(), {
+        method: method || 'GET',
+        headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+        body: body === undefined ? undefined : JSON.stringify(body)
+      });
+      let res = await send();
+      if (res.status === 401 && await refreshAuthToken()) res = await send();
+      return res;
+    }
+
+    // Tải toàn bộ database. Ưu tiên đọc cả gốc "/"; nếu Rules chặn thì đọc từng nút gốc.
+    async function downloadWholeDatabase() {
+      if (!fbConfig.dbUrl) throw new Error('Chưa cấu hình đường dẫn Firebase.');
+      if (!authSession || !authSession.idToken) throw new Error('Bạn cần đăng nhập tài khoản Admin.');
+      const result = { data: {}, failed: [] };
+
+      backupProgress('⏳ Đang tải toàn bộ database...');
+      try {
+        const res = await backupFetch('', 'GET');
+        if (res.ok) {
+          const root = await res.json();
+          result.data = (root && typeof root === 'object') ? root : {};
+          return result;
         }
+      } catch (e) { /* thử đọc từng nút bên dưới */ }
+
+      for (let i = 0; i < BACKUP_ROOT_NODES.length; i++) {
+        const node = BACKUP_ROOT_NODES[i];
+        backupProgress(`⏳ Đang tải "${node}" (${i + 1}/${BACKUP_ROOT_NODES.length})...`);
+        try {
+          const res = await backupFetch(node, 'GET');
+          if (!res.ok) { result.failed.push(`${node} (HTTP ${res.status}${res.status === 401 ? ' — Rules chưa cho tài khoản Admin đọc nút này' : ''})`); continue; }
+          const val = await res.json();
+          if (val !== null) result.data[node] = val;
+        } catch (e) {
+          result.failed.push(`${node} (lỗi mạng)`);
+        }
+      }
+      return result;
+    }
+
+    function saveBackupFile(data, prefix) {
+      const payload = {
+        __format: BACKUP_FORMAT,
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        databaseUrl: fbConfig.dbUrl,
+        nodes: Object.keys(data),
+        data
       };
-      reader.readAsText(file);
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      const a = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${prefix || 'ngodinh-database-backup'}-${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      return blob.size;
+    }
+
+    function formatBytes(n) {
+      if (n < 1024) return n + ' B';
+      if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+      return (n / 1048576).toFixed(2) + ' MB';
+    }
+
+    async function exportBackup() {
+      if (!isAdminUser()) return alert('Chỉ tài khoản Admin mới được sao lưu database!');
+      try {
+        const { data, failed } = await downloadWholeDatabase();
+        const keys = Object.keys(data);
+        if (!keys.length) {
+          backupProgress('');
+          return alert('Không tải được dữ liệu nào từ database' + (failed.length ? ': ' + failed.join(', ') : '') + '. Hãy kiểm tra Rules hoặc đăng nhập lại.');
+        }
+        const size = saveBackupFile(data, 'ngodinh-database-backup');
+        backupProgress('');
+        let msg = `Đã tải về toàn bộ database (${formatBytes(size)}).\nCác nút đã sao lưu: ${keys.join(', ')}.`;
+        if (failed.length) msg += `\n\n⚠️ Không đọc được: ${failed.join(', ')} — kiểm tra Firebase Rules.`;
+        alert(msg);
+      } catch (err) {
+        backupProgress('');
+        alert('Sao lưu thất bại: ' + (err && err.message ? err.message : err));
+      }
+    }
+
+    async function restoreWholeDatabase(data) {
+      const results = [];
+      const nodes = Object.keys(data).filter(k => data[k] !== null && data[k] !== undefined);
+      for (let i = 0; i < nodes.length; i++) {
+        const node = nodes[i];
+        backupProgress(`⏳ Đang nạp "${node}" (${i + 1}/${nodes.length})...`);
+        try {
+          const val = data[node];
+          let res = await backupFetch(encodeURI(node), 'PUT', val);
+          if (!res.ok && (res.status === 401 || res.status === 403) && val && typeof val === 'object' && !Array.isArray(val)) {
+            // Rules không cho ghi cả nút → ghi từng bản ghi con (không xóa các bản ghi thừa đang có trên database)
+            const keys = Object.keys(val);
+            let done = 0, last = res.status;
+            for (let j = 0; j < keys.length; j++) {
+              if (j % 10 === 0) backupProgress(`⏳ Đang nạp "${node}" — ${j}/${keys.length} bản ghi...`);
+              const r = await backupFetch(encodeURI(node) + '/' + encodeURIComponent(keys[j]), 'PUT', val[keys[j]]);
+              if (r.ok) done++; else last = r.status;
+            }
+            results.push({ node, ok: done === keys.length, status: last, partial: done + '/' + keys.length });
+            continue;
+          }
+          results.push({ node, ok: res.ok, status: res.status });
+        } catch (e) {
+          results.push({ node, ok: false, status: 0 });
+        }
+      }
+      return results;
+    }
+
+    async function importBackup(event) {
+      const input = event.target;
+      const file = input.files && input.files[0];
+      if (!file) return;
+      input.value = ''; // cho phép chọn lại cùng một file
+      if (!isAdminUser()) return alert('Chỉ tài khoản Admin mới được nạp dữ liệu!');
+
+      let parsed;
+      try {
+        parsed = JSON.parse(await file.text());
+      } catch (err) {
+        return alert('Lỗi đọc file sao lưu JSON!');
+      }
+
+      // Xác định định dạng: file sao lưu toàn bộ / file xuất từ Firebase Console / file sao lưu cũ (chỉ phả hệ)
+      let fullData = null;
+      if (parsed && parsed.__format === BACKUP_FORMAT && parsed.data && typeof parsed.data === 'object') {
+        fullData = parsed.data;
+      } else if (parsed && typeof parsed === 'object' && BACKUP_ROOT_NODES.some(k => k in parsed)) {
+        fullData = parsed;
+      }
+
+      // ---- File sao lưu cũ (chỉ gồm phả hệ/tin tức...) → giữ cách nạp như trước ----
+      if (!fullData) {
+        const normalized = normalizePortalPayload(parsed);
+        if (normalized && Array.isArray(normalized.members) && normalized.members.length) {
+          state = normalized;
+          saveState();
+          refreshAll();
+          alert('Đã nạp file sao lưu kiểu cũ (chỉ dữ liệu phả hệ/tin tức) thành công!');
+        } else {
+          alert('File JSON không đúng định dạng sao lưu của hệ thống!');
+        }
+        return;
+      }
+
+      // ---- Nạp toàn bộ database ----
+      const nodes = Object.keys(fullData).filter(k => fullData[k] !== null && fullData[k] !== undefined);
+      if (!nodes.length) return alert('File sao lưu không chứa dữ liệu nào để nạp!');
+
+      const ok = await appConfirm(
+        `Bạn sắp GHI ĐÈ các nút sau trên database:\n• ${nodes.join('\n• ')}\n\nDữ liệu hiện tại của các nút này sẽ bị thay thế bằng nội dung trong file "${file.name}".\n\nHệ thống sẽ tự tải về một bản sao lưu dữ liệu hiện tại trước khi nạp. Tiếp tục?`,
+        { title: 'Nạp toàn bộ database', okText: 'Nạp dữ liệu', cancelText: 'Hủy', danger: true }
+      );
+      if (!ok) return;
+
+      try {
+        // Bước an toàn: tải bản sao lưu dữ liệu hiện tại trước khi ghi đè
+        const current = await downloadWholeDatabase();
+        if (Object.keys(current.data).length) {
+          saveBackupFile(current.data, 'ngodinh-database-TRUOC-KHI-NAP');
+        } else {
+          const goOn = await appConfirm('Không tải được bản sao lưu dữ liệu hiện tại (có thể database đang trống hoặc bị chặn đọc). Vẫn tiếp tục nạp?', { okText: 'Vẫn nạp', cancelText: 'Hủy', danger: true });
+          if (!goOn) { backupProgress(''); return; }
+        }
+
+        const results = await restoreWholeDatabase(fullData);
+        backupProgress('');
+        const okNodes = results.filter(r => r.ok).map(r => r.node);
+        const badNodes = results.filter(r => !r.ok);
+
+        let msg = okNodes.length ? `Đã nạp thành công: ${okNodes.join(', ')}.` : 'Không nạp được nút nào.';
+        if (badNodes.length) {
+          msg += `\n\n⚠️ Nạp thất bại: ${badNodes.map(r => `${r.node} (HTTP ${r.status || 'lỗi mạng'}${r.partial ? ', đã ghi ' + r.partial + ' bản ghi' : ''})`).join(', ')}.\nHãy kiểm tra Firebase Rules cho phép Admin ghi các nút này.`;
+        }
+        if (okNodes.length) msg += '\n\nTrang sẽ được tải lại để hiển thị dữ liệu mới.';
+        await showNotice(msg, { type: badNodes.length ? 'warning' : 'success' });
+        if (okNodes.length) location.reload();
+      } catch (err) {
+        backupProgress('');
+        alert('Nạp dữ liệu thất bại: ' + (err && err.message ? err.message : err));
+      }
     }
 
     // TÍNH TOÁN XƯNG HÔ HAI CHIỀU TRONG DÒNG HỌ
